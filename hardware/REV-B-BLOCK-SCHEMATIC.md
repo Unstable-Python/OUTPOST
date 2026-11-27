@@ -28,11 +28,12 @@ flowchart LR
     DRVU --> PAGATE
     PAGATE --> PA2["RA30H1317M1 2 m PA / 12.5 V"]
     PAGATE --> PAU["RA30H3847M1 UHF PA / 12.5 V"]
-    PA2 --> MATCH["Band-specific PA input/output interface"]
-    PAU --> MATCH
-    MATCH --> LPF["Band-specific harmonic filters"]
-    LPF --> COUPLER["Forward / reflected detector"]
-    COUPLER --> TRSW["Fail-safe T/R switch"]
+    PA2 --> LPF2["144–148 MHz harmonic filter"]
+    PAU --> LPFU["420–450 MHz harmonic filter"]
+    LPF2 --> BANDSW["High-power band selector"]
+    LPFU --> BANDSW
+    BANDSW --> COUPLER["Forward / reflected detector"]
+    COUPLER --> TRSW["Fail-safe high-power T/R switch"]
     TRSW --> TXANT["VHF/UHF antenna port"]
   end
 
@@ -56,7 +57,7 @@ flowchart LR
     CELL["Removable 4S2P pack"] --> BMS["BQ76952 BMS + FETs / shunt / fuse"]
     BMS --> SYSBUS["Protected battery/system bus"]
     CHG <--> SYSBUS
-    SYSBUS --> RAILS["Low-noise rails + 12.5 V PA buck-boost + 8 V driver rail"]
+    SYSBUS --> RAILS["Low-noise rails + LM5176 12.5 V / 6 A PA buck-boost + 8 V driver rail + PA VGG bias"]
   end
 
   CTRL --> SAFE["Hardware safety AND-chain"]
@@ -66,13 +67,19 @@ flowchart LR
   OCP["PA overcurrent / VSWR trip"] --> SAFE
   BMS --> SAFE
   SAFE --> PAGATE
-  SAFE --> PA
+  SAFE --> PA2
+  SAFE --> PAU
+  SAFE --> BANDSW
+  SAFE --> TRSW
   RAILS --> ZYNQ
   RAILS --> AD9361
   RAILS --> HFADC
   RAILS --> SX
   RAILS --> GNSS
-  RAILS --> PA
+  RAILS --> PA2
+  RAILS --> PAU
+  RAILS --> DRV2
+  RAILS --> DRVU
 ```
 
 ## RF and power-domain rules
@@ -92,7 +99,7 @@ flowchart LR
 - 01_USB_C_PD_Input — Type-C receptacle, ESD, PD controller, VBUS protection and USB data.
 - 02_4S_Battery_BMS — cell-group sense connector, BQ76952, cell filters, external CHG/DSG FETs, shunt, balance, secondary protection, fuse and pack connector.
 - 03_BuckBoost_Charger — BQ25756, four external switching FETs, inductor, sense elements, TS and input/output limits.
-- 04_System_Power_Tree — protected system bus, low-noise rails, current monitors, sequencing and PA-only 28 V boost.
+- 04_System_Power_Tree — protected system bus, low-noise rails, current monitors, sequencing, LM5176 12.5 V PA buck-boost, 8 V driver rail and PA VGG bias.
 - 05_Zynq_Compute_DDR_Boot — XC7Z020 CLG484, DDR3L, QSPI, clocks, reset, JTAG and USB recovery.
 - 06_HF_Receive — HF antenna protection, preselector, attenuation, gain/bypass, ADC driver, anti-alias filter and AD9230.
 - 07_Wideband_Receive — antenna ESD/limiter, switched filter bank, attenuator/LNA bypass, AD9361 and clock.
@@ -105,9 +112,9 @@ flowchart LR
 
 ## Inputs required before electrical capture can be called complete
 
-- Exact analog FM transceiver with authentic datasheet, supported modulation/bands, package and traceable sourcing.
-- QPD1000A 144–148 MHz and 420–450 MHz load-pull/gain/efficiency/stability/thermal data, or a documented alternative PA.
-- Exact PHA-13HLN+ exact-frequency characterization, RF attenuator/level-control parts, 8 V driver regulator, 12.5 V PA converter, external MOSFETs, filters/switch/coupler and matching components.
+- Complete BK4819 datasheet, pinout, reference output network, clock and traceable supply.
+- Measured Mitsubishi PA 15 W operating point, including VGG, current, efficiency, thermal and emissions data.
+- Exact PHA-13HLN+ characterization, calibrated RF level control, LM5176 external power stage, separate band filters, high-power selector/T-R switch and coupler.
 - Exact BQ76952 and BQ25756 variants plus external MOSFET, shunt, fuse, secondary protector and power-stage components.
 - Exact Zynq, DDR, QSPI, clock, power and package pin mapping.
 - RF port/antenna plan, enclosure internal CAD, display interface and PCB outline.
