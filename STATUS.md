@@ -32,12 +32,14 @@
 - [x] Selected Mitsubishi RA30H1317M1-501 (2 m) and RA30H3847M1-501 (70 cm) manufacturer-documented 30 W modules for a controlled 15 W operating target; replaced the proposed 28 V PA rail with a 12.5 V regulated PA rail.
 - [x] Calculated first-pass BQ25756 4S charger limits, feedback dividers, current shunts, MOSFETs and inductor from TI's 4S application data.
 - [x] Provisionally down-selected two Mini-Circuits PHA-13HLN+ RF driver stages, one per band, with calibrated level control and a separate 8 V rail; exact-frequency and thermal validation remain open.
+- [x] Defined separate 2 m/70 cm RF paths, controlled 50-ohm interfaces, independent output filters, break-before-make selection and high-power switch candidates; no matching/filter values frozen without measured RF data.
 - [x] Updated selected prototype baseline and safety design with the BK4819 candidate and charger starting values.
 
 ## Engineering documents
 
 - [Circuit implementation decisions — BK4819, Mitsubishi PA modules, RF drivers and calculated charger values](hardware/REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md)
 - [VHF/UHF RF driver down-select and validation plan](hardware/REV-B-VHF-UHF-DRIVER-DOWNSELECT.md)
+- [VHF/UHF band selection and matching architecture](hardware/REV-B-VHF-UHF-BAND-SELECTION-MATCHING.md)
 - [Requirements freeze](hardware/REV-B-REQUIREMENTS-FREEZE.md)
 - [Selected prototype baseline](hardware/REV-B-SELECTED-PROTOTYPE-BASELINE.md)
 - [RF, battery and safety circuit design](hardware/REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md)
@@ -52,7 +54,7 @@
 - [ ] Obtain BK4819 full datasheet, exact pinout/package drawing, reference circuit, RF matching/clock requirements and traceable authorized supply.
 - [ ] Validate Mitsubishi PA modules at 15 W: actual efficiency/current, VGG control point, temperature, harmonic/spurious output, stability and VSWR protection.
 - [ ] Validate PHA-13HLN+ gain, P1dB, stability and thermal performance at 144/146/148 and 420/435/450 MHz; finalize calibrated attenuation/level control and 8 V driver rail.
-- [ ] Select 12.5 V PA buck-boost supply, separate band filters, T/R switch, coupler and protection components.
+- [ ] Calculate 12.5 V PA buck-boost supply from measured 15 W PA current and efficiency; finalize separate band filters, high-power band/T-R switching, coupler and protection components.
 - [ ] Exact BQ76952 4S cell-sense network, external FETs, current shunt, fuse/interrupt capacity, secondary protector and balancing parts.
 - [ ] Validate BQ25756 first-pass circuit; select exact derated capacitors, input fuse/TVS/reverse-blocking parts, power-path details and complete thermal layout.
 - [ ] Full power tree and measured subsystem power-state budget.
