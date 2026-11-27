@@ -154,3 +154,18 @@ Trade-off: the XC7Z035 requires a larger package (FBG676/FFG676 or FFG900 option
 5. Select the complete battery charger/power-path architecture separately from the 60 W USB-C PD sink controller.
 6. Select display, touch controller, GNSS, audio codec/amplifier, storage, controls and antennas using exact datasheets and mechanical drawings.
 7. Only then create the detailed KiCad schematic and verified footprint library.
+
+
+## 14. Zynq-7035 supporting-circuit architecture — 2026-11-27
+
+A detailed schematic-entry architecture has been added at [REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md](REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md). It defines the supporting blocks for the XC7Z035: DDR3L, QSPI boot flash, multi-rail power and sequencing, clocks/resets, JTAG, USB-C data/PD separation, firmware recovery strategy, and AD9361 LVDS/control interfaces.
+
+Key implementation decisions and cautions:
+- DDR3L baseline is two x16 devices forming a 32-bit PS DDR interface; 1 GB is a reference-platform precedent, not a final capacity decision.
+- QSPI NOR is the proposed primary boot medium; exact density, partitioning and secure-update behavior remain to be proven.
+- Power rails and sequencing must be derived from the exact XC7Z035 package and AMD power estimator; do not use generic guessed rail values.
+- USB-C 60 W PD input and USB data/update are separate paths. A PD controller is not a battery charger or a firmware flasher.
+- Zynq-7000 USB browser-update behavior must be prototyped. Do not assume a newer-SoC USB DFU boot flow; retain JTAG service access and evaluate a USB service MCU for robust recovery.
+- AD9361 LVDS, clocking and RF supply partition must follow the Analog Devices reference design; HF receive below 70 MHz remains a separate required path.
+
+The XC7Z035 remains the lead compute candidate, conditional on exact package fit, availability/lifecycle, power, thermal and enclosure checks. This architecture note is not a completed schematic or verified BOM. Manufacturing status remains NOT READY TO ORDER.
