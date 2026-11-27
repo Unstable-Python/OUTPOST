@@ -1,77 +1,111 @@
 # OUTPOST Rev B — System Schematic (Block-Level)
 
-**Revision:** B0 planning schematic  
-**Status:** Functional block diagram only; NOT an electrical schematic and NOT for fabrication.  
-**Requirements:** one integrated PCB; sequential receive tuning across 100 kHz–6 GHz using separate HF and wideband paths; separate US amateur VHF/UHF transmit path (144–148 MHz and 420–450 MHz baseline); 15 W maximum target with 5/10 W lower modes; LoRa; GNSS; Linux-class compute; 2.8-inch display; removable battery; USB-C PD input target up to 60 W; hardware TX inhibit.
+**Revision:** B1 architecture after RF/battery/safety down-select  
+**Status:** Block-level design only. This is not an electrical schematic and is not for fabrication.  
+**Authoritative companion:** [RF, battery and hardware safety circuit design](REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md).
 
-## Signal and power architecture
+## Selected functional architecture
 
 ```mermaid
 flowchart LR
-  ANT_HF[HF antenna port] --> HF_PROTECT[HF protection and preselector]
-  HF_PROTECT --> HF_RX[HF receiver path 100 kHz to <70 MHz]
-  ANT_WB[Wideband RX antenna port] --> WB_PROTECT[RF limiter and switched filters]
-  WB_PROTECT --> WB_RX[Wideband SDR path 70 MHz to 6 GHz]
-  HF_RX --> RX_SELECT[Receive path selection and digitization]
-  WB_RX --> RX_SELECT
-  RX_SELECT --> SOC[Main compute and SDR processing]
-  SOC --> UI[2.8 inch display and controls]
-  SOC <--> GNSS[GNSS receiver]
-  SOC <--> LORA[LoRa IC and RF network]
-  SOC <--> AUDIO[Audio codec, mic and speaker]
-  SOC <--> CTRL[System controller and hardware monitor]
-  ANT_TX[VHF/UHF antenna port] <--> TX_FILTER[Transceiver, PA, harmonic filter and antenna switch]
-  CTRL --> TX_GATE[Independent hardware TX inhibit]
-  TX_GATE --> TX_FILTER
-  USB[USB-C PD and USB data] --> POWER[PD sink, charger and power-path]
-  BAT[Removable protected battery] <--> POWER
-  POWER --> RAILS[Regulated power rails]
-  RAILS --> SOC
-  RAILS --> RX_SELECT
-  RAILS --> LORA
+  subgraph RF_RX["Receive domains"]
+    HFANT["HF antenna"] --> HFESD["HF surge / ESD / limiter"]
+    HFESD --> HFPRE["HF switched preselector + attenuator"]
+    HFPRE --> HFADC["AD9230 ADC candidate"]
+    WBANT["Wideband RX antenna"] --> WBESD["Low-C RF ESD + limiter"]
+    WBESD --> WBFILT["Switched RF filters + attenuator"]
+    WBFILT --> AD9361["AD9361 RX candidate"]
+    HFADC --> FPGA["Zynq PL capture / decimation"]
+    AD9361 --> FPGA
+  end
+
+  subgraph TX["Separate VHF/UHF transmit chain"]
+    FM["Analog FM transceiver TBD"] --> DRV["RF driver TBD"]
+    DRV --> PAGATE["RF drive mute + PA enable gate"]
+    PAGATE --> PA["QPD1000A candidate / 28 V"]
+    PA --> MATCH["Switched 2 m / 70 cm output match"]
+    MATCH --> LPF["Band-specific harmonic filters"]
+    LPF --> COUPLER["Forward / reflected detector"]
+    COUPLER --> TRSW["Fail-safe T/R switch"]
+    TRSW --> TXANT["VHF/UHF antenna port"]
+  end
+
+  subgraph LORA["LoRa / GNSS"]
+    SX["SX1262 candidate"] --> LORAANT["LoRa antenna / filter"]
+    GNSS["GNSS receiver candidate"] --> GNSSANT["GNSS antenna / filter"]
+  end
+
+  subgraph COMPUTE["Compute and user interface"]
+    ZYNQ["XC7Z020 CLG484 candidate + DDR"] --> UI["2.8 inch touchscreen"]
+    ZYNQ --> CTRL["System control / watchdog"]
+    ZYNQ --> AUDIO["Codec / mic / speaker"]
+    ZYNQ <--> SX
+    ZYNQ <--> GNSS
+    FPGA --> ZYNQ
+  end
+
+  subgraph POWER["Battery and charging"]
+    USB["USB-C connector + ESD"] --> PD["TPS26750 PD controller"]
+    PD --> CHG["BQ25756 buck-boost charger"]
+    CELL["Removable 4S2P pack"] --> BMS["BQ76952 BMS + FETs / shunt / fuse"]
+    BMS --> SYSBUS["Protected battery/system bus"]
+    CHG <--> SYSBUS
+    SYSBUS --> RAILS["Low-noise rails + PA-only 28 V boost"]
+  end
+
+  CTRL --> SAFE["Hardware safety AND-chain"]
+  LOCK["Physical TX_LOCKOUT"] --> SAFE
+  WATCH["External watchdog"] --> SAFE
+  TEMP["PA thermal trip"] --> SAFE
+  OCP["PA overcurrent / VSWR trip"] --> SAFE
+  BMS --> SAFE
+  SAFE --> PAGATE
+  SAFE --> PA
+  RAILS --> ZYNQ
+  RAILS --> AD9361
+  RAILS --> HFADC
+  RAILS --> SX
   RAILS --> GNSS
-  RAILS --> AUDIO
-  RAILS --> TX_FILTER
+  RAILS --> PA
 ```
 
-## Critical electrical boundaries
+## RF and power-domain rules
 
-1. The HF receive path and higher-frequency SDR path are separate RF sections on the same PCB. Their exact topology and shared digitization strategy remain undecided.
-2. The VHF/UHF transmitter is a separate RF chain. Its PA output must never be routed into an SDR receiver input.
-3. RF switches, filters, limiters, matching networks, shield cans, grounding and antenna switching must be selected from actual vendor reference designs and verified by RF review.
-4. The hardware transmit inhibit must default to disabled and physically interrupt the transmitter's enable/PTT path. Application software cannot override it.
-5. The battery and PD charger feed a designed power tree. USB-C input power is not connected directly to battery cells.
-6. The 15 W RF output target requires a defined duty cycle and measured thermal design; do not treat it as a validated continuous rating. US 420–430 MHz operation has additional geographic restrictions; the firmware must fail closed when current regulatory-region data is unavailable or stale.
+1. HF, wideband SDR, VHF/UHF TX, LoRa and GNSS are distinct RF domains. No PA output path may reach an SDR or LoRa input.
+2. TX antenna switching defaults to receive when unpowered. Switching must be rated for the actual 15 W target, both bands, mismatch and duty cycle.
+3. Physical TX_LOCKOUT, watchdog, thermal trip, PA overcurrent, VSWR trip, BMS fault and rail-good are hardwired into the PA enable and RF-drive mute chain. A CPU GPIO is not the safety interlock.
+4. Boot, reset, brownout, watchdog timeout, update and recovery all force PA off.
+5. The 28 V PA boost converter is separate from low-noise SDR/FPGA rails. Its switching node and current return must be isolated from sensitive RF.
+6. USB-C VBUS is never connected directly to cells. TPS26750 negotiates/controls the input path; BQ25756 performs buck-boost charging; BQ76952 monitors/protects the 4S cell groups with external FETs and fuse.
+7. The 4S2P battery is an evaluation target, not a field-approved pack. A qualified pack manufacturer must assemble and document it.
+8. The QPD1000A PA and analog FM transceiver remain unresolved candidates. No output power or TX performance is claimed until the actual RF chain is tested.
 
-## Electrical sheets to create in KiCad
+## KiCad electrical sheet partition
 
-- 00_System_Interconnect
-- 01_USB_C_PD_and_Battery
-- 02_Power_Tree_and_Monitoring
-- 03_Compute_and_Boot
-- 04_HF_Receive
-- 05_Wideband_SDR_Receive
-- 06_VHF_UHF_Transceiver_and_PA
-- 07_LoRa
-- 08_GNSS
-- 09_Audio
-- 10_Display_Controls_and_Interlocks
-- 11_Debug_Test_and_Manufacturing
+- 00_System_Interconnect — named buses, domains, connectors and global safety signals.
+- 01_USB_C_PD_Input — Type-C receptacle, ESD, PD controller, VBUS protection and USB data.
+- 02_4S_Battery_BMS — cell-group sense connector, BQ76952, cell filters, external CHG/DSG FETs, shunt, balance, secondary protection, fuse and pack connector.
+- 03_BuckBoost_Charger — BQ25756, four external switching FETs, inductor, sense elements, TS and input/output limits.
+- 04_System_Power_Tree — protected system bus, low-noise rails, current monitors, sequencing and PA-only 28 V boost.
+- 05_Zynq_Compute_DDR_Boot — XC7Z020 CLG484, DDR3L, QSPI, clocks, reset, JTAG and USB recovery.
+- 06_HF_Receive — HF antenna protection, preselector, attenuation, gain/bypass, ADC driver, anti-alias filter and AD9230.
+- 07_Wideband_Receive — antenna ESD/limiter, switched filter bank, attenuator/LNA bypass, AD9361 and clock.
+- 08_VHF_UHF_FM_Transceiver — selected bare FM transceiver, audio/PTT, reference clock and RF output interface.
+- 09_VHF_UHF_PA — driver, PA bias/drain, 28 V enable, band switching, matching, filters, coupler, T/R and thermal/VSWR trips.
+- 10_LoRa_GNSS — SX1262, RF matching/filter, GNSS receiver and independent antenna networks.
+- 11_Audio_Display_Controls — codec, speaker amp, microphone, touchscreen, physical controls and lockout switch.
+- 12_Safety_Supervisor — watchdog, power-good, thermal, overcurrent, VSWR, BMS fault, PTT qualification and hardwired PA gating.
+- 13_Debug_Test_Manufacturing — test points, programming, current measurement, calibration and production test connectors.
 
-## Unresolved before detailed schematic capture
+## Inputs required before electrical capture can be called complete
 
-- Exact receive architecture and HF receiver IC / ADC path.
-- Exact wideband SDR IC, clocking, digital interface and supported instantaneous bandwidth.
-- Exact VHF/UHF transceiver, PA, supported bands, output power and duty cycle.
-- Compute SoC, memory, storage, boot and thermal requirements.
-- Battery cell configuration, maximum discharge current, charger and protection.
-- USB-C PD controller and USB data interface.
-- GNSS, LoRa, display/touch, audio and control components.
-- Enclosure internal dimensions, actual PCB outline, mounting holes, connector positions and component height limits.
+- Exact analog FM transceiver with authentic datasheet, supported modulation/bands, package and traceable sourcing.
+- QPD1000A 144–148 MHz and 420–450 MHz load-pull/gain/efficiency/stability/thermal data, or a documented alternative PA.
+- Exact PA driver, boost converter, external MOSFETs, filter/switch/coupler and matching components.
+- Exact BQ76952 and BQ25756 variants plus external MOSFET, shunt, fuse, secondary protector and power-stage components.
+- Exact Zynq, DDR, QSPI, clock, power and package pin mapping.
+- RF port/antenna plan, enclosure internal CAD, display interface and PCB outline.
 
-**Release rule:** This block diagram is useful for architecture review only. Do not generate or order Gerbers, drills, assembly BOM or CPL from it.
+## Release rule
 
-
-## Requirements freeze update
-
-See [REV-B-REQUIREMENTS-FREEZE.md](REV-B-REQUIREMENTS-FREEZE.md). The 100 kHz–6 GHz receive goal is sequential tuning, not simultaneous full-span digitization. The first US transmit baseline is 144–148 MHz and 420–450 MHz, with 15 W maximum target and 5/10 W lower modes. Regulatory, thermal, RF and mechanical verification remain open.
+This block diagram and its companion circuit design document are the basis for KiCad capture. They are not a completed electrical schematic, routed PCB or manufacturing package. Do not order from this file. Release requires native KiCad files, ERC/DRC, footprint verification, thermal/RF/mechanical review, Gerbers, drills, approved BOM, CPL, assembly drawings and bench evidence.
