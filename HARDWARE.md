@@ -60,6 +60,22 @@ Required design work:
 
 The initial enclosure target of approximately 120 × 62 × 42 mm is only a concept reference. Final dimensions depend on battery, antennas/connectors, display, controls, RF shielding, heat dissipation, and service access. Design the enclosure only after bench prototypes establish component placement and thermal/RF constraints.
 
+### Modular controls and field repairability
+
+OUTPOST should use a serviceable enclosure with replaceable exterior mechanical parts. Frequently handled parts must be replaceable independently rather than requiring replacement of the complete radio or mainboard.
+
+Design requirements:
+- Make the push-to-talk (PTT) button cover, volume knob, channel-selector knob, power-button cover, and other frequently used rubber or plastic control pieces individually replaceable.
+- Use mechanically retained button caps, rubber boots, membranes, or gaskets that can be removed and replaced without desoldering the mainboard.
+- Mount electrical tactile switches and rotary encoders on the mainboard or on a documented, replaceable control interface. Knobs and external button covers should mechanically actuate those components.
+- Use consistent fasteners and repeatable mounting features wherever practical, with service access that does not require destroying the enclosure.
+- Design seals and button boots to protect against dust, moisture, and impact; validate the finished enclosure rather than assuming a rubber cover alone makes it weatherproof.
+- Make the display protector/bezel, enclosure halves, and external antenna connector hardware serviceable where practical.
+- Publish dimensions, drawings, material guidance, and part identifiers for replacement exterior parts so they can be reproduced or sourced separately.
+- Avoid making routine replacement of a worn rubber cover, knob, or button require replacing the PCB, display, or entire housing.
+
+The goal is field repairability: a user should be able to replace a worn or damaged exterior control part with basic tools and a separately available replacement part. The mainboard remains the integrated electronics assembly; modular mechanical parts must not compromise its electrical, RF, sealing, or structural requirements.
+
 ## Prototype validation checklist
 - [ ] Verify each module independently before integration.
 - [ ] Record current draw in idle, receive, transmit-test, GPS, display, and mesh modes.
@@ -69,3 +85,5 @@ The initial enclosure target of approximately 120 × 62 × 42 mm is only a conce
 - [ ] Verify hardware transmit inhibit electrically, including startup and fault cases.
 - [ ] Document antenna and filter configurations.
 - [ ] Record exact part numbers, revisions, firmware, and test results.
+- [ ] Verify exterior buttons, rubber boots, knobs, and seals can be replaced without desoldering or replacing the mainboard.
+- [ ] Test replacement parts for retention, tactile feel, wear, impact resistance, and dust/moisture sealing.
