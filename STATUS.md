@@ -75,3 +75,17 @@ Still not completed:
 - [ ] Implement and test application firmware and recovery path.
 
 The web-flasher document is a requirements specification, not a working flasher. Desktop Chromium is the initial target; iPhone/iPad browser support is not assumed until tested.
+
+
+## User-confirmed Rev B component-selection targets — 2026-11-27
+
+- [x] Target maximum VHF/UHF transmit output: 15 W, subject to band-specific RF design, thermal validation and regulatory limits.
+- [x] Include lower transmit power modes, targeting 5 W and 10 W where supported.
+- [x] Removable rechargeable lithium-ion battery pack accepted.
+- [x] 2.8-inch touchscreen target confirmed.
+- [x] US LoRa operating plan: 902–928 MHz, subject to regional rules and final radio configuration.
+- [x] Component-selection and engineering trade studies delegated to the project assistant.
+- [ ] Battery runtime target: 72 hours requested; operating profile is not yet defined. Continuous 15 W transmission for 72 hours is not a practical handheld-battery assumption. Establish transmit duty cycle, receive/standby time, screen use, GNSS/LoRa activity and whether spare battery swaps count before sizing the pack.
+- [ ] Build measured subsystem power budget and battery capacity estimate; do not claim 72-hour runtime until validated on hardware.
+
+These are design targets, not verified performance. The single-integrated-PCB requirement and independent physical TX inhibit remain in force.
