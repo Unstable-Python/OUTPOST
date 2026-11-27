@@ -16,7 +16,7 @@ Use one integrated mainboard wherever electrical, RF, thermal, and mechanical co
 | Zone | Intended contents | Placement constraints |
 |---|---|---|
 | Compute / digital | Embedded compute SOM, storage, system controller, USB interfaces | Keep high-speed clocks and switching noise away from sensitive RF and audio sections |
-| SDR receive | Tuner, ADC, clock, RF input protection, preselection/filtering | Isolated RF region; controlled-impedance routing; shield-can footprint |
+| SDR receive | Tuner, ADC/demodulator, clock, RF input protection, switched preselection/filter banks | Isolated RF region; controlled-impedance routing; shield-can footprint; separate HF and VHF/UHF/microwave paths as needed |
 | VHF/UHF radio | Dedicated transceiver and PA/front-end, filters, matching, antenna switch | Thermal path, RF shielding, short RF paths, separate antenna feed |
 | LoRa | SX126x-class radio, matching network, filter, antenna feed | Separate RF region and antenna feed; US 902–928 MHz configuration subject to compliance review |
 | GNSS | GNSS receiver and antenna interface | Keep clear of noisy digital and transmitter sections |
@@ -41,7 +41,7 @@ Use board-mounted switches/encoders where practical. Exterior knobs and rubber c
 
 These are blocking inputs, not details to guess:
 
-1. **SDR coverage and bandwidth:** minimum/maximum receive frequency, desired instantaneous bandwidth, supported modes, and required sensitivity/dynamic range.
+1. **SDR coverage and bandwidth:** proposed receive-only design goal is 100 kHz–6 GHz, using multiple switched RF front-end paths if necessary. This is a coverage target, not a promise of uniform sensitivity, simultaneous reception, or decoding at every frequency. Confirm the desired lower and upper limits after RF architecture and enclosure feasibility review.
 2. **VHF/UHF transmit:** exact supported amateur bands, output power, duty cycle, and thermal limit.
 3. **Compute:** exact SOM or processor, RAM/storage, Linux support, and connector/footprint availability.
 4. **Battery:** chemistry, cell count, capacity, replaceable-pack dimensions, maximum charge current, and runtime target.
@@ -49,6 +49,12 @@ These are blocking inputs, not details to guess:
 6. **Antenna system:** which three top ports are assigned to SDR, VHF/UHF, and LoRa; built-in antenna construction and RF switching strategy.
 7. **Audio:** speaker impedance/power, microphone type, headset/accessory connector.
 8. **Manufacturing:** PCB layer count and stack-up after RF review; component sourcing and PCBWay assembly availability at BOM freeze.
+
+### SDR coverage engineering note
+
+The 100 kHz–6 GHz target is likely to require more than one receiver/front-end path. For example, Analog Devices specifies 70 MHz–6 GHz receive coverage for its AD9361, so that class of RFIC alone does not cover the proposed HF range below 70 MHz. A separate HF-capable path, switching/filtering, and careful RF protection would be needed. The published tuning range of an IC also does not guarantee that a finished board has good sensitivity or linearity across that entire range; the matching networks, filters, antennas, layout, and strong-signal environment matter.
+
+The SDR is receive-only by design. Its tuning range must not expand or enable the separate VHF/UHF transmitter. Frequency coverage also does not guarantee that every signal is unencrypted, decodable, or lawful to monitor in every circumstance.
 
 ## 5. Schematic and layout sequence
 
