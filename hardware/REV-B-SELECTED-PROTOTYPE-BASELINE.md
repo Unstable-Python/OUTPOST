@@ -74,7 +74,7 @@ Qorvo source: https://www.qorvo.com/products/p/QPD1000A
 - Reset, brownout, bootloader, recovery and firmware update all default to TX disabled.
 - Use 4S2P P45B as a pack evaluation target, not as an approved battery assembly.
 - Defer the analog FM transceiver selection until genuine component documentation and traceable supply are obtained.
-- Do not approve QPD1000A until 2 m and 70 cm data is available.
+- Validate both Mitsubishi modules at the 15 W operating point, including efficiency, temperature, harmonics, spurious emissions and VSWR behavior.
 - Do not fabricate until full KiCad schematic, board, ERC/DRC, footprint verification, thermal/RF review and test evidence exist.
 
 ## 7. Next engineering sequence
