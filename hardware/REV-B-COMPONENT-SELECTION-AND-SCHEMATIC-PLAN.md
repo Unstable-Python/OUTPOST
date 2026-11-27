@@ -84,3 +84,16 @@ No Gerbers, drill files, complete KiCad schematic, routed PCB, BOM or CPL are pr
 - [ ] Routed PCB passes ERC/DRC and mechanical review
 - [ ] Gerbers, drill, BOM and CPL generated
 - [ ] PCBWay quote reviewed before order
+
+
+## 9. Intended user experience: assembled board and firmware
+
+The intended end-user experience is **install the assembled PCB, connect the battery/display/antennas and other specified non-PCB parts, then load or update OUTPOST firmware/software and configure the device**. The user should not have to solder individual ICs or manually wire the RF subsystems during normal assembly if PCBWay assembly is selected and the design is released with a complete, verified BOM and CPL.
+
+Firmware alone cannot create missing hardware. Before the device can behave as plug-and-play, the PCB must already contain the selected receiver paths, filters, RF switches, transceiver/PA, compute, power management, GNSS, LoRa and interfaces. The first prototype will also need board bring-up, bootloader/firmware installation, RF calibration or alignment where required, power validation, and transmit-inhibit testing. Some RF components may require factory configuration or calibration data.
+
+**Manufacturing/assembly target:** deliver a PCBWay-ready fabrication and SMT-assembly package so the board arrives with the specified components populated. Any parts that cannot be machine-assembled (for example, connectors, shields, battery contacts or mechanical controls) must be explicitly listed with a documented hand-assembly procedure. No assumption that every part is automatically populated.
+
+**Software target:** provide a signed/recoverable firmware update path, a first-boot setup flow, hardware self-test, RF-path detection/configuration, safe default receive-only state, and documented recovery procedure. Firmware must never bypass the physical transmit-inhibit circuit.
+
+**Acceptance target:** after assembly and initial engineering validation, a user should be able to install the board and load/update the OUTPOST software without designing circuits, soldering fine-pitch components, or manually configuring RF matching networks. This is a design goal; it is not yet demonstrated.
