@@ -41,8 +41,8 @@ Use board-mounted switches/encoders where practical. Exterior knobs and rubber c
 
 These are blocking inputs, not details to guess:
 
-1. **SDR coverage and bandwidth:** proposed receive-only design goal is 100 kHz–6 GHz, using multiple switched RF front-end paths if necessary. This is a coverage target, not a promise of uniform sensitivity, simultaneous reception, or decoding at every frequency. Confirm the desired lower and upper limits after RF architecture and enclosure feasibility review.
-2. **VHF/UHF transmit:** user requests a 20 W RF output target rather than 5 W. Treat 20 W as the desired maximum conducted output target, subject to band-specific RF design, thermal testing, battery current capability, antenna/matching, and legal authorization. Continuous 20 W operation in this compact enclosure is not yet established; duty-cycle and thermal derating must be specified and tested. Exact supported amateur bands remain TBD.
+1. **SDR coverage and bandwidth:** frozen first-prototype receive tuning goal is 100 kHz–6 GHz using separate HF (100 kHz–below 70 MHz) and wideband (70 MHz–6 GHz) paths. Tuning is sequential, not simultaneous full-span digitization. This is not a promise of uniform sensitivity or decoding at every frequency.
+2. **VHF/UHF transmit:** the current first-prototype US transmit baseline is 144–148 MHz and 420–450 MHz, with a 15 W maximum RF output target and 5 W/10 W lower-power modes where supported. Treat 15 W as the desired maximum conducted output target, subject to band-specific RF design, thermal testing, battery current capability, antenna/matching, and legal authorization. Continuous 15 W operation in this compact enclosure is not yet established; duty-cycle and thermal derating must be specified and tested. The initial US band scope is frozen as 144–148 MHz and 420–450 MHz; the 420–430 MHz segment requires geographic lockouts and rule handling. Per-band duty cycle, emissions, mismatch behavior and thermal limits remain TBD.
 3. **Compute:** select a processor/SoC that can support Linux, SDR processing, UI, offline maps, GNSS, and LoRa while fitting the single-PCB requirement. No plug-in compute module unless explicitly approved.
 4. **Battery:** user requests the largest practical removable battery that fits the final internal envelope. Battery chemistry, cell configuration, dimensions, capacity, protection, maximum discharge current, and runtime remain TBD. Size the pack and power path for the transmitter's peak current as well as compute and receiver loads. Battery capacity cannot be maximized independently of PA heat, enclosure volume, safe cell spacing, and weight.
 5. **Charging and USB data:** user requires **60 W USB-C Power Delivery input capability, with no lower-power design substitution**, and wants the same USB-C port to carry data to a computer. Design the port as a combined USB-C PD sink and USB data interface, with CC/PD negotiation, suitable USB data routing/ESD protection, and a host-accessible data interface. A 60 W input profile can be 20 V × 3 A, subject to source, cable, PD negotiation, and thermal constraints. The power path must manage charging current based on cell specifications and temperature; 60 W at the connector does not mean 60 W continuously reaches the battery.
@@ -78,14 +78,14 @@ The user interface must clearly show SCAN, HOLD, detected activity, current freq
 
 ## 5. Power and thermal architecture gates
 
-The 20 W transmitter and 60 W charging requirement materially affect the board and enclosure. They must not be treated as independent low-power features.
+The 15 W transmitter and 60 W charging requirement materially affect the board and enclosure. They must not be treated as independent low-power features.
 
 - Establish separate peak and average power budgets for receive, compute, LoRa, GNSS, audio, transmit, and charging.
 - Determine PA efficiency and worst-case DC input current at each supported transmit band and output level.
 - Provide a dedicated high-current PA supply path, appropriate copper width/planes, decoupling, protection, and temperature sensing.
 - Model and test PA heat dissipation, charger heat, processor heat, and battery temperature in the actual enclosure.
 - Prevent charging and high-power transmit from exceeding cell, connector, PCB, or enclosure temperature limits. Define safe behavior such as reducing charge current or inhibiting transmit when required.
-- Validate battery discharge current and runtime at realistic transmit duty cycles. A 60 W charger does not mean the battery can safely supply 60 W to the PA or that 20 W RF output is sustainable continuously.
+- Validate battery discharge current and runtime at realistic transmit duty cycles. A 60 W charger does not mean the battery can safely supply 60 W to the PA or that 15 W RF output is sustainable continuously.
 - The design must remain one PCB; thermal spreaders, chassis coupling, and shield cans may be mechanical/thermal parts, not separate circuit boards.
 
 ## 6. Schematic and layout sequence
@@ -117,7 +117,7 @@ This work package does not contain a validated schematic, routable PCB layout, o
 - Audio noise, feedback, and intelligibility.
 - Replaceability of PTT boot, knobs, membranes, and other wear parts without desoldering.
 - Full 60 W USB-PD input and charging thermal test using a compliant source/cable and a representative battery pack.
-- 20 W RF output, supply-current, thermal-rise, and duty-cycle tests on every intended transmit band.
+- 15 W RF output, supply-current, thermal-rise, and duty-cycle tests on every intended transmit band.
 - USB-C host data enumeration, reliable channel/file transfers, firmware update recovery, and simultaneous PD/data operation.
 - CHIRP driver/protocol integration test, if compatibility is implemented.
 
@@ -151,3 +151,10 @@ Test ZIP-code lookup, package download and integrity checks, offline map/channel
 ## Rev B mechanical envelope update
 
 The external enclosure target is now **140 mm high × 65 mm wide × 35 mm maximum deep**. This supersedes the previous enclosure references in this Rev A floorplan. The PCB outline must still be derived from measured internal geometry and actual selected component footprints; do not use the enclosure's outside dimensions as a board outline. The one-integrated-PCB requirement and all unresolved component/RF/power design gates remain in force. See `hardware/REV-B-PCB-DESIGN-GATES.md` and `3d-print/REV-B-ENCLOSURE-ENVELOPE.md`.
+
+
+## Rev B requirements freeze correction — 2026-11-27
+
+This Rev A planning document is retained for historical floorplanning context. Its former 20 W transmit references are superseded: the current maximum target is 15 W, with 5 W and 10 W modes where supported. The first US transmit frequency baseline is 144–148 MHz and 420–450 MHz, subject to regional restrictions and operator authorization. The 100 kHz–6 GHz receive goal means sequential tuning across separate HF and wideband paths, not simultaneous capture of the entire span.
+
+The current requirements baseline is [REV-B-REQUIREMENTS-FREEZE.md](REV-B-REQUIREMENTS-FREEZE.md). This document remains non-fabrication-ready; actual PCB geometry must be derived from measured internal enclosure dimensions.
