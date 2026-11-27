@@ -122,3 +122,27 @@ This work package does not contain a validated schematic, routable PCB layout, o
 - CHIRP driver/protocol integration test, if compatibility is implemented.
 
 **Engineering rule:** If a required value is unknown, mark it TBD and block the affected circuit. Do not silently invent a value just to make the schematic appear complete.
+
+
+## 9. GPS-aware regional channel profiles
+
+OUTPOST shall support location-aware channel planning so the user can enter a ZIP code to prepare a local profile, then use GNSS to update the active monitoring profile while traveling.
+
+### User workflow
+- **ZIP-code setup:** accept a ZIP code or named location, resolve it to an approximate geographic area, and offer the user a preview of the regional channel profile before saving it. ZIP code is an initial search area, not a precise position or a guarantee that every listed channel is receivable there.
+- **Regional downloads:** allow users to download offline geographic packages for selected counties, cities, travel corridors, or larger regions. Packages may include map tiles, channel/frequency records, service labels, source/provenance, geographic applicability, and database version/expiry metadata.
+- **GPS-based transitions:** while traveling, compare the GNSS position against the geographic applicability of saved profiles. When entering a new region (for example, driving from the Warsaw area toward Plymouth, Indiana), automatically load or recommend that region's monitoring scan list and show which profile is active.
+- **No-network operation:** once downloaded, regional profiles and map data must remain usable without cellular or Wi-Fi connectivity. If no matching offline package exists, retain the last valid profile and clearly indicate that regional data is unavailable or stale.
+- **User control:** provide automatic, manual, and locked-profile modes. Let the user preview changes, pin favorites, exclude channels, and restore the previous profile. Do not interrupt an active reception or user-initiated hold without a clear setting.
+- **Safe behavior:** GPS-driven profile changes may alter receive/scan lists only. They must never enable transmit, change the hardware TX-inhibit state, authorize a frequency, or silently change transmit parameters. Transmit remains governed by explicit user mode selection, hardware inhibit, radio configuration, and applicable licensing/regulatory rules.
+
+### Location and channel data requirements
+- Store channel records with frequency, modulation/mode where known, bandwidth/tone parameters where applicable, service/category, source, last-verified date, and geographic coverage metadata. Unknown fields must remain unknown rather than being guessed.
+- Distinguish a transmitter/site location from its service coverage area; do not assume a channel is receivable everywhere within a county or ZIP code.
+- Support overlapping regions and deduplicate identical records while preserving source attribution and differing site-specific parameters.
+- Use lawful, documented data sources and respect their licensing, redistribution, and attribution terms. Provide a way to refresh packages when connected and display data age.
+- Include configurable location-boundary hysteresis and minimum dwell time to prevent rapid profile switching near county or coverage boundaries. Log profile transitions and provide a manual override.
+- Do not imply that a database entry guarantees reception, that all listed communications are unencrypted, or that monitoring is lawful in every context.
+
+### Verification
+Test ZIP-code lookup, package download and integrity checks, offline map/channel access, GNSS loss and recovery, regional boundary transitions while driving, overlapping profiles, stale-data warnings, manual override, and confirmation that GPS profile switching cannot enable or configure transmission.
