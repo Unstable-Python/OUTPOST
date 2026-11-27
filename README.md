@@ -57,7 +57,7 @@ See [ROADMAP.md](ROADMAP.md), [HARDWARE.md](HARDWARE.md), [SAFETY.md](SAFETY.md)
 
 ## Initial targets — unvalidated
 
-- Approximate enclosure: 120 × 62 × 42 mm.
+- Current Rev B external enclosure target: 140 × 65 × 35 mm (supersedes the earlier 120 × 62 × 42 mm concept; internal fit remains unvalidated).
 - Prototype budget: $150–$250.
 - USB-C PD input target: up to 60 W maximum input, not a guaranteed battery charge rate.
 - Form factor: slightly thicker than a compact handheld radio.
@@ -80,3 +80,8 @@ Research, software prototypes, hardware testing, documentation, and design revie
 
 **OUTPOST — Off-grid Utility & Portable Operations System Technology**  
 **Stay Connected. Stay Prepared.**
+
+
+## Current mechanical / PCB revision
+
+The current Rev B enclosure envelope is **140 × 65 × 35 mm** (height × width × maximum depth), with a 2.8-inch touchscreen target and rugged vertical handheld-radio form. See [Rev B enclosure envelope](3d-print/REV-B-ENCLOSURE-ENVELOPE.md), [Rev B PCB design gates](hardware/REV-B-PCB-DESIGN-GATES.md), and the [OpenSCAD enclosure concept](3d-print/OUTPOST_Enclosure.scad). The PCB is not fabrication-ready; exact components, schematic, routed layout, checks, and Gerbers remain outstanding.
