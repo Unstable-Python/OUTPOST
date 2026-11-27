@@ -33,7 +33,7 @@ OUTPOST has a defined project identity and a preliminary feature vision. No inte
 
 | Metric | Current concept target | Status |
 |---|---:|---|
-| Approximate enclosure | 120 × 62 × 42 mm | Aspirational |
+| Approximate enclosure | 140 × 65 × 35 mm external | Aspirational; internal fit unvalidated |
 | Prototype budget | $150–$250 | Unvalidated |
 | USB-C PD input | Up to 60 W | Aspirational maximum input target |
 | Form factor | Slightly thicker than a compact handheld radio | Concept only |
@@ -143,3 +143,20 @@ This is an engineering architecture document only. No complete schematic, routed
 Evaluation document: [hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
 
 No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released. Manufacturing remains NOT READY TO ORDER.
+
+
+## Compute down-select and power feasibility — 2026-11-27
+
+- [x] Reopened XC7Z035 selection against AMD low-power guidance.
+- [x] Set XC7Z020 / CLG400 as the primary compute candidate for resource and power evaluation; retain XC7Z035 only as a fallback if a measured HDL resource/timing requirement demands it.
+- [x] Added a 72-hour energy-threshold table and mandatory power-state architecture.
+- [x] Retained TPS26750 only as a USB-C PD-controller candidate; it is not the battery charger or complete battery power path.
+- [ ] Build AD9361 HDL reference design on exact XC7Z020 package and verify LUT/BRAM/DSP/I/O/timing margin.
+- [ ] Run AMD XPE on the actual design and compare XC7Z020 vs XC7Z035 power.
+- [ ] Measure subsystem power states and representative normal-field-use duty cycle.
+- [ ] Select battery pack from measured energy and verified enclosure geometry.
+- [ ] Select PA, charger, regulators and power path after RF and battery requirements are quantified.
+
+Engineering note: [hardware/REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md](hardware/REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md).
+
+No exact SoC MPN, battery, PA, charger or regulator is approved. No complete electrical schematic, routed PCB, Gerbers, drill files, final BOM or CPL have been released. Manufacturing remains **NOT READY TO ORDER**.
