@@ -28,10 +28,13 @@
 - [x] Selected BQ76952 as 4S BMS candidate, BQ25756 as charger candidate and TPS26750 as USB-C PD controller candidate.
 - [x] Rebuilt preliminary BOM to distinguish selected architecture candidates from unresolved parts and remove duplicate physical device entries.
 - [x] Corrected enclosure planning dimensions to account for 21700 cell geometry.
-- [x] Updated selected prototype baseline to defer unverified analog FM transceiver selection and require QPD1000A target-band evidence.
+- [x] Down-selected Beken BK4819 as the analog FM bare-IC candidate using Beken's official product description; full datasheet/pinout/reference design and supply qualification remain gates.
+- [x] Calculated first-pass BQ25756 4S charger limits, feedback dividers, current shunts, MOSFETs and inductor from TI's 4S application data.
+- [x] Updated selected prototype baseline and safety design with the BK4819 candidate and charger starting values.
 
 ## Engineering documents
 
+- [Circuit implementation decisions — BK4819, QPD1000A and calculated charger values](hardware/REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md)
 - [Requirements freeze](hardware/REV-B-REQUIREMENTS-FREEZE.md)
 - [Selected prototype baseline](hardware/REV-B-SELECTED-PROTOTYPE-BASELINE.md)
 - [RF, battery and safety circuit design](hardware/REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md)
@@ -43,11 +46,11 @@
 
 ## Still open — cannot be represented as complete
 
-- [ ] Exact analog FM transceiver with authentic manufacturer datasheet, proven bands, footprint and traceable supply.
+- [ ] Obtain BK4819 full datasheet, exact pinout/package drawing, reference circuit, RF matching/clock requirements and traceable authorized supply.
 - [ ] QPD1000A target-band load-pull, gain, efficiency, stability and thermal evidence, or a documented alternative PA.
 - [ ] Exact PA driver, 28 V boost converter, output matching, switched harmonic filters, T/R switch, coupler and protection components.
-- [ ] Exact BQ76952 external FETs, current shunt, fuse, secondary protector, balance resistors and cell-sense network.
-- [ ] Exact BQ25756 power-stage FETs, inductor, current sense, input/output protection and thermal design.
+- [ ] Exact BQ76952 4S cell-sense network, external FETs, current shunt, fuse/interrupt capacity, secondary protector and balancing parts.
+- [ ] Validate BQ25756 first-pass circuit; select exact derated capacitors, input fuse/TVS/reverse-blocking parts, power-path details and complete thermal layout.
 - [ ] Full power tree and measured subsystem power-state budget.
 - [ ] Zynq/AD9361/AD9230 HDL build, timing closure and XPE power estimate.
 - [ ] Exact DDR3L MPN, pin mapping and routing constraints.
