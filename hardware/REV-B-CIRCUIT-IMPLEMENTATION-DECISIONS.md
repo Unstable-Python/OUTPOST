@@ -101,6 +101,16 @@ The RF path is BK4819 → band-specific preselection → calibrated attenuation/
 
 Full assumptions, test points and acceptance gates: [VHF/UHF driver down-select](REV-B-VHF-UHF-DRIVER-DOWNSELECT.md).
 
+### 2.7 Band selection and matching architecture
+
+The VHF/UHF RF interface baseline is a controlled 50-ohm system. Mitsubishi specifies its PA RF ports in 50-ohm test systems, and the PHA-13HLN+ is a 50-ohm amplifier. Do not add guessed L/C matching networks: measure complex impedance/S11 at 144/146/148 and 420/435/450 MHz and add matching only if the measured interface requires it. The BK4819 output match remains blocked on Beken's complete reference circuit.
+
+Use separate 2 m and 70 cm driver/PA paths, independent output harmonic filters, and break-before-make hardware band selection. A shared antenna requires both a high-power band selector and a high-power T/R switch. All switching must occur with PA drive and drain power disabled.
+
+MACOM MSW2050-205 is a compact PCB switch candidate (50–1000 MHz, published 0.2 dB insertion loss, 52 dB isolation, 150 W CW, 8 × 5 × 2.5 mm), but it requires a high-voltage PIN-diode bias/driver network; it is not a direct GPIO switch. Its bias requirement at the actual 15 W duty cycle and mismatch must be calculated and confirmed before selection. Fairview FMSW8004 is a connectorized 100–500 MHz / 100 W switch suitable as a bench reference, not a handheld PCB part.
+
+No RF filter or matching L/C values are frozen. They require source/load impedance, S-parameter, harmonic, insertion-loss, thermal and isolation measurements. See [VHF/UHF band selection and matching architecture](REV-B-VHF-UHF-BAND-SELECTION-MATCHING.md).
+
 ## 3. BQ25756 4S charger — first-pass values from TI's 4S reference design
 
 **Topology:** TPS26750 USB-C PD sink → protected 20 V VBUS rail → BQ25756 four-switch buck-boost charger → protected 4S2P pack. The BQ25756 is not connected directly to raw USB VBUS without the PD/power-path and input protection circuitry.
