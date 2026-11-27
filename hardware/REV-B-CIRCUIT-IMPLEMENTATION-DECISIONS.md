@@ -119,7 +119,7 @@ Use a dedicated four-switch buck-boost converter from the protected 4S pack to a
 - Datasheet: https://www.ti.com/lit/ds/symlink/lm5176.pdf
 - TI LM5176EVM-HP is a useful 6–36 V to 12 V / 12 A topology reference, not a drop-in OUTPOST circuit.
 
-First-pass sizing uses a 15 W RF output scenario table at 25–40% assumed PA efficiency. Until actual 15 W efficiency is measured, reserve 12.5 V / 6 A (75 W) output capability and an 8 A battery input path at minimum pack voltage. These are engineering envelopes, not the PA's final current limit. The actual PA current trip must be set from measured module SOA, wiring, connector and thermal limits.
+First-pass sizing uses the Mitsubishi typical curves: about 2.5 A at 12.5 V for the 2 m 15 W chart point and about 3.0 A at 12.5 V for the 435 MHz UHF 15 W chart point. These are not bench results. Retain 12.5 V / 6 A (75 W) output capacity and an 8 A battery input path as conservative headroom; actual PA current trips require bench measurements. See [PA 15 W datasheet operating points](REV-B-PA-15W-DATASHEET-OPERATING-POINTS.md). These are engineering envelopes, not the PA's final current limit. The actual PA current trip must be set from measured module SOA, wiring, connector and thermal limits.
 
 The selected driver is PHA-13HLN+ and needs a separate +8 V rail (about 234 mA typical per active device). Mitsubishi VGG/bias control is also separate and hardware-inhibited. Neither the driver rail nor PA bias may be enabled by software alone.
 
