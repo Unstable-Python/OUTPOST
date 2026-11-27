@@ -60,7 +60,7 @@ Qorvo source: https://www.qorvo.com/products/p/QPD1000A
 ## 5. USB-C PD, charger and BMS
 
 - PD controller candidate: TI TPS26750, configured for a 20 V / 3 A (60 W) USB-C sink contract, subject to TI reference design and connector protection.
-- Charger candidate: TI BQ25756, four-switch buck-boost charger supporting 4S Li-ion. First-pass values now documented in `REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md`: R_ICHG 24.9 kΩ (~2 A), R_ILIM_HIZ 20.0 kΩ (~2.5 A with 2 mΩ input shunt), 5 mΩ battery shunt, 249 kΩ / 25.1 kΩ FB divider, 1.000 MΩ / 6.98 kΩ / 58.3 kΩ ACUV/ACOV divider, four AONS66614 MOSFETs and 10 µH IHLP76767GZ-01 inductor. At least 80 µF effective input and output capacitance after derating. Exact capacitors, thermal layout and power-path validation remain open.
+- Charger candidate: TI BQ25756, four-switch buck-boost charger supporting 4S Li-ion. First-pass values now documented in `REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md`: R_ICHG 26.1 kΩ (~2 A), R_ILIM_HIZ 21.0 kΩ (~2.5 A with 2 mΩ input shunt), 5 mΩ battery shunt, 249 kΩ / 25.1 kΩ FB divider, 1.000 MΩ / 6.98 kΩ / 58.3 kΩ ACUV/ACOV divider, four AONS66614 MOSFETs and 10 µH IHLP76767GZ-01 inductor. At least 80 µF effective input and output capacitance after derating. Exact capacitors, thermal layout and power-path validation remain open.
 - BMS candidate: TI BQ76952 configured for 4S, with external charge/discharge FETs, shunt, cell sense filters, balancing, secondary protection and fuse. The exact variant is not released.
 - Initial firmware charge-current target is 2 A pack current pending pack vendor approval and thermal validation. This is not a final setting or a substitute for hardware current limits.
 - 60 W is input capability, not a 60 W cell charge-rate target.
