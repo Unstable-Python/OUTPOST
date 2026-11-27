@@ -97,3 +97,50 @@ Firmware alone cannot create missing hardware. Before the device can behave as p
 **Software target:** provide a signed/recoverable firmware update path, a first-boot setup flow, hardware self-test, RF-path detection/configuration, safe default receive-only state, and documented recovery procedure. Firmware must never bypass the physical transmit-inhibit circuit.
 
 **Acceptance target:** after assembly and initial engineering validation, a user should be able to install the board and load/update the OUTPOST software without designing circuits, soldering fine-pitch components, or manually configuring RF matching networks. This is a design goal; it is not yet demonstrated.
+
+
+## 10. Updated user-confirmed targets — 2026-11-27
+
+- Maximum VHF/UHF RF output target: **15 W**, with 5 W and 10 W lower-power modes where supported. This is a target pending band-specific PA selection, thermal analysis and regulatory review.
+- Battery: removable rechargeable lithium-ion pack.
+- Endurance: **72 hours of normal field operation**, with intermittent transmission; not 72 hours continuous transmit. The exact workload profile must be modeled and later measured.
+- Display: 2.8-inch touchscreen target.
+- LoRa: US 902–928 MHz operating plan.
+- USB-C PD: retain up to 60 W external input capability as a target. This is not the battery charge rate.
+- Architecture constraint: exactly one integrated PCB; no daughterboards or plug-in radio modules without explicit user approval.
+- The engineering/component selection work is delegated to the project assistant; request user input only where a decision materially changes the architecture.
+
+## 11. Preliminary silicon shortlist and architecture decision
+
+This is a shortlist for schematic entry, not a final approved BOM. Exact orderable suffixes, package, lifecycle, supply availability, reference layouts, thermal characteristics and footprint land patterns must be verified before placement.
+
+| Function | Preliminary candidate | Why it is on the shortlist | Remaining verification |
+|---|---|---|---|
+| Wideband SDR RFIC | Analog Devices AD9361 | Official product documentation specifies 70 MHz–6 GHz tuning and includes reference designs, HDL and Linux/no-OS drivers. | Confirm exact RF bands, front-end filters/switches, clocking, LVDS routing, calibration, package/footprint, thermal and current sourcing. |
+| SDR digital baseband / main compute candidate | AMD/Xilinx Zynq-7000 family; evaluate XC7Z020 first and XC7Z035 as higher-headroom alternative | Combines dual ARM Cortex-A9 processing system with programmable logic. ADI documents AD9361 HDL interfaces and DMA paths implemented in FPGA logic, making this a technically aligned architecture for a one-board SDR. | Benchmark Linux UI, map rendering and SDR processing; determine LUT/BRAM/DSP/DDR needs; confirm boot/security/update chain, DDR routing, power and thermal budget. Select exact part only after benchmark and lifecycle/supply check. |
+| LoRa transceiver | Semtech SX1262 | Official Semtech specification covers 150–960 MHz, supporting the planned US 902–928 MHz region; integrated PA capability up to +22 dBm. | RF matching/filtering, antenna isolation, regulatory configuration, conducted/radiated output and coexistence test. |
+| USB-C PD sink/controller | TI TPS26750 as a candidate for the 60 W input path | TI documentation describes sink capability across 5–21 V and 3 A/5 A power paths, covering a 60 W class input when paired with a suitable source/cable and system power path. | Validate exact sink configuration, firmware/configuration, connector protection, cable/current negotiation, thermal design and interaction with battery charger/power-path controller. It is not itself the complete battery charger. |
+
+### Architecture recommendation at this stage
+
+Use an **ARM + FPGA SoC directly on the single PCB** as the leading architecture to investigate. The FPGA fabric handles the AD9361 high-rate LVDS sample interface, deterministic timing and DMA; the ARM side runs embedded Linux, user interface, navigation and higher-level radio services. The AD9361 and SX1262 remain separate RF silicon on the same board. This avoids an off-board SDR/FPGA daughtercard and aligns with the one-integrated-PCB requirement.
+
+The XC7Z020 is the lower-complexity starting point for a prototype evaluation; XC7Z035 is the higher-resource fallback if the required FPGA processing, Linux workload or interfaces exceed the smaller device. Neither is selected for production yet. The ADI ADRV9361-Z7035 reference platform demonstrates an AD9361 paired with a Zynq-7035 and provides a useful architectural precedent, but OUTPOST must implement the chips on its own single PCB rather than use that module as a daughterboard.
+
+### Key references
+
+- AD9361 product page, datasheet, HDL and Linux/no-OS resources: https://www.analog.com/en/products/ad9361.html
+- ADI FPGA/HDL reference note for AD9361 and Zynq data paths: https://www.analog.com/media/en/reference-design-documentation/reference-designs/CN0412.pdf
+- AMD Zynq-7000 family selection guide: https://www.amd.com/content/dam/xilinx/support/documents/selection-guides/zynq-7000-product-selection-guide.pdf
+- Semtech SX1262 specifications and current datasheet: https://www.semtech.com/products/wireless-rf/lora-connect/sx1262
+- TI TPS26750 USB-C PD controller datasheet: https://www.ti.com/lit/ds/symlink/tps26750.pdf
+
+## 12. Next engineering gates
+
+1. Obtain and compare the Zynq-7020 and Zynq-7035 package-specific pinout, power, DDR and boot requirements; estimate board area and thermal load.
+2. Select the exact AD9361 interface topology, reference clock and RF front-end partition; add a distinct HF receiver path for 100 kHz–70 MHz.
+3. Define US amateur transmit band coverage and select a transceiver/PA/filter chain capable of the 15 W target only on supported bands.
+4. Define field-use power profile and model 72-hour battery capacity with measured or vendor-supported subsystem currents and realistic reserve.
+5. Select the complete battery charger/power-path architecture separately from the 60 W USB-C PD sink controller.
+6. Select display, touch controller, GNSS, audio codec/amplifier, storage, controls and antennas using exact datasheets and mechanical drawings.
+7. Only then create the detailed KiCad schematic and verified footprint library.
