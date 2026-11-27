@@ -14,7 +14,7 @@ Use four electrically and physically separated RF domains:
 3. VHF/UHF analog FM transmit: 144–148 MHz and 420–450 MHz baseline.
 4. LoRa: US 902–928 MHz through SX1262.
 
-Do not use one broadband antenna switch to connect every chain. Use separate antenna ports / internal antennas where packaging allows. If the enclosure requires shared antennas, the final switch topology must be explicitly designed for frequency isolation, power handling and fail-safe states. The 15 W PA output must never have a conductive path to either SDR receiver input or the LoRa RF input.
+Do not use one broadband antenna switch to connect every chain. Use separate antenna ports / internal antennas where packaging allows. If the enclosure requires shared antennas, the final switch topology must be explicitly designed for frequency isolation, power handling and fail-safe states. The 15 W PA output must never have a conductive path to either SDR receiver input or the LoRa RF input. See `REV-B-TX-MAINBOARD-INTEGRATION.md` for proposed TX net names and sequencing, and `REV-B-RF-BENCH-VALIDATION-PLAN.md` for the staged bench test plan.
 
 Place the VHF/UHF PA, output matching/filter network and antenna connector at one board edge, with a continuous thermal spreader to the enclosure. Keep the AD9361, HF ADC/front end, GNSS and LoRa sections away from the PA drain node, boost converter switch node, antenna feed and digital clock harmonics. Partition grounds by placement/current return and join them according to RF/PCB stack-up review; do not split a high-speed ground plane casually.
 
@@ -22,25 +22,26 @@ Place the VHF/UHF PA, output matching/filter network and antenna connector at on
 
 ### 2.1 Signal chain
 
-Beken BK4819 candidate (official Beken product page confirms half-duplex analog FM, 18–620 MHz, 3.0–3.6 V, QFN32 4×4 mm and 7 dBm on-chip RF PA; full datasheet/pinout/reference circuit and authorized supply still required)
-→ low-level RF driver (TBD)
-→ driver bias/current monitor
-→ hardware band selection and RF driver
-→ one selected Mitsubishi RA30H1317M1 (2 m) or RA30H3847M1 (70 cm) PA module
-→ independent 2 m / 70 cm harmonic filter
-→ forward/reflected detector and fail-safe T/R switch
-→ directional coupler / forward-reflected detector
-→ high-power T/R relay or RF switch with verified 15 W CW/peak rating
-→ TX antenna port.
+Beken BK4819 candidate (full datasheet/pinout/reference output network and authorized supply still required)
+→ band-specific low-power selection and calibrated attenuation/level control
+→ one selected Mini-Circuits PHA-13HLN+ driver (separate 2 m and 70 cm devices; +8 V)
+→ one selected Mitsubishi RA30H1317M1 (2 m) or RA30H3847M1 (70 cm) PA module (12.5 V drain, controlled VGG)
+→ independent band-specific harmonic filter
+→ high-power band selector (if one shared antenna is retained)
+→ forward/reflected directional coupler and detector
+→ fail-safe high-power T/R switch
+→ antenna port.
+
+The driver down-select is provisional: exact gain/P1dB at 144–148 and 420–450 MHz must be confirmed. The band selector and T/R switch are separate functions. Do not merge PA outputs or switch RF while PA drive/drain is active.
 
 Selected PA devices: Mitsubishi Electric RA30H1317M1-501 for 135–175 MHz (2 m) and RA30H3847M1-501 for 378–470 MHz (70 cm). Both are manufacturer-documented 30 W modules at 12.5 V and cover the OUTPOST target bands. They will be operated at a controlled 15 W target; that operating point must be measured and validated. Datasheets: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h1317m1.pdf and https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h3847m1.pdf.
 
 ### 2.2 Required PA supply and fault controls
 
-- 4S battery (12.0–16.8 V) feeds a dedicated, current-limited 12.5 V regulated buck-boost rail for the PA modules. The 12.5 V rail must remain in range across the approved pack operating window.
-- Converter must be sized from measured PA drain current at the controlled 15 W operating point and required duty cycle, including startup and mismatch margin. Do not size from the modules' 30 W rating alone.
+- 4S battery (12.0–16.8 V) feeds a dedicated LM5176-based four-switch buck-boost candidate for the 12.5 V PA drain rail. Provisional design envelope is 75 W / 6 A output and 8 A battery input path; external power components and current-trip values remain open pending measured 15 W PA current/efficiency. See `REV-B-12V5-PA-POWER-SUPPLY.md`.
+- Converter must be finalized from measured PA drain current at the controlled 15 W operating point and required duty cycle, including startup and mismatch margin. Do not size from the modules' 30 W rating alone.
 - PA drain supply has a normally-off high-side load switch / eFuse, input fuse, current sense and hardware overcurrent trip.
-- PA module VGG gate-bias and VDD drain sequencing must follow each Mitsubishi datasheet; hardware must default VGG to the off state and remove RF drive before PA shutdown.
+- Provide a separate +8 V driver rail for the selected PHA-13HLN+ and controlled VGG/bias for the selected Mitsubishi PA. PA module VGG gate-bias and VDD drain sequencing must follow each Mitsubishi datasheet; hardware must default VGG to the off state and remove RF drive before PA shutdown.
 - A PA overtemperature sensor is mounted at the transistor thermal land / heat spreader. An independent comparator or safety supervisor removes PA enable on overtemperature; firmware telemetry is secondary.
 - Forward/reflected power detector trips on excessive VSWR/reflected power. Its threshold must be derived from the PA safe-operating-area and coupler calibration, not an arbitrary value.
 - A watchdog-controlled PA_EN is AND-gated with physical TX_LOCKOUT, thermal-safe, supply-good, valid-band, valid-frequency and T/R-state signals. Default pull-downs force PA off when any controller is unpowered or disconnected.
