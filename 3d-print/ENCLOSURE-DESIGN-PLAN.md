@@ -67,3 +67,8 @@ The current concept envelope is 70 × 145 × 34 mm. Treat it only as a starting 
 The existing `3d-print/OUTPOST_Enclosure.scad` is a preliminary mock-up. It does not establish internal dimensions, final PCB outline, selected battery fit, display fit, RF performance, thermal adequacy, sealing, or impact resistance. No enclosure should be described as print-ready until it is checked against the selected components and assembled PCB.
 
 Unknown dimensions remain explicitly TBD. The next useful inputs are actual component drawings/datasheets and a provisional battery format; the board and housing can be iterated together before the first print.
+
+
+## Rev B envelope supersession
+
+The current external target is **140 mm high × 65 mm wide × 35 mm maximum deep**. This supersedes the earlier 70 × 145 × 34 mm concept envelope. The Rev B OpenSCAD model scales the previous visual mock-up to this external bounding box; it does not yet establish internal cavity, battery, display, PCB, RF, thermal, or sealing fit. See `3d-print/REV-B-ENCLOSURE-ENVELOPE.md`.
