@@ -32,7 +32,7 @@ The enclosure currently suggests these external interfaces, all pending measurem
 - Front: 2.8-inch touchscreen target and physical control wells.
 - Side: PTT and TX-lockout apertures.
 - Top: three antenna pass-throughs. Assign each connector to a specific RF subsystem only after antenna and RF architecture are frozen.
-- Bottom: USB-C opening designed for 60 W USB Power Delivery input.
+- Bottom: USB-C opening designed for 60 W USB Power Delivery input and USB data connection to a host computer.
 - Rear: removable rear cover and battery-door concept; maximize removable battery capacity within the validated enclosure and thermal envelope.
 
 Use board-mounted switches/encoders where practical. Exterior knobs and rubber caps must be replaceable without soldering. PTT must actuate a board-level switch through a sealed, replaceable boot or membrane. A separate hardware transmit-inhibit control must disable the transmitter electrically.
@@ -45,7 +45,12 @@ These are blocking inputs, not details to guess:
 2. **VHF/UHF transmit:** user requests a 20 W RF output target rather than 5 W. Treat 20 W as the desired maximum conducted output target, subject to band-specific RF design, thermal testing, battery current capability, antenna/matching, and legal authorization. Continuous 20 W operation in this compact enclosure is not yet established; duty-cycle and thermal derating must be specified and tested. Exact supported amateur bands remain TBD.
 3. **Compute:** select a processor/SoC that can support Linux, SDR processing, UI, offline maps, GNSS, and LoRa while fitting the single-PCB requirement. No plug-in compute module unless explicitly approved.
 4. **Battery:** user requests the largest practical removable battery that fits the final internal envelope. Battery chemistry, cell configuration, dimensions, capacity, protection, maximum discharge current, and runtime remain TBD. Size the pack and power path for the transmitter's peak current as well as compute and receiver loads. Battery capacity cannot be maximized independently of PA heat, enclosure volume, safe cell spacing, and weight.
-5. **Charging:** user requirement is **60 W USB-C charging input, with no lower-power design substitution**. Design for USB Power Delivery negotiation and a 60 W input capability (for example, a 20 V × 3 A power profile), with appropriate USB-C cable/source requirements, PD sink controller, input protection, power-path management, thermal design, and charge-current control. A 60 W input rating is not a guarantee that 60 W reaches the cells continuously; actual battery charge power/current must be limited by cell specifications, temperature, and charger thermal limits. Validate the complete charge path at full input power.
+5. **Charging and USB data:** user requires **60 W USB-C Power Delivery input capability, with no lower-power design substitution**, and wants the same USB-C port to carry data to a computer. Design the port as a combined USB-C PD sink and USB data interface, with CC/PD negotiation, suitable USB data routing/ESD protection, and a host-accessible data interface. A 60 W input profile can be 20 V × 3 A, subject to source, cable, PD negotiation, and thermal constraints. The power path must manage charging current based on cell specifications and temperature; 60 W at the connector does not mean 60 W continuously reaches the battery.
+   - Provide USB data access for channel import/export, backups, firmware/software updates, and file transfer.
+   - Provide a documented host protocol/API for OUTPOST channel management, plus standard file formats such as CSV where practical.
+   - **CHIRP compatibility is a software/protocol requirement, not automatic from having USB data.** CHIRP supports specific radio models and drivers; OUTPOST will need a dedicated CHIRP driver or a deliberately implemented compatible programming protocol, followed by testing with the CHIRP project. Do not claim native CHIRP support until a driver/protocol exists and is accepted/works in supported CHIRP builds.
+   - Preserve built-in channel management even if a user never installs CHIRP. The USB link should enumerate reliably on common desktop operating systems; exact USB class/interface (for example, CDC serial plus a file-transfer interface) remains a design decision.
+   - Support safe import validation, channel limits, backups/rollback, and explicit confirmation before writing radio memories or changing transmit-related settings.
 6. **Display:** 2.8-inch touchscreen target accepted; exact module, dimensions, resolution, interface, connector, and touch controller TBD.
 7. **Antenna system:** which three top ports are assigned to SDR, VHF/UHF, and LoRa; built-in antenna construction and RF switching strategy remain TBD.
 8. **Audio:** speaker impedance/power, microphone type, headset/accessory connector remain TBD.
@@ -85,13 +90,13 @@ The 20 W transmitter and 60 W charging requirement materially affect the board a
 
 ## 6. Schematic and layout sequence
 
-1. Create hierarchical schematics for power, compute, SDR, VHF/UHF, LoRa, GNSS, audio, controls, display, and expansion.
+1. Create hierarchical schematics for power, compute, SDR, VHF/UHF, LoRa, GNSS, audio, controls, display, USB-C/PD/data, and expansion.
 2. Select exact parts from manufacturer datasheets and verify lifecycle, footprint, pinout, voltage, current, and assembly availability.
 3. Define power-tree budgets and protection before selecting regulators or routing high-current paths.
 4. Complete RF partitioning, impedance requirements, filtering, shielding, antenna switching, and test access.
 5. Reconcile board outline and connector locations against measured enclosure CAD.
 6. Assign footprints and create placement constraints and keep-outs.
-7. Route critical power, clocks, differential interfaces, and RF nets using the selected stack-up.
+7. Route critical power, clocks, differential interfaces, USB, and RF nets using the selected stack-up.
 8. Run ERC, DRC, power-integrity review, RF layout review, thermal review, and mechanical fit review.
 9. Generate Gerbers, drill files, BOM with manufacturer part numbers, CPL/centroid, assembly drawings, and fabrication notes.
 10. Order a prototype run; perform bring-up and conducted RF tests before field use or a production order.
@@ -113,5 +118,7 @@ This work package does not contain a validated schematic, routable PCB layout, o
 - Replaceability of PTT boot, knobs, membranes, and other wear parts without desoldering.
 - Full 60 W USB-PD input and charging thermal test using a compliant source/cable and a representative battery pack.
 - 20 W RF output, supply-current, thermal-rise, and duty-cycle tests on every intended transmit band.
+- USB-C host data enumeration, reliable channel/file transfers, firmware update recovery, and simultaneous PD/data operation.
+- CHIRP driver/protocol integration test, if compatibility is implemented.
 
 **Engineering rule:** If a required value is unknown, mark it TBD and block the affected circuit. Do not silently invent a value just to make the schematic appear complete.
