@@ -169,3 +169,14 @@ Key implementation decisions and cautions:
 - AD9361 LVDS, clocking and RF supply partition must follow the Analog Devices reference design; HF receive below 70 MHz remains a separate required path.
 
 The XC7Z035 remains the lead compute candidate, conditional on exact package fit, availability/lifecycle, power, thermal and enclosure checks. This architecture note is not a completed schematic or verified BOM. Manufacturing status remains NOT READY TO ORDER.
+
+
+## 15. Compute memory and boot evaluation — 2026-11-27
+
+Added [REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md](REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md). AMD documentation confirms XC7Z035 package families include FBG676, FFG676 and FFG900. FBG676/FFG676 are the first packages to evaluate; exact suffix and package selection remain open pending pin allocation, footprint, lifecycle, supply and enclosure fit.
+
+Analog Devices' ADRV9361-Z7035 reference design uses two Micron MT41K256M16HA-125 DDR3L devices for a 32-bit, 1 GB interface at up to 1,066 MT/s, and 256-Mbit QSPI. These are reference candidates only: verify current lifecycle/stock, exact ordering codes, memory timing, QSPI image capacity and secure-boot/update support before approving any MPN.
+
+The reference module is 100 × 62 mm, which is a material mechanical warning for OUTPOST. The reference architecture does not prove that the design fits the handheld internal envelope or meets the 72-hour power target.
+
+No exact memory/flash MPNs approved; no complete KiCad schematic or manufacturing files released. Manufacturing remains NOT READY TO ORDER.
