@@ -1,0 +1,33 @@
+pin,name,direction,function,initial_capture_note
+1,GPIO5,I/O,General purpose GPIO,Check boot/default state and mux
+2,GPIO6,I/O,General purpose GPIO,Check boot/default state and mux
+3,VCC,PWR_IN,Digital supply 2.6-3.6V,Local decoupling
+4,XO,OUTPUT,26MHz crystal oscillator output,Crystal load network per selected crystal
+5,XI,INPUT,26MHz crystal oscillator input,Crystal load network per selected crystal
+6,NC,NC,No connect,No connect
+7,NC,NC,No connect,No connect
+8,EARO,OUTPUT,Earpiece/audio output,Audio coupling and load to be designed
+9,NC,NC,No connect,No connect
+10,NC,NC,No connect,No connect
+11,VCC,PWR_IN,Analog supply 2.6-3.6V,Local filtered decoupling
+12,NC,NC,No connect,No connect
+13,MICN,INPUT,Microphone negative input,Audio front-end per reference
+14,MICP,INPUT,Microphone positive input,Audio front-end per reference
+15,LNAIN,RF_INPUT,Single-ended FM receive input,DC block and RF input match per datasheet
+16,NC,NC,No connect,No connect
+17,PAOUT,RF_OUTPUT,Single-ended FM transmit output,DC block and output match; measure before driver interface
+18,VRAMP,OUTPUT,PA regulator output,Connect only as manufacturer reference requires
+19,NC,NC,No connect,No connect
+20,NC,NC,No connect,No connect
+21,NC,NC,No connect,No connect
+22,NC,NC,No connect,No connect
+23,NC,NC,No connect,No connect
+24,NC,NC,No connect,No connect
+25,SCK,INPUT,Three-wire serial clock,Host interface max 8MHz
+26,SCN,INPUT,Three-wire serial chip select,Host interface timing per datasheet
+27,SDATA,BIDIRECTIONAL,Three-wire serial data,Bidirectional bus with turnaround
+28,GPIO0,I/O,General purpose GPIO,Check boot/default state and mux
+29,GPIO1,I/O,General purpose GPIO,Check boot/default state and mux
+30,GPIO2,I/O,General purpose GPIO,Check boot/default state and mux
+31,GPIO3,I/O,General purpose GPIO,Check boot/default state and mux
+32,GPIO4,I/O,General purpose GPIO,Check boot/default state and mux
