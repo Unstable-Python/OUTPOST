@@ -86,7 +86,7 @@ The 60 W input target should be implemented as a supported negotiated profile (f
 
 ## 6. Immediate design tasks
 
-1. Down-select compute to XC7Z020 CLG400 for reference-design/resource evaluation; keep XC7Z035 as a fallback.
+1. Down-select compute to XC7Z020 CLG484 for reference-design/resource evaluation; keep XC7Z035 as a fallback.
 2. Obtain the official 7Z020 CLG400 pinout, package drawing, datasheet and land pattern.
 3. Build the AD9361 reference HDL on 7Z020 and produce a utilization/timing report.
 4. Run AMD XPE for the actual PS/PL configuration; do not use a generic board-power estimate.
