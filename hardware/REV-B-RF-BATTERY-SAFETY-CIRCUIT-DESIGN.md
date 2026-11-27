@@ -25,22 +25,22 @@ Place the VHF/UHF PA, output matching/filter network and antenna connector at on
 Beken BK4819 candidate (official Beken product page confirms half-duplex analog FM, 18–620 MHz, 3.0–3.6 V, QFN32 4×4 mm and 7 dBm on-chip RF PA; full datasheet/pinout/reference circuit and authorized supply still required)
 → low-level RF driver (TBD)
 → driver bias/current monitor
-→ PA enable gate
-→ 28 V PA supply switch/current monitor
-→ QPD1000A candidate with band-specific output matching
-→ switched 2 m / 70 cm low-pass filter network
+→ hardware band selection and RF driver
+→ one selected Mitsubishi RA30H1317M1 (2 m) or RA30H3847M1 (70 cm) PA module
+→ independent 2 m / 70 cm harmonic filter
+→ forward/reflected detector and fail-safe T/R switch
 → directional coupler / forward-reflected detector
 → high-power T/R relay or RF switch with verified 15 W CW/peak rating
 → TX antenna port.
 
-Qorvo QPD1000A remains a candidate only. Qorvo describes a 30–1215 MHz GaN device with 28 V drain and a 6×5 mm package; its public headline load-pull figures do not establish the required performance at 144–148 or 420–450 MHz. Do not freeze its output network, bias, PA boost rating or output-power claim until Qorvo supplies target-band load-pull, gain, PAE, bias, stability, thermal and mismatch data. If unavailable, select two documented band-specific PA stages rather than guess a broadband match.
+Selected PA devices: Mitsubishi Electric RA30H1317M1-501 for 135–175 MHz (2 m) and RA30H3847M1-501 for 378–470 MHz (70 cm). Both are manufacturer-documented 30 W modules at 12.5 V and cover the OUTPOST target bands. They will be operated at a controlled 15 W target; that operating point must be measured and validated. Datasheets: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h1317m1.pdf and https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h3847m1.pdf.
 
 ### 2.2 Required PA supply and fault controls
 
-- 4S battery (12.0–16.8 V) feeds a dedicated, current-limited 28 V boost converter for the PA only.
-- Converter must be sized from measured PA drain current at target bands and required duty cycle, including startup and mismatch margin. No power rating is assigned until Qorvo data exists.
+- 4S battery (12.0–16.8 V) feeds a dedicated, current-limited 12.5 V regulated buck-boost rail for the PA modules. The 12.5 V rail must remain in range across the approved pack operating window.
+- Converter must be sized from measured PA drain current at the controlled 15 W operating point and required duty cycle, including startup and mismatch margin. Do not size from the modules' 30 W rating alone.
 - PA drain supply has a normally-off high-side load switch / eFuse, input fuse, current sense and hardware overcurrent trip.
-- PA gate/bias sequence must follow the final device datasheet: drain/bias order, gate voltage, discharge and shutdown timing are hardware-enforced.
+- PA module VGG gate-bias and VDD drain sequencing must follow each Mitsubishi datasheet; hardware must default VGG to the off state and remove RF drive before PA shutdown.
 - A PA overtemperature sensor is mounted at the transistor thermal land / heat spreader. An independent comparator or safety supervisor removes PA enable on overtemperature; firmware telemetry is secondary.
 - Forward/reflected power detector trips on excessive VSWR/reflected power. Its threshold must be derived from the PA safe-operating-area and coupler calibration, not an arbitrary value.
 - A watchdog-controlled PA_EN is AND-gated with physical TX_LOCKOUT, thermal-safe, supply-good, valid-band, valid-frequency and T/R-state signals. Default pull-downs force PA off when any controller is unpowered or disconnected.
