@@ -184,3 +184,15 @@ The earlier ADRV9361-Z7035 DDR topology and pin mapping must not be copied into 
 - [ ] Bench-measure HF sensitivity, dynamic range, spurs, power and thermal behavior before schematic lock.
 
 Evaluation: [hardware/REV-B-HF-RECEIVER-PATH-EVALUATION.md](hardware/REV-B-HF-RECEIVER-PATH-EVALUATION.md). This is a prototype candidate, not a validated receiver or released BOM item.
+
+
+## Order-readiness release control — 2026-11-27
+
+<badge>HOLD — NOT READY TO ORDER</badge>
+
+- [x] Created a single release definition and manufacturing checklist in [REV-B-ORDER-READINESS-RELEASE-PLAN.md](hardware/REV-B-ORDER-READINESS-RELEASE-PLAN.md).
+- [x] Opened [GitHub issue #1](https://github.com/Unstable-Python/OUTPOST/issues/1) to track all release-blocking requirements, RF, compute, power, mechanical, electrical, manufacturing and bring-up evidence.
+- [ ] Complete all release-blocking tasks and attach test reports/artifacts before approving fabrication.
+- [ ] Generate and validate a single frozen KiCad/Gerber/BOM/CPL release package.
+
+The current project has architecture and evaluation notes, not a complete electrically verified KiCad project or manufacturing package. Do not place a PCBWay fabrication or assembly order from the current files.
