@@ -83,6 +83,24 @@ The manufacturer datasheets establish band coverage and rated 30 W capability; t
 
 Mitsubishi recommends adequate heat sinking, keeping case temperature below 60°C under standard conditions (90°C extreme), and warns that severe mismatch can damage RA-series modules. The final equipment must include calibrated reflected-power protection and thermal shutdown.
 
+### 2.6 Driver-stage down-select — Mini-Circuits PHA-13HLN+ (provisional)
+
+Use two independent Mini-Circuits PHA-13HLN+ devices, one in the 2 m chain and one in the 70 cm chain. The device's published 1 MHz–1 GHz range covers both bands. At 250 MHz the datasheet lists 23.0 dB typical gain and +28.4 dBm P1dB; at 500 MHz it lists 22.7 dB and +28.7 dBm. It operates from 8 V at approximately 234 mA typical (251 mA maximum in the datasheet conditions), in SOT-89.
+
+- Datasheet: https://www.minicircuits.com/pdfs/PHA-13HLN%2B.pdf
+- Family overview: https://www.minicircuits.com/ads/PHA_13_23.html
+- Distributor listing: https://www.digikey.com/en/products/detail/mini-circuits/PHA-13HLN/13927466
+
+This is a **provisional** down-select, not an approved production part. The datasheet does not tabulate exact gain/P1dB at 144–148 or 420–450 MHz. Confirm those exact frequencies with Mini-Circuits or bench measurements. Follow the manufacturer's TB-969-13HLN+ characterization layout and thermal recommendations.
+
+The BK4819's listed 7 dBm output must not feed the PHA-13HLN+ directly at full level. The approximately 23 dB typical gain means a first-order total attenuation near 13 dB is needed to target +17 dBm output. Implement calibrated fixed-plus-adjustable RF attenuation/level control and set it from measured source power and measured gain. The +17 dBm level is the Mitsubishi module's published 50 mW rated-output test drive, **not** an assumed 15 W operating drive. Calibrate the actual 15 W operating point using PA VGG and/or RF drive on a 50-ohm bench.
+
+Provide separate 8 V power gating for each driver, with only the selected band enabled. Budget about 1.9 W DC per active driver from its typical 8 V / 234 mA data; confirm regulator and thermal performance in the enclosure. The SOT-89 package requires the manufacturer-recommended copper land/heat-spreading pattern.
+
+The RF path is BK4819 → band-specific preselection → calibrated attenuation/level control → selected PHA-13HLN+ → selected Mitsubishi PA. Do not freeze attenuator values, matching L/C values, or an RF switch until source/load impedances, S-parameters and exact-frequency performance are measured. Preserve hardwired RF mute, physical lockout, break-before-make band selection, PA sequencing and all existing safety interlocks.
+
+Full assumptions, test points and acceptance gates: [VHF/UHF driver down-select](REV-B-VHF-UHF-DRIVER-DOWNSELECT.md).
+
 ## 3. BQ25756 4S charger — first-pass values from TI's 4S reference design
 
 **Topology:** TPS26750 USB-C PD sink → protected 20 V VBUS rail → BQ25756 four-switch buck-boost charger → protected 4S2P pack. The BQ25756 is not connected directly to raw USB VBUS without the PD/power-path and input protection circuitry.
