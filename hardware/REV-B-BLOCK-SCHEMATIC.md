@@ -113,8 +113,8 @@ flowchart LR
 
 ## Inputs required before electrical capture can be called complete
 
-- Complete BK4819 datasheet, pinout, reference output network, clock and traceable supply.
-- Measured Mitsubishi PA 15 W operating point, including VGG, current, efficiency, thermal and emissions data.
+- Beken-controlled confirmation of the BK4819 Rev.1.0 pin map, package drawing, reference layout/register resources and traceable supply; see the reviewed pin map and datasheet note.
+- Physical bench measurements of Mitsubishi PA 15 W operating point, including VGG, current, efficiency, thermal and emissions data; datasheet curves are only planning estimates.
 - Exact PHA-13HLN+ characterization, calibrated RF level control, LM5176 external power stage, separate band filters, high-power selector/T-R switch and coupler.
 - Exact BQ76952 and BQ25756 variants plus external MOSFET, shunt, fuse, secondary protector and power-stage components.
 - Exact Zynq, DDR, QSPI, clock, power and package pin mapping.
@@ -122,4 +122,4 @@ flowchart LR
 
 ## Release rule
 
-This block diagram and its companion circuit design document are the basis for KiCad capture. They are not a completed electrical schematic, routed PCB or manufacturing package. Do not order from this file. Release requires native KiCad files, ERC/DRC, footprint verification, thermal/RF/mechanical review, Gerbers, drills, approved BOM, CPL, assembly drawings and bench evidence.
+This block diagram and its companion circuit design document are the basis for KiCad capture. A BK4819 pin map and datasheet review now exist, and Mitsubishi typical-curve 15 W estimates are documented. They are not a completed electrical schematic, routed PCB or manufacturing package. Do not order from this file. Release requires native KiCad files, ERC/DRC, footprint verification, thermal/RF/mechanical review, Gerbers, drills, approved BOM, CPL, assembly drawings and bench evidence.
