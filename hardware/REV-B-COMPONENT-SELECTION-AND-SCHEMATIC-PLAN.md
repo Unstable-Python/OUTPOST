@@ -135,6 +135,16 @@ The XC7Z020 is the lower-complexity starting point for a prototype evaluation; X
 - Semtech SX1262 specifications and current datasheet: https://www.semtech.com/products/wireless-rf/lora-connect/sx1262
 - TI TPS26750 USB-C PD controller datasheet: https://www.ti.com/lit/ds/symlink/tps26750.pdf
 
+## 13. Main compute selection decision — 2026-11-27
+
+**Selected as the Rev B lead design: AMD/Xilinx Zynq-7035 (XC7Z035), subject to package, supply, power and thermal verification.**
+
+Reason: the XC7Z035 provides substantially more programmable-logic capacity than the XC7Z020 and has a directly relevant ADI AD9361 reference-platform precedent (ADRV9361-Z7035). The additional FPGA headroom is valuable for the AD9361 high-rate interface, digital downconversion/filtering, DMA and future signal-processing functions.
+
+Trade-off: the XC7Z035 requires a larger package (FBG676/FFG676 or FFG900 options, depending on exact variant) than the compact XC7Z020 CLG400/CLG484 options. It may increase PCB area, routing complexity, power and thermal load. The 27 × 27 mm FBG676/FFG676 package or 31 × 31 mm FFG900 package must be checked against the actual enclosure and RF partitioning before final commitment.
+
+**Do not treat this as an orderable MPN yet.** Exact speed grade, temperature grade, package suffix, silicon revision, lifecycle, distributor availability, DDR interface, boot configuration, power rails, thermal dissipation and secure-boot/update implementation remain to be verified. If the XC7Z035 cannot meet the handheld power/thermal/mechanical budget, reopen the architecture comparison rather than silently substituting a smaller part.
+
 ## 12. Next engineering gates
 
 1. Obtain and compare the Zynq-7020 and Zynq-7035 package-specific pinout, power, DDR and boot requirements; estimate board area and thermal load.
