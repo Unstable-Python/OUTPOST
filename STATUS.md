@@ -34,6 +34,8 @@
 - [x] Provisionally down-selected two Mini-Circuits PHA-13HLN+ RF driver stages, one per band, with calibrated level control and a separate 8 V rail; exact-frequency and thermal validation remain open.
 - [x] Defined separate 2 m/70 cm RF paths, controlled 50-ohm interfaces, independent output filters, break-before-make selection and high-power switch candidates; no matching/filter values frozen without measured RF data.
 - [x] Provisionally selected TI LM5176 for the 4S-to-12.5 V PA buck-boost rail and established a 75 W / 6 A output engineering envelope plus 8 A battery input path; external power-stage parts and trip points remain open pending measurement.
+- [x] Located and reviewed a 22-page BK4819 Rev.1.0 datasheet copy: QFN32 pin map, 26 MHz clock, three-wire interface and typical RF matching circuit transcribed. Beken-controlled revision/layout confirmation still required.
+- [x] Extracted Mitsubishi typical 15 W gate-voltage/current chart estimates: ~2.5 A at 2 m and ~3.0 A at 435 MHz UHF, both at 12.5 V. These are not bench measurements; current trips remain unapproved.
 - [x] Integrated the transmit signal path and fail-safe net names/sequencing into a main-board logical integration plan.
 - [x] Created a controlled RF bench validation plan covering power, driver, PA, filter/switch, isolation, fault-injection and thermal tests.
 - [x] Updated selected prototype baseline and safety design with the BK4819 candidate and charger starting values.
@@ -60,14 +62,14 @@
 - [ ] Obtain BK4819 full datasheet, exact pinout/package drawing, reference circuit, RF matching/clock requirements and traceable authorized supply.
 - [ ] Validate Mitsubishi PA modules at 15 W: actual efficiency/current, VGG control point, temperature, harmonic/spurious output, stability and VSWR protection.
 - [ ] Validate PHA-13HLN+ gain, P1dB, stability and thermal performance at 144/146/148 and 420/435/450 MHz; finalize calibrated attenuation/level control and 8 V driver rail.
-- [ ] Complete LM5176 external power-stage calculations and bench validation; finalize PA current trip from measured 15 W PA efficiency/current. Finalize separate band filters, high-power band/T-R switching, coupler and protection components.
+- [ ] Bench-measure PA 5/10/15 W operating points at all six channel points; verify current, efficiency, thermal, harmonics, spurs and deviation. Finalize LM5176 external power stage and hardware trips from measurements.
 - [ ] Exact BQ76952 4S cell-sense network, external FETs, current shunt, fuse/interrupt capacity, secondary protector and balancing parts.
 - [ ] Validate BQ25756 first-pass circuit; select exact derated capacitors, input fuse/TVS/reverse-blocking parts, power-path details and complete thermal layout.
 - [ ] Full power tree and measured subsystem power-state budget.
 - [ ] Zynq/AD9361/AD9230 HDL build, timing closure and XPE power estimate.
 - [ ] Exact DDR3L MPN, pin mapping and routing constraints.
 - [ ] Internal enclosure CAD, battery fit, display stack, connectors, RF shielding and PA heat-spreader fit.
-- [ ] Capture the full native KiCad schematic and PCB layout from the verified pin-level vendor documents; run ERC/DRC, footprint review and independent design review.
+- [ ] Build the native KiCad project/symbols/footprints/schematic/PCB and run ERC/DRC, footprint review and independent design review. The current execution environment has no KiCad CLI, Eeschema or SKiDL; do not mark this complete until native CAD capture and validation are actually performed.
 - [ ] Bench RF, battery, thermal, isolation, ESD and fault-injection verification.
 
 ## Manufacturing release state
