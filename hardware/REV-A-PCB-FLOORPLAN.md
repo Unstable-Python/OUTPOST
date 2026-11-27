@@ -146,3 +146,8 @@ OUTPOST shall support location-aware channel planning so the user can enter a ZI
 
 ### Verification
 Test ZIP-code lookup, package download and integrity checks, offline map/channel access, GNSS loss and recovery, regional boundary transitions while driving, overlapping profiles, stale-data warnings, manual override, and confirmation that GPS profile switching cannot enable or configure transmission.
+
+
+## Rev B mechanical envelope update
+
+The external enclosure target is now **140 mm high × 65 mm wide × 35 mm maximum deep**. This supersedes the previous enclosure references in this Rev A floorplan. The PCB outline must still be derived from measured internal geometry and actual selected component footprints; do not use the enclosure's outside dimensions as a board outline. The one-integrated-PCB requirement and all unresolved component/RF/power design gates remain in force. See `hardware/REV-B-PCB-DESIGN-GATES.md` and `3d-print/REV-B-ENCLOSURE-ENVELOPE.md`.
