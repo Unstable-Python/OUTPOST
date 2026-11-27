@@ -154,3 +154,12 @@ The 60 W PD controller is not the battery charger and does not itself provide a 
 ## 11. Engineering status
 
 This is a detailed support-circuit architecture and schematic-entry plan. It is not a completed electrical schematic, verified component BOM, routed PCB, or manufacturing release. No Gerbers or PCBWay order should be generated from this document alone.
+
+
+## Revision note — compute candidate superseded for low-power evaluation
+
+This document is retained as the XC7Z035 support-circuit reference only. It is **not** the current schematic baseline. The primary compute candidate has been changed to XC7Z020 / CLG400 for power and package evaluation, with XC7Z035 retained only as a fallback if actual HDL resource/timing evidence requires it.
+
+All device-specific pin numbers, package escapes, DDR3 routing, bank voltages, rail requirements and power sequencing in this note must be re-derived for the exact XC7Z020 CLG400 part before use. In particular, do not reuse an XC7Z035 FBG676 pin map or DDR3 fly-by topology in the XC7Z020 design.
+
+See [REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md](REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md) and [REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md](REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
