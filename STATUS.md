@@ -35,7 +35,7 @@
 
 ## Engineering documents
 
-- [Circuit implementation decisions — BK4819, QPD1000A and calculated charger values](hardware/REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md)
+- [Circuit implementation decisions — BK4819, Mitsubishi PA modules and calculated charger values](hardware/REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md)
 - [Requirements freeze](hardware/REV-B-REQUIREMENTS-FREEZE.md)
 - [Selected prototype baseline](hardware/REV-B-SELECTED-PROTOTYPE-BASELINE.md)
 - [RF, battery and safety circuit design](hardware/REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md)
