@@ -20,10 +20,16 @@ flowchart LR
   end
 
   subgraph TX["Separate VHF/UHF transmit chain"]
-    FM["Analog FM transceiver TBD"] --> DRV["RF driver TBD"]
-    DRV --> PAGATE["RF drive mute + PA enable gate"]
-    PAGATE --> PA["QPD1000A candidate / 28 V"]
-    PA --> MATCH["Switched 2 m / 70 cm output match"]
+    FM["BK4819 analog FM candidate"] --> LEVEL["Calibrated RF attenuation / level control"]
+    LEVEL --> BAND["Break-before-make band selection"]
+    BAND --> DRV2["PHA-13HLN+ 2 m driver / +8 V"]
+    BAND --> DRVU["PHA-13HLN+ 70 cm driver / +8 V"]
+    DRV2 --> PAGATE["RF drive mute + independent PA enable"]
+    DRVU --> PAGATE
+    PAGATE --> PA2["RA30H1317M1 2 m PA / 12.5 V"]
+    PAGATE --> PAU["RA30H3847M1 UHF PA / 12.5 V"]
+    PA2 --> MATCH["Band-specific PA input/output interface"]
+    PAU --> MATCH
     MATCH --> LPF["Band-specific harmonic filters"]
     LPF --> COUPLER["Forward / reflected detector"]
     COUPLER --> TRSW["Fail-safe T/R switch"]
@@ -50,7 +56,7 @@ flowchart LR
     CELL["Removable 4S2P pack"] --> BMS["BQ76952 BMS + FETs / shunt / fuse"]
     BMS --> SYSBUS["Protected battery/system bus"]
     CHG <--> SYSBUS
-    SYSBUS --> RAILS["Low-noise rails + PA-only 28 V boost"]
+    SYSBUS --> RAILS["Low-noise rails + 12.5 V PA buck-boost + 8 V driver rail"]
   end
 
   CTRL --> SAFE["Hardware safety AND-chain"]
@@ -75,10 +81,10 @@ flowchart LR
 2. TX antenna switching defaults to receive when unpowered. Switching must be rated for the actual 15 W target, both bands, mismatch and duty cycle.
 3. Physical TX_LOCKOUT, watchdog, thermal trip, PA overcurrent, VSWR trip, BMS fault and rail-good are hardwired into the PA enable and RF-drive mute chain. A CPU GPIO is not the safety interlock.
 4. Boot, reset, brownout, watchdog timeout, update and recovery all force PA off.
-5. The 28 V PA boost converter is separate from low-noise SDR/FPGA rails. Its switching node and current return must be isolated from sensitive RF.
+5. The 12.5 V PA buck-boost and 8 V RF-driver rail are separate from low-noise SDR/FPGA rails. Their switching nodes and current returns must be isolated from sensitive RF.
 6. USB-C VBUS is never connected directly to cells. TPS26750 negotiates/controls the input path; BQ25756 performs buck-boost charging; BQ76952 monitors/protects the 4S cell groups with external FETs and fuse.
 7. The 4S2P battery is an evaluation target, not a field-approved pack. A qualified pack manufacturer must assemble and document it.
-8. The QPD1000A PA and analog FM transceiver remain unresolved candidates. No output power or TX performance is claimed until the actual RF chain is tested.
+8. The Mitsubishi RA30H1317M1 and RA30H3847M1 are selected PA candidates for a controlled 15 W target; the BK4819 and two PHA-13HLN+ driver stages remain provisional pending vendor data and bench characterization. No output power or TX performance is claimed until the actual RF chain is tested.
 
 ## KiCad electrical sheet partition
 
@@ -91,7 +97,7 @@ flowchart LR
 - 06_HF_Receive — HF antenna protection, preselector, attenuation, gain/bypass, ADC driver, anti-alias filter and AD9230.
 - 07_Wideband_Receive — antenna ESD/limiter, switched filter bank, attenuator/LNA bypass, AD9361 and clock.
 - 08_VHF_UHF_FM_Transceiver — selected bare FM transceiver, audio/PTT, reference clock and RF output interface.
-- 09_VHF_UHF_PA — driver, PA bias/drain, 28 V enable, band switching, matching, filters, coupler, T/R and thermal/VSWR trips.
+- 09_VHF_UHF_PA — two independent PHA-13HLN+ driver channels, calibrated RF level control, 8 V driver supply, 12.5 V PA buck-boost, Mitsubishi PA bias/drain, band switching, matching, filters, coupler, T/R and thermal/VSWR trips.
 - 10_LoRa_GNSS — SX1262, RF matching/filter, GNSS receiver and independent antenna networks.
 - 11_Audio_Display_Controls — codec, speaker amp, microphone, touchscreen, physical controls and lockout switch.
 - 12_Safety_Supervisor — watchdog, power-good, thermal, overcurrent, VSWR, BMS fault, PTT qualification and hardwired PA gating.
@@ -101,7 +107,7 @@ flowchart LR
 
 - Exact analog FM transceiver with authentic datasheet, supported modulation/bands, package and traceable sourcing.
 - QPD1000A 144–148 MHz and 420–450 MHz load-pull/gain/efficiency/stability/thermal data, or a documented alternative PA.
-- Exact PA driver, boost converter, external MOSFETs, filter/switch/coupler and matching components.
+- Exact PHA-13HLN+ exact-frequency characterization, RF attenuator/level-control parts, 8 V driver regulator, 12.5 V PA converter, external MOSFETs, filters/switch/coupler and matching components.
 - Exact BQ76952 and BQ25756 variants plus external MOSFET, shunt, fuse, secondary protector and power-stage components.
 - Exact Zynq, DDR, QSPI, clock, power and package pin mapping.
 - RF port/antenna plan, enclosure internal CAD, display interface and PCB outline.
