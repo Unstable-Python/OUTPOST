@@ -68,8 +68,8 @@ If Qorvo cannot provide usable target-band data, the design decision is to use t
 |---|---:|---|
 | BQ25756 battery current sense, R_BAT_SNS | 5 mΩ, Kelvin, low-inductance | TI specifies 5 mΩ; do not change |
 | BQ25756 input current sense, R_AC_SNS | 2 mΩ, Kelvin | TI default/reference basis for hardware ILIM gain |
-| ICHG pin resistor, R_ICHG | 24.9 kΩ, 1% or better | K_ICHG ≈ 50 A·kΩ; 50/24.9 = 2.01 A nominal hardware ceiling |
-| ILIM_HIZ resistor, R_ILIM_HIZ | 20.0 kΩ, 1% | K_ILIM ≈ 50 A·kΩ at 2 mΩ; 50/20 = 2.50 A nominal hardware ceiling |
+| ICHG pin resistor, R_ICHG | 26.1 kΩ, 0.1% | K_ICHG = 48–52 A·kΩ; worst-case high current 52/26.1 ≈ 1.99 A |
+| ILIM_HIZ resistor, R_ILIM_HIZ | 21.0 kΩ, 0.1% | K_ILIM = 48–52 A·kΩ at 2 mΩ; worst-case high current 52/21.0 ≈ 2.48 A |
 | Battery FB divider top, R_TOP | 249 kΩ, 0.1% | TI recommended top resistor |
 | Battery FB divider bottom, R_BOT | 25.1 kΩ, 0.1% | Calculated for 16.8 V nominal target including TI's 33 Ω internal FBG pull-down; 25.1 kΩ gives a slightly conservative nominal target below 16.8 V |
 | ACUV/ACOV divider top, R_AC1 | 1.000 MΩ, 1% | TI recommended low-leakage top resistor |
