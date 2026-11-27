@@ -34,6 +34,8 @@
 - [x] Provisionally down-selected two Mini-Circuits PHA-13HLN+ RF driver stages, one per band, with calibrated level control and a separate 8 V rail; exact-frequency and thermal validation remain open.
 - [x] Defined separate 2 m/70 cm RF paths, controlled 50-ohm interfaces, independent output filters, break-before-make selection and high-power switch candidates; no matching/filter values frozen without measured RF data.
 - [x] Provisionally selected TI LM5176 for the 4S-to-12.5 V PA buck-boost rail and established a 75 W / 6 A output engineering envelope plus 8 A battery input path; external power-stage parts and trip points remain open pending measurement.
+- [x] Integrated the transmit signal path and fail-safe net names/sequencing into a main-board logical integration plan.
+- [x] Created a controlled RF bench validation plan covering power, driver, PA, filter/switch, isolation, fault-injection and thermal tests.
 - [x] Updated selected prototype baseline and safety design with the BK4819 candidate and charger starting values.
 
 ## Engineering documents
@@ -42,6 +44,8 @@
 - [VHF/UHF RF driver down-select and validation plan](hardware/REV-B-VHF-UHF-DRIVER-DOWNSELECT.md)
 - [VHF/UHF band selection and matching architecture](hardware/REV-B-VHF-UHF-BAND-SELECTION-MATCHING.md)
 - [12.5 V PA supply preliminary design](hardware/REV-B-12V5-PA-POWER-SUPPLY.md)
+- [TX main-board integration and safety net plan](hardware/REV-B-TX-MAINBOARD-INTEGRATION.md)
+- [Controlled RF bench validation plan](hardware/REV-B-RF-BENCH-VALIDATION-PLAN.md)
 - [Requirements freeze](hardware/REV-B-REQUIREMENTS-FREEZE.md)
 - [Selected prototype baseline](hardware/REV-B-SELECTED-PROTOTYPE-BASELINE.md)
 - [RF, battery and safety circuit design](hardware/REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md)
@@ -63,7 +67,7 @@
 - [ ] Zynq/AD9361/AD9230 HDL build, timing closure and XPE power estimate.
 - [ ] Exact DDR3L MPN, pin mapping and routing constraints.
 - [ ] Internal enclosure CAD, battery fit, display stack, connectors, RF shielding and PA heat-spreader fit.
-- [ ] Full native KiCad schematic and PCB layout, ERC/DRC, footprint review and independent design review.
+- [ ] Capture the full native KiCad schematic and PCB layout from the verified pin-level vendor documents; run ERC/DRC, footprint review and independent design review.
 - [ ] Bench RF, battery, thermal, isolation, ESD and fault-injection verification.
 
 ## Manufacturing release state
