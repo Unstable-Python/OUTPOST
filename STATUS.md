@@ -47,3 +47,20 @@ OUTPOST has a defined project identity and a preliminary feature vision. No inte
 5. Confirm regional LoRa requirements and frequency-database licensing.
 
 Update this file when work is demonstrated. Do not mark an item complete based only on plans or untested code.
+
+
+## Rev B order-readiness update — 2026-11-27
+
+New planning artifacts committed:
+- [x] Block-level system schematic (architecture only; not an electrical schematic).
+- [x] Preliminary BOM worksheet (candidate/TBD entries; not an orderable BOM).
+- [x] PCB order-readiness work plan and explicit release gates.
+
+Still not completed:
+- [ ] Exact component selection and verified manufacturer part numbers.
+- [ ] Complete electrical schematic and KiCad project.
+- [ ] Board outline based on actual internal mechanical dimensions.
+- [ ] Routed PCB, ERC/DRC and mechanical review.
+- [ ] Gerbers, drill, final BOM and CPL.
+
+**Manufacturing status remains NOT READY TO ORDER.** Do not upload placeholder or guessed files to PCBWay.
