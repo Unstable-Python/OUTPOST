@@ -29,6 +29,7 @@
 - [x] Rebuilt preliminary BOM to distinguish selected architecture candidates from unresolved parts and remove duplicate physical device entries.
 - [x] Corrected enclosure planning dimensions to account for 21700 cell geometry.
 - [x] Down-selected Beken BK4819 as the analog FM bare-IC candidate using Beken's official product description; full datasheet/pinout/reference design and supply qualification remain gates.
+- [x] Selected Mitsubishi RA30H1317M1-501 (2 m) and RA30H3847M1-501 (70 cm) manufacturer-documented 30 W modules for a controlled 15 W operating target; replaced the proposed 28 V PA rail with a 12.5 V regulated PA rail.
 - [x] Calculated first-pass BQ25756 4S charger limits, feedback dividers, current shunts, MOSFETs and inductor from TI's 4S application data.
 - [x] Updated selected prototype baseline and safety design with the BK4819 candidate and charger starting values.
 
@@ -41,14 +42,14 @@
 - [Preliminary BOM](hardware/REV-B-PRELIMINARY-BOM.csv)
 - [Block-level schematic](hardware/REV-B-BLOCK-SCHEMATIC.md)
 - [Compute/memory/boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md)
-- [PA candidate review](hardware/REV-B-VHF-UHF-PA-CANDIDATE-REVIEW.md)
+- [PA selection and circuit implementation decisions](hardware/REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md)
 - [Order-readiness release plan](hardware/REV-B-ORDER-READINESS-RELEASE-PLAN.md)
 
 ## Still open — cannot be represented as complete
 
 - [ ] Obtain BK4819 full datasheet, exact pinout/package drawing, reference circuit, RF matching/clock requirements and traceable authorized supply.
-- [ ] QPD1000A target-band load-pull, gain, efficiency, stability and thermal evidence, or a documented alternative PA.
-- [ ] Exact PA driver, 28 V boost converter, output matching, switched harmonic filters, T/R switch, coupler and protection components.
+- [ ] Validate Mitsubishi PA modules at 15 W: actual efficiency/current, VGG control point, temperature, harmonic/spurious output, stability and VSWR protection.
+- [ ] Exact PA driver, 12.5 V buck-boost supply, separate band filters, T/R switch, coupler and protection components.
 - [ ] Exact BQ76952 4S cell-sense network, external FETs, current shunt, fuse/interrupt capacity, secondary protector and balancing parts.
 - [ ] Validate BQ25756 first-pass circuit; select exact derated capacitors, input fuse/TVS/reverse-blocking parts, power-path details and complete thermal layout.
 - [ ] Full power tree and measured subsystem power-state budget.
