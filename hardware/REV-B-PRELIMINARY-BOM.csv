@@ -1,6 +1,6 @@
 Item,Subsystem,Reference,Manufacturer,Manufacturer_Part_Number,Description,Package_Footprint,Qty,Selection_Status,Datasheet_or_Source,Notes
-1,HF receive,U_HF_RX,TBD,TBD,HF receiver IC or tuner,TBD,1,OPEN,,"Must cover 100 kHz to below 70 MHz; choose with sensitivity/dynamic-range requirements"
-2,HF receive,U_HF_ADC,TBD,TBD,ADC or integrated digitizer,TBD,1,OPEN,,"Depends on selected HF receiver architecture"
+1,HF receive,U_HF_RX,TBD,TBD,HF ADC prototype candidate,AD9230BCPZ-250,1,CANDIDATE,,"Must cover 100 kHz to below 70 MHz; choose with sensitivity/dynamic-range requirements"
+2,HF receive,U_HF_ADC,TBD,TBD,ADC or integrated digitizer,TBD,1,OPEN,,"Direct-sampling candidate only; AFE, clock, filtering, FPGA capture and RF performance remain unvalidated"
 3,Wideband SDR,U_SDR,TBD,AD9361-class candidate,Wideband SDR transceiver IC,TBD,1,CANDIDATE,https://www.analog.com/en/products/ad9361.html,"AD9361 receive range 70 MHz–6 GHz; not the HF path; validate interface and bandwidth"
 4,LoRa,U_LORA,Semtech,SX1262,LoRa transceiver IC,QFN per datasheet,1,CANDIDATE,https://www.semtech.com/products/wireless-rf/lora-connect/sx1262,"US 902–928 MHz implementation; RF network and regulatory configuration required"
 5,VHF/UHF radio,U_VHFUHF,TBD,TBD,Amateur transceiver IC,TBD,1,OPEN,,"Exact bands and modulation not frozen"
@@ -19,3 +19,6 @@ Item,Subsystem,Reference,Manufacturer,Manufacturer_Part_Number,Description,Packa
 18,RF front end,SW_RF,TBD,TBD,RF switches and antenna routing,TBD,TBD,OPEN,,"Never route transmitter PA output into SDR input"
 19,Clocking,Y_CLOCK,TBD,TBD,Low-noise reference clock(s),TBD,TBD,OPEN,,"Depends on SDR and receiver architecture"
 20,Power,U_REGS,TBD,TBD,Regulators and power monitors,TBD,TBD,OPEN,,"Rails and peak current budget not yet defined"
+"21","Compute memory","U_DDR","Micron","MT41K256M16TW-107:P","DDR3L x16 candidate","TBD","2","CANDIDATE","https://www.micron.com/products/memory/dram-components/ddr3-sdram","Candidate only; validate exact datasheet, package, lifecycle, timing and XC7Z020 CLG400 controller compatibility; reference HA-125 listing found obsolete"
+"22","Wideband SDR","U_SDR","Analog Devices","AD9361BBCZ","RF transceiver IC","144-ball CSP_BGA","1","CANDIDATE","https://www.analog.com/en/products/ad9361.html","70 MHz–6 GHz receive candidate; RF support network, clock, layout, matching and performance validation required"
+"23","HF receive","U_HF_ADC","Analog Devices","AD9230BCPZ-250","12-bit 250 MSPS ADC","56-lead LFCSP","1","CANDIDATE","https://www.analog.com/en/products/ad9230.html","Direct-sampling HF ADC candidate; not approved for schematic until interface/AFE/clock/FPGA feasibility verified"
