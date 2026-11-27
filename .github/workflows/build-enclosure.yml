@@ -1,0 +1,30 @@
+name: Build OUTPOST enclosure STLs
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "3d-print/**"
+      - ".github/workflows/build-enclosure.yml"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad
+      - name: Export STL files
+        working-directory: 3d-print
+        run: |
+          openscad -o OUTPOST_body.stl -D 'part="body"' OUTPOST_Enclosure.scad
+          openscad -o OUTPOST_rear_cover.stl -D 'part="rear_cover"' OUTPOST_Enclosure.scad
+          openscad -o OUTPOST_battery_door.stl -D 'part="battery_door"' OUTPOST_Enclosure.scad
+      - name: Upload printable STL package
+        uses: actions/upload-artifact@v4
+        with:
+          name: OUTPOST-3D-Printable-STLs
+          path: |
+            3d-print/OUTPOST_body.stl
+            3d-print/OUTPOST_rear_cover.stl
+            3d-print/OUTPOST_battery_door.stl
