@@ -125,6 +125,10 @@ The selected driver is PHA-13HLN+ and needs a separate +8 V rail (about 234 mA t
 
 External MOSFETs, inductor, switching frequency, compensation, shunt, capacitors, fuse, input protection and layout remain open pending switching calculations and bench load tests. See [12.5 V PA supply preliminary design](REV-B-12V5-PA-POWER-SUPPLY.md).
 
+### 2.9 Main-board TX integration and bench release plan
+
+The logical TX chain and safety nets are captured in [TX main-board integration](REV-B-TX-MAINBOARD-INTEGRATION.md), including named RF/power/control nets, one-hot band enables, fail-safe TX_PERMIT logic, and ordered TX entry/exit sequences. The complete controlled test sequence is in [RF bench validation plan](REV-B-RF-BENCH-VALIDATION-PLAN.md). These documents guide the KiCad capture but do not replace a native schematic or bench results.
+
 ## 3. BQ25756 4S charger — first-pass values from TI's 4S reference design
 
 **Topology:** TPS26750 USB-C PD sink → protected 20 V VBUS rail → BQ25756 four-switch buck-boost charger → protected 4S2P pack. The BQ25756 is not connected directly to raw USB VBUS without the PD/power-path and input protection circuitry.
