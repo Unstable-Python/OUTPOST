@@ -118,7 +118,7 @@ The shortlist is an engineering starting point, not a final BOM or manufacturing
 ## Zynq-7035 supporting-circuit architecture — 2026-11-27
 
 - [x] Documented an XC7Z035 support-circuit reference architecture; it is now superseded as the active compute baseline by the XC7Z020 evaluation.
-- [ ] Select exact XC7Z020 CLG400 orderable MPN and verify enclosure fit, lifecycle and availability; retain XC7Z035 only if HDL proof requires it.
+- [ ] Select exact XC7Z020 CLG484 orderable MPN and verify enclosure fit, lifecycle and availability; retain XC7Z035 only if HDL proof requires it.
 - [ ] Complete AMD power estimate and regulator/sequence design.
 - [ ] Select and validate DDR3L and QSPI flash exact MPNs.
 - [ ] Prototype browser-based USB update and recovery; determine whether a service MCU is required.
@@ -132,9 +132,9 @@ This is an engineering architecture document only. No complete schematic, routed
 
 ## Compute memory and boot evaluation — 2026-11-27
 
-- [x] Added package-family and memory/boot architecture evaluation; original XC7Z035 package baseline is now superseded by XC7Z020 CLG400 evaluation.
+- [x] Added package-family and memory/boot architecture evaluation; original XC7Z035 package baseline is now superseded by XC7Z020 CLG484 evaluation.
 - [x] Identified the ADRV9361-Z7035 DDR3L and QSPI implementation as a reference precedent.
-- [ ] Select exact XC7Z020 CLG400 package/suffix after I/O allocation and mechanical fit; use XC7Z035 only if the smaller device fails resource/timing proof.
+- [ ] Select exact XC7Z020 CLG484 package/suffix after I/O allocation and mechanical fit; use XC7Z035 only if the smaller device fails resource/timing proof.
 - [ ] Verify DDR3L exact MPN lifecycle, availability, timing and footprint.
 - [ ] Verify QSPI exact MPN, boot compatibility, secure boot and update capacity.
 - [ ] Complete DDR topology/termination/length constraints and power estimation.
@@ -148,7 +148,7 @@ No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released.
 ## Compute down-select and power feasibility — 2026-11-27
 
 - [x] Reopened XC7Z035 selection against AMD low-power guidance.
-- [x] Set XC7Z020 / CLG400 as the primary compute candidate for resource and power evaluation; retain XC7Z035 only as a fallback if a measured HDL resource/timing requirement demands it.
+- [x] Set XC7Z020 / CLG484 as the primary compute candidate for resource and power evaluation; retain XC7Z035 only as a fallback if a measured HDL resource/timing requirement demands it.
 - [x] Added a 72-hour energy-threshold table and mandatory power-state architecture.
 - [x] Retained TPS26750 only as a USB-C PD-controller candidate; it is not the battery charger or complete battery power path.
 - [ ] Build AD9361 HDL reference design on exact XC7Z020 package and verify LUT/BRAM/DSP/I/O/timing margin.
@@ -167,10 +167,10 @@ No exact SoC MPN, battery, PA, charger or regulator is approved. No complete ele
 - [x] Checked the previously referenced Micron MT41K256M16HA-125:E against a distributor listing.
 - [x] Found that exact part marked obsolete in the checked DigiKey listing.
 - [x] Recorded MT41K256M16TW-107:P as a direct-substitute candidate shown by DigiKey, subject to current Micron datasheet and timing/voltage/package validation.
-- [ ] Verify the substitute against the XC7Z020 CLG400 PS DDR controller timing and the exact package pinout.
+- [ ] Verify the substitute against the XC7Z020 CLG484 PS DDR controller timing and the exact package pinout.
 - [ ] Confirm current lifecycle, temperature grade, manufacturer traceability, reel/assembly supply and price at time of BOM release.
 
-The earlier ADRV9361-Z7035 DDR topology and pin mapping must not be copied into an XC7Z020 CLG400 design. See the updated [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
+The earlier ADRV9361-Z7035 DDR topology and pin mapping must not be copied into an XC7Z020 CLG484 design. See the updated [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
 
 
 ## HF receive path evaluation — 2026-11-27
@@ -210,3 +210,14 @@ The current project has architecture and evaluation notes, not a complete electr
 - [ ] Implement and electrically verify the independent hardware TX inhibit.
 
 Requirements baseline: [hardware/REV-B-REQUIREMENTS-FREEZE.md](hardware/REV-B-REQUIREMENTS-FREEZE.md). FCC references for the US band scope are included in that document. These are design definitions, not evidence of RF performance or legal authorization.
+
+
+## Zynq package and DDR width correction — 2026-11-27
+
+- [x] Compared AMD XC7Z020 package reference platforms.
+- [x] Changed the primary package candidate from CLG400 to **CLG484** because AMD's ZC702 reference uses XC7Z020-CLG484 with a 32-bit DDR3 interface and 1 GB memory.
+- [x] Recorded CLG400 as a smaller fallback only; AMD's PYNQ-Z2 reference uses CLG400 with 16-bit DDR3 and 512 MB.
+- [ ] Verify the exact CLG484 orderable MPN, pinout, I/O banks, speed/temperature grade and enclosure fit.
+- [ ] Validate the 2 × x16 4-Gbit DDR3L candidate against the exact CLG484 PS DDR controller configuration and routing.
+
+See [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md). The prior CLG400 memory topology is superseded.
