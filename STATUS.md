@@ -128,3 +128,18 @@ The shortlist is an engineering starting point, not a final BOM or manufacturing
 Architecture note: [hardware/REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md](hardware/REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md).
 
 This is an engineering architecture document only. No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released. Manufacturing status remains NOT READY TO ORDER.
+
+
+## Compute memory and boot evaluation — 2026-11-27
+
+- [x] Added package-family and memory/boot architecture evaluation for XC7Z035.
+- [x] Identified the ADRV9361-Z7035 DDR3L and QSPI implementation as a reference precedent.
+- [ ] Select exact XC7Z035 package/suffix after I/O allocation and mechanical fit.
+- [ ] Verify DDR3L exact MPN lifecycle, availability, timing and footprint.
+- [ ] Verify QSPI exact MPN, boot compatibility, secure boot and update capacity.
+- [ ] Complete DDR topology/termination/length constraints and power estimation.
+- [ ] Start KiCad compute-sheet capture after exact pinout and components are approved.
+
+Evaluation document: [hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
+
+No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released. Manufacturing remains NOT READY TO ORDER.
