@@ -7,14 +7,14 @@
 
 The earlier 140 × 65 × 35 mm envelope is superseded for Rev B. It does not leave credible volume for the requested 2.8-inch display, integrated high-speed SDR/FPGA board, RF shielding/heat spreading and a useful 72-hour battery.
 
-**Selected packaging target: 160 × 75 × 50 mm external**, rugged handheld-radio enclosure. This is a planning envelope, not a frozen CAD outline. The internal cavity, display stack, connectors, antenna ports, battery door, thermal spreader and PCB dimensions must be measured/modelled before PCB outline lock.
+**Selected packaging target: 160 × 80 × 55 mm external**, rugged handheld-radio enclosure. This is a planning envelope, not a frozen CAD outline. The internal cavity, display stack, connectors, antenna ports, battery door, thermal spreader and PCB dimensions must be measured/modelled before PCB outline lock.
 
 **Selected battery topology: 4S2P Molicel INR-21700-P45B cells**, eight cells total:
 - Nominal pack: 14.4 V, 9.0 Ah, 129.6 Wh.
 - Full-charge voltage: 16.8 V.
 - Each cell: 4.5 Ah typical, 3.6 V nominal, 45 A continuous rating, max 21.55 mm diameter × 70.15 mm height.
 - The 4S2P pack must be a professionally assembled, matched, fused/protected removable pack with 4S cell monitoring, balancing, temperature sensing and a correctly rated connector. Do not solder directly to bare cell cans.
-- The pack geometry is approximately four cells across by two cells thick, with cell axes along the enclosure width; mechanical tolerance, insulation, interconnects and holder add to the raw cell envelope.
+- The pack geometry is approximately four cells across by two cells thick (about 86 × 43 mm cross-section), with cell axes along the 70 mm enclosure width; the 55 mm enclosure thickness and 80 mm width are selected to leave tolerance for cell insulation, interconnects, a display/PCB stack and a removable battery door. A complete CAD fit check is mandatory.
 
 At 80% usable depth of discharge and 90% conversion efficiency, the rough usable energy is 93 Wh. That supports 72 hours only if the measured average battery-side load is no more than about **1.29 W**. This is a hard energy limit, not a promised runtime. The Zynq/AD9361 receiver cannot be assumed to remain fully active for 72 hours. The firmware must aggressively duty-cycle the SDR, display and high-power processing for a realistic 72-hour field profile. If the user expects continuous SDR monitoring, the 72-hour requirement conflicts with the handheld envelope and must be re-scoped after measurement.
 
@@ -93,7 +93,7 @@ The PD controller and charger are distinct devices. The pack still requires inde
 - ADF9361 TX ports for amateur voice: not used; preserve a distinct analog FM radio chain.
 - QPD1014A: rejected as first PA candidate due 50 V rail and no better band-specific evidence.
 - 60 W battery charging: rejected; 60 W is the USB-C input capability, not a cell charge-rate setting.
-- 140 × 65 × 35 mm external envelope: superseded by 160 × 75 × 50 mm planning envelope to accommodate the battery and RF/thermal stack.
+- 140 × 65 × 35 mm external envelope: superseded by 160 × 80 × 55 mm planning envelope to accommodate the battery and RF/thermal stack.
 
 ## 9. Release status and immediate design sequence
 
