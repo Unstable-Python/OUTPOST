@@ -111,6 +111,20 @@ MACOM MSW2050-205 is a compact PCB switch candidate (50–1000 MHz, published 0.
 
 No RF filter or matching L/C values are frozen. They require source/load impedance, S-parameter, harmonic, insertion-loss, thermal and isolation measurements. See [VHF/UHF band selection and matching architecture](REV-B-VHF-UHF-BAND-SELECTION-MATCHING.md).
 
+### 2.8 12.5 V PA drain supply — LM5176 provisional controller
+
+Use a dedicated four-switch buck-boost converter from the protected 4S pack to a regulated 12.5 V PA drain rail. Provisional controller down-select: TI LM5176 (4.2–55 V input, 0.8–55 V output, external four-switch power stage, cycle-by-cycle current limit, UVLO, soft start, OVP, power-good and thermal shutdown).
+
+- TI product: https://www.ti.com/product/LM5176
+- Datasheet: https://www.ti.com/lit/ds/symlink/lm5176.pdf
+- TI LM5176EVM-HP is a useful 6–36 V to 12 V / 12 A topology reference, not a drop-in OUTPOST circuit.
+
+First-pass sizing uses a 15 W RF output scenario table at 25–40% assumed PA efficiency. Until actual 15 W efficiency is measured, reserve 12.5 V / 6 A (75 W) output capability and an 8 A battery input path at minimum pack voltage. These are engineering envelopes, not the PA's final current limit. The actual PA current trip must be set from measured module SOA, wiring, connector and thermal limits.
+
+The selected driver is PHA-13HLN+ and needs a separate +8 V rail (about 234 mA typical per active device). Mitsubishi VGG/bias control is also separate and hardware-inhibited. Neither the driver rail nor PA bias may be enabled by software alone.
+
+External MOSFETs, inductor, switching frequency, compensation, shunt, capacitors, fuse, input protection and layout remain open pending switching calculations and bench load tests. See [12.5 V PA supply preliminary design](REV-B-12V5-PA-POWER-SUPPLY.md).
+
 ## 3. BQ25756 4S charger — first-pass values from TI's 4S reference design
 
 **Topology:** TPS26750 USB-C PD sink → protected 20 V VBUS rail → BQ25756 four-switch buck-boost charger → protected 4S2P pack. The BQ25756 is not connected directly to raw USB VBUS without the PD/power-path and input protection circuitry.
