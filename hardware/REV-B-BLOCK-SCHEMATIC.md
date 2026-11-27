@@ -24,10 +24,10 @@ flowchart LR
     LEVEL --> BAND["Break-before-make band selection"]
     BAND --> DRV2["PHA-13HLN+ 2 m driver / +8 V"]
     BAND --> DRVU["PHA-13HLN+ 70 cm driver / +8 V"]
-    DRV2 --> PAGATE["RF drive mute + independent PA enable"]
-    DRVU --> PAGATE
-    PAGATE --> PA2["RA30H1317M1 2 m PA / 12.5 V"]
-    PAGATE --> PAU["RA30H3847M1 UHF PA / 12.5 V"]
+    DRV2 --> PAGATE2["2 m RF mute + PA enable"]
+    DRVU --> PAGATEU["UHF RF mute + PA enable"]
+    PAGATE2 --> PA2["RA30H1317M1 2 m PA / 12.5 V"]
+    PAGATEU --> PAU["RA30H3847M1 UHF PA / 12.5 V"]
     PA2 --> LPF2["144–148 MHz harmonic filter"]
     PAU --> LPFU["420–450 MHz harmonic filter"]
     LPF2 --> BANDSW["High-power band selector"]
@@ -66,7 +66,8 @@ flowchart LR
   TEMP["PA thermal trip"] --> SAFE
   OCP["PA overcurrent / VSWR trip"] --> SAFE
   BMS --> SAFE
-  SAFE --> PAGATE
+  SAFE --> PAGATE2
+  SAFE --> PAGATEU
   SAFE --> PA2
   SAFE --> PAU
   SAFE --> BANDSW
