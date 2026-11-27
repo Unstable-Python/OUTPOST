@@ -14,7 +14,7 @@ The current enclosure target is **140 mm high × 65 mm wide × 35 mm maximum dee
 - Distinct RF paths, shielding, filtering, grounding and antenna interfaces; never connect transmitter output directly to the SDR input.
 - Hardware transmit inhibit with a safe disabled state at boot, reset and fault.
 - GNSS, audio, display/control interfaces, USB-C PD/data and battery protection/power management.
-- Existing architecture targets such as 100 kHz–6 GHz receive coverage, 20 W transmit target and 60 W USB-C PD input remain engineering targets only; none is validated by this document.
+- Existing architecture targets such as 100 kHz–6 GHz receive coverage, 15 W maximum transmit target and 60 W USB-C PD input remain engineering targets only; none is validated by this document.
 
 ## Why the PCB is not ready for PCBWay
 
@@ -57,3 +57,10 @@ PCBWay's online quote page accepts Gerber uploads for board fabrication and supp
 - [ ] Submit files to PCBWay for an actual quote.
 
 **Do not order a PCB from the current floorplan or this status document.**
+
+
+## User-confirmed Rev B correction — 2026-11-27
+
+The maximum VHF/UHF transmit target is **15 W**, not 20 W. Lower 5 W and 10 W modes are desired where supported. All PA selection, battery-current and thermal calculations must use the 15 W RF output target and the actual band-specific PA efficiency/duty cycle.
+
+The current compute evaluation primary is XC7Z020 CLG400; XC7Z035 is a fallback only if measured HDL resource/timing requirements demand it. See [compute down-select and power feasibility](REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md).
