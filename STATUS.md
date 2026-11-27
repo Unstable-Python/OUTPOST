@@ -196,3 +196,17 @@ Evaluation: [hardware/REV-B-HF-RECEIVER-PATH-EVALUATION.md](hardware/REV-B-HF-RE
 - [ ] Generate and validate a single frozen KiCad/Gerber/BOM/CPL release package.
 
 The current project has architecture and evaluation notes, not a complete electrically verified KiCad project or manufacturing package. Do not place a PCBWay fabrication or assembly order from the current files.
+
+
+## Requirements freeze — 2026-11-27
+
+- [x] Defined 100 kHz–6 GHz as sequential tuning, not simultaneous full-span digitization.
+- [x] Defined separate HF (100 kHz–below 70 MHz) and wideband (70 MHz–6 GHz) receive paths for first prototype.
+- [x] Set first US transmit frequency baseline to 144–148 MHz and 420–450 MHz, subject to FCC geographic/service restrictions.
+- [x] Corrected the maximum RF output target to 15 W, with 5 W and 10 W modes desired where supported.
+- [x] Froze the 2.8-inch display target, essential physical controls, single integrated main PCB and independent physical TX lockout requirements.
+- [ ] Define per-band TX duty cycle, emissions/harmonics, mismatch response and regional rule data/lockouts.
+- [ ] Validate the one-PCB RF isolation, placement, routing and thermal feasibility.
+- [ ] Implement and electrically verify the independent hardware TX inhibit.
+
+Requirements baseline: [hardware/REV-B-REQUIREMENTS-FREEZE.md](hardware/REV-B-REQUIREMENTS-FREEZE.md). FCC references for the US band scope are included in that document. These are design definitions, not evidence of RF performance or legal authorization.
