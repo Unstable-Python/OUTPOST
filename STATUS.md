@@ -89,3 +89,12 @@ The web-flasher document is a requirements specification, not a working flasher.
 - [ ] Build measured subsystem power budget and battery capacity estimate; do not claim 72-hour runtime until validated on hardware.
 
 These are design targets, not verified performance. The single-integrated-PCB requirement and independent physical TX inhibit remain in force.
+
+
+## USB-C power input target clarification — 2026-11-27
+
+- [x] Retain USB-C Power Delivery input capability up to 60 W as an aspirational maximum input target.
+- [ ] Select and validate the USB-C PD controller, negotiated voltage/current profiles, protection, thermal limits and power-path architecture.
+- [ ] Define the battery charging rate separately from the 60 W system input rating. A 60 W USB-C input does not mean the removable battery will charge at 60 W; system loads, conversion losses, cell limits, balancing and thermal constraints determine the safe charge rate.
+
+The 60 W USB-C PD input target does not resolve the separate continuous 72-hour / 15 W transmit energy requirement.
