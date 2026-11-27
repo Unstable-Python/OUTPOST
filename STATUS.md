@@ -99,3 +99,17 @@ These are design targets, not verified performance. The single-integrated-PCB re
 - [ ] Define the battery charging rate separately from the 60 W system input rating. A 60 W USB-C input does not mean the removable battery will charge at 60 W; system loads, conversion losses, cell limits, balancing and thermal constraints determine the safe charge rate.
 
 The 60 W USB-C PD input target does not resolve the separate continuous 72-hour / 15 W transmit energy requirement.
+
+
+## Component-selection progress — 2026-11-27
+
+- [x] Record 15 W maximum transmit target and 5/10 W lower modes.
+- [x] Record 72-hour normal field-use endurance target with intermittent TX.
+- [x] Record removable Li-ion pack, 2.8-inch touchscreen, US 902–928 MHz LoRa, 60 W USB-C PD input target and one-PCB constraint.
+- [x] Establish preliminary silicon shortlist: AD9361 wideband RFIC, Zynq-7000 ARM+FPGA compute architecture under evaluation (XC7Z020 vs XC7Z035), SX1262 LoRa, and TPS26750 as a 60 W-class USB-C PD sink-controller candidate.
+- [ ] Validate exact package variants, lifecycle/availability, reference layouts, power, thermal and mechanical fit.
+- [ ] Select HF receive path, VHF/UHF transceiver and 15 W PA/filter chain.
+- [ ] Complete power budget, battery charger/power path and 72-hour field-use capacity estimate.
+- [ ] Complete remaining component selections and produce detailed KiCad electrical schematic.
+
+The shortlist is an engineering starting point, not a final BOM or manufacturing-ready design.
