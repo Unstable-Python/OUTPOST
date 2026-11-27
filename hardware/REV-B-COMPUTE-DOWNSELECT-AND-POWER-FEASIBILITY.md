@@ -9,11 +9,11 @@ The previous compute shortlist treated XC7Z035 as the lead candidate because the
 
 AMD's current Zynq-7000 Technical Reference Manual (UG585, v1.15, 2026-02-06) explicitly advises selecting Zynq-7010/7020 dual-core devices or smaller single-core devices for low-power applications, notes that shutting down the PL can dramatically reduce power, and directs designers to the Zynq-7000 Xilinx Power Estimator (XPE) for device-specific estimates.
 
-**New primary candidate for evaluation: XC7Z020, CLG400 package family.**  
+**New primary candidate for evaluation: XC7Z020, CLG484 package family. CLG400 is retained only as a smaller fallback if the 16-bit DDR / 512 MB memory tradeoff is explicitly accepted.**  
 **XC7Z035 is demoted to a fallback only if the actual FPGA design cannot fit the 7Z020.**
 
 Reasons:
-- XC7Z020 has 85K logic cells and is available in CLG400 and CLG484 packages; CLG400 is 17 × 17 mm and is the smaller first package to evaluate.
+- XC7Z020 has 85K logic cells and is available in CLG400 and CLG484 packages; CLG484 is selected as the first package to evaluate because it has a direct 32-bit DDR3 reference design.
 - A 7Z020 can host a Linux-capable dual Cortex-A9 processing system and programmable logic for the AD9361 interface, subject to resource/timing proof.
 - The 7Z035's much larger PL resource budget has not yet been justified by an HDL utilization report and brings package, power, thermal and escape-routing penalties.
 - This is a down-select for engineering evaluation, not a final MPN approval. The exact speed/temperature suffix, silicon revision, pinout, lifecycle and real distributor stock must be checked before footprint lock.
@@ -87,7 +87,7 @@ The 60 W input target should be implemented as a supported negotiated profile (f
 ## 6. Immediate design tasks
 
 1. Down-select compute to XC7Z020 CLG484 for reference-design/resource evaluation; keep XC7Z035 as a fallback.
-2. Obtain the official 7Z020 CLG400 pinout, package drawing, datasheet and land pattern.
+2. Obtain the official 7Z020 CLG484 pinout, package drawing, datasheet and land pattern.
 3. Build the AD9361 reference HDL on 7Z020 and produce a utilization/timing report.
 4. Run AMD XPE for the actual PS/PL configuration; do not use a generic board-power estimate.
 5. Create a battery-side power budget for OFF, standby, monitoring, scan, GNSS/map use, LoRa traffic, audio receive and 5/10/15 W TX events.
@@ -107,3 +107,13 @@ The 60 W input target should be implemented as a supported negotiated profile (f
 ## 8. Release status
 
 No compute MPN, battery pack, PA, charger or regulator is approved for production. No KiCad electrical schematic, routed PCB, Gerbers, drill files, final BOM or CPL are released. Manufacturing remains **NOT READY TO ORDER**.
+
+
+## Package correction — 2026-11-27
+
+The earlier CLG400-first recommendation is superseded. AMD's ZC702 uses XC7Z020-CLG484 with a 32-bit DDR3 interface and 1 GB. AMD's PYNQ-Z2 uses XC7Z020-CLG400 with 16-bit DDR3 and 512 MB. Because OUTPOST's current memory target is 1 GB with a 32-bit interface, **CLG484 is now the primary package candidate**. CLG400 remains a possible fallback only if the project accepts a narrower DDR interface and the corresponding memory-capacity/bandwidth tradeoff.
+
+References:
+- ZC702 XC7Z020-CLG484, 32-bit DDR3: https://docs.amd.com/api/khub/documents/V~m~5EUly0QvZEUAqEyKHQ/content
+- PYNQ-Z2 XC7Z020-CLG400, 16-bit DDR3 / 512 MB: https://www.amd.com/en/corporate/university-program/aup-boards/pynq-z2.html
+- Package pinout matrix: https://www.amd.com/en/developer/resources/adaptive-socs-and-fpgas/package-pinout-files/zynq-7000-package-device-pinout-files.html
