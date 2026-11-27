@@ -171,3 +171,16 @@ No exact SoC MPN, battery, PA, charger or regulator is approved. No complete ele
 - [ ] Confirm current lifecycle, temperature grade, manufacturer traceability, reel/assembly supply and price at time of BOM release.
 
 The earlier ADRV9361-Z7035 DDR topology and pin mapping must not be copied into an XC7Z020 CLG400 design. See the updated [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
+
+
+## HF receive path evaluation — 2026-11-27
+
+- [x] Confirmed the HF receiver must cover 100 kHz–70 MHz separately from the AD9361.
+- [x] Evaluated direct-sampling architecture.
+- [x] Set AD9230BCPZ-250 (12-bit, 250 MSPS) as the preferred HF ADC prototype candidate because ADI lists it in production and specifies 434 mW at 250 MSPS.
+- [x] Compared AD9643 (14-bit dual ADC, 785 mW at 250 MSPS) as a higher-resolution but higher-power alternative.
+- [ ] Validate ADC sample clock, analog front-end, anti-alias filters, gain/attenuation, protection and overload performance.
+- [ ] Implement LVDS capture/decimation in the selected Zynq FPGA and prove timing/resource margin.
+- [ ] Bench-measure HF sensitivity, dynamic range, spurs, power and thermal behavior before schematic lock.
+
+Evaluation: [hardware/REV-B-HF-RECEIVER-PATH-EVALUATION.md](hardware/REV-B-HF-RECEIVER-PATH-EVALUATION.md). This is a prototype candidate, not a validated receiver or released BOM item.
