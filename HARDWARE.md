@@ -1,6 +1,6 @@
 # OUTPOST Hardware Architecture
 
-**Status: preliminary research only. No parts list in this document is a validated final design.**
+**Status: preliminary research only. Historical candidates below are superseded where they conflict with Rev B. No parts list in this document is a validated final design.**
 
 ## Architecture overview
 
@@ -92,3 +92,18 @@ The goal is field repairability: a user should be able to replace a worn or dama
 ## Rev B enclosure envelope
 
 The current external target is **140 mm high × 65 mm wide × 35 mm maximum deep**, superseding the earlier 120 × 62 × 42 mm concept. This is an external packaging target only; it does not establish internal cavity dimensions, battery fit, PCB outline, RF clearance, thermal adequacy, or ingress protection. See `3d-print/REV-B-ENCLOSURE-ENVELOPE.md` and `hardware/REV-B-PCB-DESIGN-GATES.md`.
+
+
+## Rev B superseding architecture notice
+
+The early Raspberry Pi Zero 2 W, RTL-SDR Blog V4 and SA818 entries above are historical bench-prototype candidates only. They are not approved for the Rev B integrated PCB. The current Rev B requirement is one integrated main PCB with soldered-down compute, SDR, separate VHF/UHF transmitter, LoRa, GNSS, power and user-interface circuitry; no plug-in radio or compute modules without explicit user approval.
+
+Current first-prototype baseline:
+- Receive: sequential tuning from 100 kHz to 6 GHz using separate HF and 70 MHz–6 GHz wideband paths.
+- Transmit: separate US amateur VHF/UHF path, initially scoped to 144–148 MHz and 420–450 MHz; 15 W maximum target with lower 5 W/10 W modes desired. Regional/legal restrictions and per-band RF design remain mandatory.
+- Compute: XC7Z020-CLG484 preferred package candidate; XC7Z035 fallback only if HDL resource/timing evidence requires it.
+- LoRa: SX1262 bare-IC candidate for US 902–928 MHz, not a module.
+- Display: 2.8-inch touchscreen target.
+- Power: removable Li-ion pack, 72-hour normal field-use target, USB-C PD input up to 60 W.
+
+The controlling Rev B decisions are in [hardware/REV-B-REQUIREMENTS-FREEZE.md](hardware/REV-B-REQUIREMENTS-FREEZE.md). Do not use the historical module list as the Rev B BOM.
