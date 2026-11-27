@@ -1,0 +1,77 @@
+# OUTPOST Rev B — Component Selection and Schematic Entry Plan
+
+**Status: engineering selection baseline; no schematic or fabrication files released.**
+**Mechanical envelope:** 140 mm high × 65 mm wide × 35 mm maximum deep (external).
+**Board requirement:** one integrated PCB. This remains a constraint, but it does not make every requested subsystem electrically or thermally feasible in this enclosure.
+
+## 1. Decisions established from source documentation
+
+| Subsystem | Candidate / direction | Evidence and design consequence | Status |
+|---|---|---|---|
+| Wideband SDR | AD9361-class RFIC for 70 MHz–6 GHz portion | AD9361 RX range is 70 MHz–6 GHz; it does not cover the 100 kHz–70 MHz portion. External RF front-end, filters, clocking, high-speed digital interface and careful layout are required. | Candidate only |
+| HF receive below 70 MHz | Separate HF receiver/front-end path | Required if 100 kHz lower limit remains. Exact architecture, filtering, switching and ADC path unresolved. | Open blocker |
+| LoRa | Semtech SX1262, US 902–928 MHz implementation | SX1262 supports 150–960 MHz and up to +22 dBm per Semtech; matching/filtering, antenna and FCC-compliant configuration remain necessary. | Candidate only |
+| VHF/UHF transmit | Dedicated amateur-radio transceiver and PA | Exact bands, modulation, output stage, harmonic filtering, duty cycle and thermal design are unresolved. | Open blocker |
+| Compute | Soldered-down Linux-capable SoC/SOM-free design | Need CPU/GPU/FPGA throughput, memory, storage, boot and thermal budget. A plug-in compute board would violate the one-PCB requirement. | Open blocker |
+| GNSS | Compact GNSS receiver IC | Choose antenna type, supported constellations, backup supply and RF isolation. | Open blocker |
+| Power | USB-C PD sink + protected battery power path | 60 W input target needs PD negotiation, charger/power-path design, thermal review and battery charge limits. Connector input rating is not battery charge power. | Open blocker |
+| Display/audio/controls | 2.8-inch display interface, codec, speaker amp, encoder, tactile keys | Exact module dimensions, interfaces, impedance and connector locations must be selected from datasheets. | Open blocker |
+
+## 2. Verified RF coverage issue
+
+The Analog Devices AD9361 datasheet specifies receive coverage from **70 MHz to 6.0 GHz**. It therefore cannot, by itself, satisfy the requested **100 kHz to 6 GHz** receive target. The design needs a separate HF receive path below 70 MHz, or the lower frequency requirement must be changed. The published tuning range also does not guarantee uniform sensitivity or performance across the full range; board-level matching, filtering, antennas, shielding and strong-signal testing matter.
+
+The Semtech SX1262 is a viable LoRa IC candidate for a US 902–928 MHz design because its supported range is 150–960 MHz. Its +22 dBm maximum is an IC capability, not a guarantee of compliant radiated power after the matching network and antenna.
+
+## 3. Power and thermal feasibility gate
+
+A 20 W RF output target is not a 20 W battery load. At an illustrative 40–60% PA efficiency, the PA alone would draw approximately 33–50 W DC while transmitting, before compute, SDR, display and conversion losses. The actual efficiency must come from the selected PA and operating frequency. This is a serious thermal and battery-current challenge in a 35 mm thick handheld enclosure.
+
+The 60 W USB-C PD input target is a separate charging/input capability. It must not be interpreted as permission to charge a cell at 60 W; the battery chemistry, cell count, temperature, charger and protection limits determine the safe charge rate.
+
+Before selecting a battery or PA, complete a power budget for receive, idle, scan, LoRa transmit, VHF/UHF transmit, simultaneous use, charging and fault conditions. Do not place battery cells adjacent to a PA or hot converter without a validated thermal barrier and temperature analysis.
+
+## 4. Recommended engineering sequence
+
+1. Freeze whether the 100 kHz lower receive limit is mandatory.
+2. Freeze the supported amateur bands and whether 20 W is a peak target with a defined duty cycle or a continuous rating.
+3. Select the compute architecture and verify the one-PCB constraint.
+4. Select display, GNSS, audio, controls, USB-C PD controller, battery chemistry and cell format from datasheets.
+5. Select SDR and RF components, then obtain vendor reference designs and footprint/land-pattern data.
+6. Build a complete power tree and worst-case thermal/current budget.
+7. Draw the KiCad schematic and assign verified footprints.
+8. Review RF partitions, stack-up, controlled impedance, grounding, shield cans, antenna interfaces and transmit inhibit.
+9. Route the PCB only after the board outline and mechanical stack are verified against the enclosure.
+10. Run ERC/DRC, independent schematic/layout review and mechanical collision checks.
+11. Generate Gerbers, drill, BOM with manufacturer part numbers, CPL/centroid and assembly drawings.
+12. Upload the verified manufacturing package to PCBWay for an actual quote.
+
+## 5. Do not fabricate yet
+
+No Gerbers, drill files, complete KiCad schematic, routed PCB, BOM or CPL are present for this design. Creating placeholder outputs would risk a nonfunctional board and a wasted order. The 140 × 65 × 35 mm figures describe the outside enclosure envelope, not a PCB outline.
+
+## 6. References
+
+- Analog Devices, AD9361 datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/ad9361.pdf
+- Analog Devices, AD9361 product page and software resources: https://www.analog.com/en/products/ad9361.html
+- Semtech, SX1262 product page and datasheet links: https://www.semtech.com/products/wireless-rf/lora-connect/sx1262
+- PCBWay standard PCB quote: https://www.pcbway.com/orderonline.aspx
+- PCBWay SMT assembly quote: https://www.pcbway.com/quotesmt.aspx
+
+## 7. Release checklist
+
+- [ ] Frequency range below 70 MHz decision
+- [ ] Amateur band plan and transmit duty-cycle decision
+- [ ] Compute IC / memory selected
+- [ ] HF receiver path selected
+- [ ] AD9361-class SDR front end confirmed or replaced
+- [ ] VHF/UHF transceiver and PA selected
+- [ ] SX1262 RF network and antenna selected
+- [ ] GNSS, audio, display and controls selected
+- [ ] USB-C PD, charger, battery and protection selected
+- [ ] Power/thermal budgets approved
+- [ ] KiCad schematic and footprints completed
+- [ ] PCB outline and stack-up approved
+- [ ] Routed PCB passes ERC/DRC and mechanical review
+- [ ] Gerbers, drill, BOM and CPL generated
+- [ ] PCBWay quote reviewed before order
