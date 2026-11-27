@@ -80,3 +80,8 @@ Do not fabricate placeholder Gerbers, guessed footprints, generic BOM entries or
 ## 8. Completion criteria
 
 The project is “ready to order” only after the complete PCBWay package above is generated and independently checked. A quote or successful upload is not proof that the board works; the first assembled prototype still requires electrical bring-up, RF alignment/calibration as applicable, safety testing and field validation.
+
+
+## 9. Firmware and web-flashing is a first-class design requirement
+
+See [firmware/REV-B-WEB-FLASHER-AND-UPDATE-REQUIREMENTS.md](../firmware/REV-B-WEB-FLASHER-AND-UPDATE-REQUIREMENTS.md). The PCB must reserve a data-capable USB-C path, recovery/boot entry, reset and debug/test access. The compute/bootloader selection must support signed updates and recoverable installation. A browser-based updater is the target, but browser/OS support must be tested; iPhone Safari support is not assumed. Firmware updates must never override the independent physical TX inhibit.
