@@ -1,109 +1,90 @@
 # OUTPOST Rev B — Selected Prototype Baseline
 
 **Date:** 2026-11-27  
-**Decision status:** selected engineering baseline for schematic capture. These choices replace the open-ended shortlist; any part still marked candidate is not approved for a production order until the stated evidence is complete.
+**Status:** engineering down-select for schematic capture; not an approved procurement BOM or fabrication release.
+
+The detailed protection and power architecture is in [REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md](REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md). This document is subordinate to that safety specification where they conflict.
 
 ## 1. Mechanical and battery decision
 
-The earlier 140 × 65 × 35 mm envelope is superseded for Rev B. It does not leave credible volume for the requested 2.8-inch display, integrated high-speed SDR/FPGA board, RF shielding/heat spreading and a useful 72-hour battery.
+The original 140 × 65 × 35 mm envelope is not credible for the requested battery, display, SDR, PA and heat spreader. Set **180 × 100 × 65 mm external** as the temporary CAD planning envelope. It is not a frozen enclosure dimension; the cell bay, PCB, display stack, connectors, antenna ports, insulation and thermal spreader must be modeled before board outline lock.
 
-**Selected packaging target: 160 × 80 × 55 mm external**, rugged handheld-radio enclosure. This is a planning envelope, not a frozen CAD outline. The internal cavity, display stack, connectors, antenna ports, battery door, thermal spreader and PCB dimensions must be measured/modelled before PCB outline lock.
+**Battery topology selected for evaluation: 4S2P Molicel INR-21700-P45B, eight cells.**
+- 14.4 V nominal, 16.8 V full charge, 9.0 Ah nominal, 129.6 Wh nominal.
+- Molicel product information lists 4.5 Ah typical, 45 A maximum discharge, 21.6 mm maximum diameter and 70.2 mm maximum height.
+- Use authentic, matched cells assembled by a qualified pack manufacturer with welded interconnects, pack fuse, insulation, keyed connector, thermistors and safety documentation. No hand-soldered cell assembly.
+- Four cells across by two cells thick requires about 86.4 × 43.2 mm raw cross-section before insulation and holder. The selected 100 × 65 mm external cross-section leaves a possible packaging allowance, but the full enclosure CAD must prove fit.
+- BQ76952-based 4S monitoring/protection is planned on the integrated main PCB; cell-group sense pins and pack current connections require a keyed, recessed, short-protected connector. The exact pack interface remains a safety-critical design gate.
 
-**Selected battery topology: 4S2P Molicel INR-21700-P45B cells**, eight cells total:
-- Nominal pack: 14.4 V, 9.0 Ah, 129.6 Wh.
-- Full-charge voltage: 16.8 V.
-- Each cell: 4.5 Ah typical, 3.6 V nominal, 45 A continuous rating, max 21.55 mm diameter × 70.15 mm height.
-- The 4S2P pack must be a professionally assembled, matched, fused/protected removable pack with 4S cell monitoring, balancing, temperature sensing and a correctly rated connector. Do not solder directly to bare cell cans.
-- The pack geometry is approximately four cells across by two cells thick (about 86 × 43 mm cross-section), with cell axes along the 70 mm enclosure width; the 55 mm enclosure thickness and 80 mm width are selected to leave tolerance for cell insulation, interconnects, a display/PCB stack and a removable battery door. A complete CAD fit check is mandatory.
+At 80% usable energy and 90% conversion efficiency, estimated usable system energy is about 93 Wh. For 72 hours, average battery-side load must remain below about 1.29 W. This is not a runtime guarantee. The design needs aggressive standby, scan duty-cycling and display sleep; measured current profiles decide whether the runtime target is feasible.
 
-At 80% usable depth of discharge and 90% conversion efficiency, the rough usable energy is 93 Wh. That supports 72 hours only if the measured average battery-side load is no more than about **1.29 W**. This is a hard energy limit, not a promised runtime. The Zynq/AD9361 receiver cannot be assumed to remain fully active for 72 hours. The firmware must aggressively duty-cycle the SDR, display and high-power processing for a realistic 72-hour field profile. If the user expects continuous SDR monitoring, the 72-hour requirement conflicts with the handheld envelope and must be re-scoped after measurement.
-
-Cell manufacturer source: https://www.molicel.com/product/inr-21700-p45b/
+Cell source: https://www.molicel.com/product/inr-21700-p45b/
 
 ## 2. Compute, SDR and memory
 
-**Selected compute MPN candidate: AMD XC7Z020-1CLG484C.**
-- Exact orderable device/package candidate.
-- Zynq-7000 dual Cortex-A9 + Artix-7 fabric, 484-CSPBGA, 19 × 19 mm.
-- DigiKey lists it Active but currently 0 stock and 52-week standard lead time; do not commit the whole schedule to one source.
-- Before layout: exact AMD pinout, speed grade, power rails/sequencing, PS DDR pinout, bank voltage and footprint review; actual AD9361 + HF ADC HDL build, timing closure and XPE power estimate.
+**Compute down-select: AMD XC7Z020-1CLG484C candidate.**
+- Preferred package for evaluation because the AMD ZC702 reference uses XC7Z020-CLG484 with a 32-bit DDR interface.
+- Verify exact orderable suffix, lifecycle/stock, pinout, I/O banks, speed grade, power sequencing, footprint and thermal limits.
+- Build the actual AD9361 and HF ADC capture HDL, close timing and run AMD XPE before schematic/layout approval.
 
-**Wideband SDR: Analog Devices AD9361BBCZ.**
-- Selected for receive path 70 MHz–6 GHz, sequential tuning.
-- The integrated TX ports are not used for the amateur PA chain in this revision; the dedicated narrowband FM transceiver is separate.
-- The AD9361 is a low-level RF transceiver, not a 15 W transmitter.
-- Requires complete reference-clock, RF filtering, matching, calibration, isolation, power and HDL/software design.
+**Wideband receive: Analog Devices AD9361BBCZ candidate.**
+- Sequential receive tuning 70 MHz–6 GHz, subject to front-end filters and measured performance.
+- Do not use its integrated TX path as the amateur FM transmitter; keep the separate narrowband FM chain.
+- Requires clock, filters, matching, RF isolation, calibration and HDL/software.
 
-**HF ADC: Analog Devices AD9230BCPZ-250.**
-- Selected prototype ADC candidate for the 100 kHz–below-70 MHz path.
-- 12-bit, 250 MSPS, LVDS; 434 mW in LVDS SDR mode at 250 MSPS per ADI.
-- Requires a complete low-noise HF front end, anti-alias filtering, attenuation/protection, clock, LVDS capture and FPGA decimation. A 250 MSPS ADC alone is not an HF receiver.
+**HF digitizer: Analog Devices AD9230BCPZ-250 candidate.**
+- 12-bit, 250 MSPS LVDS ADC for the 100 kHz–below-70 MHz path.
+- Requires a complete HF front end, anti-alias filters, attenuation/protection, clock and FPGA decimation. It is not a standalone receiver.
 
-**Memory: 2 × Micron MT41K256M16TW-107 XIT:P.**
-- Two 4-Gbit x16 DDR3L devices provide 8 Gbit / 1 GB total and a 32-bit interface.
-- Industrial-temperature grade is preferred over the commercial 0–95°C version for rugged field equipment.
-- Micron lists this family/grade as Production; exact speed-bin timing, CLG484 controller configuration, VREF/VTT, layout and source stock must be validated.
+**DDR: two Micron MT41K256M16TW-107:P family candidates.**
+- Intended 32-bit / 1 GB configuration.
+- Exact full ordering code, temperature grade, lifecycle, speed timing, CLG484 pin compatibility and routing must be confirmed from current Micron documentation before placement.
 
-## 3. VHF/UHF analog FM radio
+## 3. VHF/UHF analog FM and PA
 
-**Selected transceiver IC candidate: RDA1846S**, one bare IC on the main PCB.
-- It is designed as a handheld-radio narrowband analog FM transceiver and covers 134–174 MHz and 400–500 MHz (confirm exact variant datasheet and supported frequency range before layout).
-- Includes PLL/VCO, FM audio processing, CTCSS/CDCSS functions and a low-level RF output (around +8 dBm); it is not a 15 W PA.
-- Use it for conventional FM voice only; do not use ADF7021 as a substitute because ADI marks ADF7021 not recommended for new designs and its modulation is FSK/3FSK/4FSK/MSK, not a complete analog FM voice radio.
-- RDA1846S supply-chain risk is high: obtain the original manufacturer's current datasheet, traceable samples, package/land pattern and written lifecycle/orderability confirmation. Do not buy from broker-only inventory or use counterfeit-risk stock for the released BOM.
+**Analog FM transceiver: NOT SELECTED.** No bare-IC candidate is approved until original manufacturer documentation confirms analog FM voice operation, 144–148 / 420–450 MHz coverage, exact package/pinout, reference design and traceable supply. Do not silently substitute a radio module or an FSK data modem.
 
-## 4. VHF/UHF PA
+**PA candidate: Qorvo QPD1000A.**
+- Qorvo describes a 30–1215 MHz, 15 W P3dB-class GaN transistor with 28 V drain and 6 × 5 mm package.
+- This does not prove 15 W performance at 144–148 or 420–450 MHz. Obtain target-band load-pull, gain, efficiency, stability, bias and thermal data before approval.
+- The 4S pack needs a dedicated 28 V PA boost converter. Driver, switched output matching, 2 m / 70 cm harmonic filters, coupler, T/R switching, mismatch protection and thermal spreader are not yet selected.
+- If Qorvo cannot provide the required band-specific data, evaluate two band-specific PA stages with published reference designs. Do not guess a matching network.
 
-**Preferred PA vendor candidate: Qorvo QPD1000A.**
-- Product page lists 30–1215 MHz coverage, 28 V drain, input-matched GaN, 6 × 5 mm package and a 15 W P3dB class.
-- This is not evidence of 15 W output at 144 MHz or 440 MHz. Public headline load-pull figures include 1 GHz and cannot be extrapolated to our bands.
-- The part is not approved until Qorvo supplies complete datasheet, load-pull/gain/efficiency/stability data at 144–148 and 420–450 MHz, recommended bias/driver and thermal data.
-- The 4S battery requires a dedicated 28 V high-power boost rail. The boost converter, driver stage, output matching, switched harmonic filters, coupler/detector, T/R switching, reverse-power protection and heat spreader remain to be designed.
-- The PA must be hardware-disabled on reset, brownout, update, fault and thermal trip.
+Qorvo source: https://www.qorvo.com/products/p/QPD1000A
 
-If Qorvo cannot provide target-band data, do not substitute a guessed transistor. Re-evaluate two band-specific PA stages from a vendor with documented 2 m and 70 cm reference designs.
+## 4. LoRa and GNSS
 
-## 5. LoRa and GNSS
+- LoRa candidate: Semtech SX1262, bare IC on the main PCB, US 902–928 MHz. Matching, filter, clock, RF switching and coexistence remain open.
+- GNSS candidate: Quectel LC76G series soldered on the main PCB. Verify exact variant, supply, package and antenna implementation.
 
-**LoRa: Semtech SX1262IMLTRT**, bare IC on main PCB, US 902–928 MHz implementation. Use the +22 dBm capability only where legal and with final antenna/airtime settings. Matching, harmonic filtering, TCXO/clock, RF switch, layout and coexistence remain required.
+## 5. USB-C PD, charger and BMS
 
-**GNSS: Quectel LC76GAB**, soldered GNSS receiver module on the main PCB. It supports multi-constellation GNSS; use a dedicated antenna feed, filtering and TX isolation. The GNSS module is a soldered component, not a plug-in daughterboard.
+- PD controller candidate: TI TPS26750, configured for a 20 V / 3 A (60 W) USB-C sink contract, subject to TI reference design and connector protection.
+- Charger candidate: TI BQ25756, four-switch buck-boost charger supporting 4S Li-ion. External FETs, inductor, shunts, capacitors, current limits and thermistor must follow the current datasheet and design calculator.
+- BMS candidate: TI BQ76952 configured for 4S, with external charge/discharge FETs, shunt, cell sense filters, balancing, secondary protection and fuse. The exact variant is not released.
+- Initial firmware charge-current target is 2 A pack current pending pack vendor approval and thermal validation. This is not a final setting or a substitute for hardware current limits.
+- 60 W is input capability, not a 60 W cell charge-rate target.
 
-## 6. USB-C PD and battery charging
+## 6. Explicit decisions
 
-**USB-C PD controller: TI TPS26750ASRSMR.** Active PD 3.2 EPR controller. Configure as a sink for the desired 60 W input contract (20 V × 3 A); do not advertise or request EPR above the board's designed rating.
+- Keep one integrated main PCB; no plug-in radio or compute modules.
+- Use a separate HF receiver path below 70 MHz and AD9361 receive path from 70 MHz to 6 GHz.
+- Keep the conventional analog FM transmitter physically separate from SDR receive circuitry.
+- Hardware TX lockout, watchdog, thermal, overcurrent, VSWR and BMS fault inputs gate both RF drive and PA supply.
+- Reset, brownout, bootloader, recovery and firmware update all default to TX disabled.
+- Use 4S2P P45B as a pack evaluation target, not as an approved battery assembly.
+- Defer the analog FM transceiver selection until genuine component documentation and traceable supply are obtained.
+- Do not approve QPD1000A until 2 m and 70 cm data is available.
+- Do not fabricate until full KiCad schematic, board, ERC/DRC, footprint verification, thermal/RF review and test evidence exist.
 
-**Battery charger: TI BQ25756RRVR.** Active 1–14 cell buck-boost charge controller, I2C controlled, 36-pin VQFN. Configure for 4S Li-ion (16.8 V max) with conservative charge current based on the pack manufacturer's limits and enclosure thermal constraints.
+## 7. Next engineering sequence
 
-The PD controller and charger are distinct devices. The pack still requires independent 4S protection, balancing, current/temperature sensing, fusing and a safe removable connector. The charger is not a substitute for a pack BMS.
+1. Freeze enclosure CAD around the 4S2P cell geometry and 2.8-inch display stack.
+2. Obtain vendor application data for the FM transceiver and QPD1000A; otherwise down-select documented alternates.
+3. Complete BQ76952 4S protection and BQ25756 charger reference implementation with exact external FETs, shunts, fuse, secondary protection and connector.
+4. Complete 28 V PA power sizing from measured target-band PA efficiency and duty cycle.
+5. Build Zynq CLG484 + AD9361 + AD9230 reference HDL and power estimates.
+6. Capture actual KiCad electrical sheets using manufacturer symbols, footprints and pin maps.
+7. Run ERC/DRC, SI/PI/RF/thermal review, mechanical fit and lab bring-up.
 
-## 7. Firmware and safe defaults
-
-- Hardware TX lockout physically interrupts PA enable/PTT independent of software.
-- Reset, brownout, watchdog, thermal fault, bootloader/recovery and firmware update default to TX disabled.
-- Default boot profile is receive-only.
-- Browser firmware update initially targets desktop Chromium-based browsers over USB; signed images, board revision checks, integrity verification, A/B rollback and recovery are required.
-- Regulatory database must be region-aware and fail closed when required data is unavailable or stale. Firmware does not grant license privileges.
-
-## 8. Explicitly rejected or deferred
-
-- XC7Z035: deferred unless actual HDL/timing evidence proves XC7Z020 insufficient.
-- XC7Z020-CLG400: rejected as primary because the chosen 1 GB / 32-bit DDR reference favors CLG484.
-- ADF7021: rejected for voice radio; not recommended for new designs and not an analog FM voice transceiver.
-- ADF9361 TX ports for amateur voice: not used; preserve a distinct analog FM radio chain.
-- QPD1014A: rejected as first PA candidate due 50 V rail and no better band-specific evidence.
-- 60 W battery charging: rejected; 60 W is the USB-C input capability, not a cell charge-rate setting.
-- 140 × 65 × 35 mm external envelope: superseded by 160 × 80 × 55 mm planning envelope to accommodate the battery and RF/thermal stack.
-
-## 9. Release status and immediate design sequence
-
-This decision record selects the best available architecture from current evidence. It is **not** a released electrical design. The next engineering sequence is:
-1. Obtain traceable RDA1846S samples/datasheet and QPD1000A target-band PA data; reject either if vendor evidence is inadequate.
-2. Build a battery pack mechanical model and internal enclosure CAD around 4S2P P45B; verify actual volume, removable door and thermal separation.
-3. Complete Zynq CLG484 pin assignment, DDR3L controller timing and AD9361 + AD9230 HDL build.
-4. Create power-tree schematic including 28 V PA boost, 4S charger, 4S BMS interface and measured peak-current limits.
-5. Capture KiCad schematics with exact datasheet pin maps and verified footprints.
-6. Route and run ERC/DRC, SI/PI/RF/thermal review, mechanical fit and bench bring-up.
-7. Generate fabrication outputs only after independent design review.
-
-**Manufacturing remains HOLD until the complete native KiCad project and validated manufacturing outputs exist.**
+**Manufacturing remains HOLD — NOT READY TO ORDER.**
