@@ -85,8 +85,9 @@ The web-flasher document is a requirements specification, not a working flasher.
 - [x] 2.8-inch touchscreen target confirmed.
 - [x] US LoRa operating plan: 902–928 MHz, subject to regional rules and final radio configuration.
 - [x] Component-selection and engineering trade studies delegated to the project assistant.
-- [ ] Battery runtime target: 72 hours requested; operating profile is not yet defined. Continuous 15 W transmission for 72 hours is not a practical handheld-battery assumption. Establish transmit duty cycle, receive/standby time, screen use, GNSS/LoRa activity and whether spare battery swaps count before sizing the pack.
-- [ ] Build measured subsystem power budget and battery capacity estimate; do not claim 72-hour runtime until validated on hardware.
+- [x] User clarified that 72 hours means normal field operation, with intermittent/occasional transmission rather than continuous 15 W transmission.
+- [ ] Define a representative field-use duty cycle for power budgeting (receive/standby, screen-on time, GNSS, LoRa traffic, and occasional 5/10/15 W transmissions).
+- [ ] Size removable battery pack against a 72-hour operational endurance target using measured or defensible subsystem power estimates, reserve margin and thermal limits. Runtime remains a design target until validated on hardware.
 
 These are design targets, not verified performance. The single-integrated-PCB requirement and independent physical TX inhibit remain in force.
 
