@@ -113,3 +113,18 @@ The 60 W USB-C PD input target does not resolve the separate continuous 72-hour 
 - [ ] Complete remaining component selections and produce detailed KiCad electrical schematic.
 
 The shortlist is an engineering starting point, not a final BOM or manufacturing-ready design.
+
+
+## Zynq-7035 supporting-circuit architecture — 2026-11-27
+
+- [x] Documented supporting-circuit architecture for XC7Z035 schematic entry: DDR3L, QSPI boot flash, power rails/sequencing, clocks/resets, JTAG, USB-C data/PD separation, firmware recovery and AD9361 interface.
+- [ ] Select exact XC7Z035 package/orderable MPN and verify enclosure fit, lifecycle and availability.
+- [ ] Complete AMD power estimate and regulator/sequence design.
+- [ ] Select and validate DDR3L and QSPI flash exact MPNs.
+- [ ] Prototype browser-based USB update and recovery; determine whether a service MCU is required.
+- [ ] Capture complete KiCad schematic and verify pinout/footprints.
+- [ ] Complete RF, battery, thermal and mechanical validation.
+
+Architecture note: [hardware/REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md](hardware/REV-B-ZYNQ7035-SUPPORT-CIRCUIT-ARCHITECTURE.md).
+
+This is an engineering architecture document only. No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released. Manufacturing status remains NOT READY TO ORDER.
