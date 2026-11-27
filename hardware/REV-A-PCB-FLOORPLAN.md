@@ -56,6 +56,20 @@ The 100 kHz–6 GHz target is likely to require more than one receiver/front-end
 
 The SDR is receive-only by design. Its tuning range must not expand or enable the separate VHF/UHF transmitter. Frequency coverage also does not guarantee that every signal is unencrypted, decodable, or lawful to monitor in every circumstance.
 
+### Scan and hold behavior
+
+The receiver software shall provide both manual tuning and automatic activity scanning. Scanning operates over a user-configured scan list or frequency range with an explicit tuning step, dwell time, and squelch/signal-detection threshold; it must not blindly sweep every frequency from 100 kHz to 6 GHz at an impractically fine resolution.
+
+Proposed user behavior:
+- **Scan:** visit each configured channel/frequency in sequence and pause briefly to check for activity.
+- **Activity stop:** when signal strength/audio activity exceeds the configured threshold for the required detection time, stop on that frequency and open the audio.
+- **Resume:** when the signal drops below threshold, wait a configurable resume delay, then continue scanning. Provide a setting to remain parked instead.
+- **Hold:** a short press or control action while scanning locks onto the current frequency; scanning remains stopped until resumed.
+- **Priority channel:** optionally check a selected priority channel periodically while scanning.
+- **Skip/edit:** allow users to skip noisy channels and save named scan lists.
+
+The user interface must clearly show SCAN, HOLD, detected activity, current frequency, and the active scan list. A physical control should be able to start/stop scanning and hold on the current frequency without relying on the touchscreen. The scan engine is primarily software; the SDR hardware must expose usable signal-strength/activity information and support fast, stable retuning. Detection thresholds and dwell/resume timings remain configurable and must be validated with real signals.
+
 ## 5. Schematic and layout sequence
 
 1. Create hierarchical schematics for power, compute, SDR, VHF/UHF, LoRa, GNSS, audio, controls, display, and expansion.
