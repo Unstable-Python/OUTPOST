@@ -48,6 +48,10 @@
 - [12.5 V PA supply preliminary design](hardware/REV-B-12V5-PA-POWER-SUPPLY.md)
 - [TX main-board integration and safety net plan](hardware/REV-B-TX-MAINBOARD-INTEGRATION.md)
 - [Controlled RF bench validation plan](hardware/REV-B-RF-BENCH-VALIDATION-PLAN.md)
+- [BK4819 datasheet and reference-circuit review](hardware/REV-B-BK4819-DATASHEET-REVIEW.md)
+- [BK4819 QFN32 pin map for CAD capture](hardware/REV-B-BK4819-PINMAP.csv)
+- [Mitsubishi PA 15 W datasheet operating-point review](hardware/REV-B-PA-15W-DATASHEET-OPERATING-POINTS.md)
+- [Native KiCad capture readiness and blockers](hardware/REV-B-KICAD-CAPTURE-READINESS.md)
 - [Requirements freeze](hardware/REV-B-REQUIREMENTS-FREEZE.md)
 - [Selected prototype baseline](hardware/REV-B-SELECTED-PROTOTYPE-BASELINE.md)
 - [RF, battery and safety circuit design](hardware/REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md)
@@ -59,8 +63,8 @@
 
 ## Still open — cannot be represented as complete
 
-- [ ] Obtain BK4819 full datasheet, exact pinout/package drawing, reference circuit, RF matching/clock requirements and traceable authorized supply.
-- [ ] Validate Mitsubishi PA modules at 15 W: actual efficiency/current, VGG control point, temperature, harmonic/spurious output, stability and VSWR protection.
+- [ ] Obtain Beken-controlled confirmation of BK4819 Rev.1.0 pin map, QFN32 package drawing, reference layout/register resources and traceable authorized supply. Reviewed hosted datasheet copy and pin map are available.
+- [ ] Bench-validate Mitsubishi PA modules at 15 W: actual efficiency/current, VGG control point, temperature, harmonic/spurious output, stability and VSWR protection. Typical datasheet curve estimates are documented, but no hardware measurements exist.
 - [ ] Validate PHA-13HLN+ gain, P1dB, stability and thermal performance at 144/146/148 and 420/435/450 MHz; finalize calibrated attenuation/level control and 8 V driver rail.
 - [ ] Bench-measure PA 5/10/15 W operating points at all six channel points; verify current, efficiency, thermal, harmonics, spurs and deviation. Finalize LM5176 external power stage and hardware trips from measurements.
 - [ ] Exact BQ76952 4S cell-sense network, external FETs, current shunt, fuse/interrupt capacity, secondary protector and balancing parts.
