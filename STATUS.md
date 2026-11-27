@@ -117,8 +117,8 @@ The shortlist is an engineering starting point, not a final BOM or manufacturing
 
 ## Zynq-7035 supporting-circuit architecture — 2026-11-27
 
-- [x] Documented supporting-circuit architecture for XC7Z035 schematic entry: DDR3L, QSPI boot flash, power rails/sequencing, clocks/resets, JTAG, USB-C data/PD separation, firmware recovery and AD9361 interface.
-- [ ] Select exact XC7Z035 package/orderable MPN and verify enclosure fit, lifecycle and availability.
+- [x] Documented an XC7Z035 support-circuit reference architecture; it is now superseded as the active compute baseline by the XC7Z020 evaluation.
+- [ ] Select exact XC7Z020 CLG400 orderable MPN and verify enclosure fit, lifecycle and availability; retain XC7Z035 only if HDL proof requires it.
 - [ ] Complete AMD power estimate and regulator/sequence design.
 - [ ] Select and validate DDR3L and QSPI flash exact MPNs.
 - [ ] Prototype browser-based USB update and recovery; determine whether a service MCU is required.
@@ -132,9 +132,9 @@ This is an engineering architecture document only. No complete schematic, routed
 
 ## Compute memory and boot evaluation — 2026-11-27
 
-- [x] Added package-family and memory/boot architecture evaluation for XC7Z035.
+- [x] Added package-family and memory/boot architecture evaluation; original XC7Z035 package baseline is now superseded by XC7Z020 CLG400 evaluation.
 - [x] Identified the ADRV9361-Z7035 DDR3L and QSPI implementation as a reference precedent.
-- [ ] Select exact XC7Z035 package/suffix after I/O allocation and mechanical fit.
+- [ ] Select exact XC7Z020 CLG400 package/suffix after I/O allocation and mechanical fit; use XC7Z035 only if the smaller device fails resource/timing proof.
 - [ ] Verify DDR3L exact MPN lifecycle, availability, timing and footprint.
 - [ ] Verify QSPI exact MPN, boot compatibility, secure boot and update capacity.
 - [ ] Complete DDR topology/termination/length constraints and power estimation.
