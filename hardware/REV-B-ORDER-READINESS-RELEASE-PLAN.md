@@ -41,7 +41,7 @@ An architecture note, schematic screenshot, un-routed board, generic BOM, empty 
 
 | Function | Current candidate | Release condition |
 |---|---|---|
-| Main compute | AMD Zynq-7000 XC7Z020, CLG400 evaluation candidate | HDL build, resource/timing proof, XPE, exact orderable suffix and pinout |
+| Main compute | AMD Zynq-7000 XC7Z020, CLG484 evaluation candidate | HDL build, resource/timing proof, XPE, exact orderable suffix and pinout |
 | Higher-headroom compute fallback | XC7Z035 | Use only if evidence shows XC7Z020 cannot meet requirements and power/thermal still pass |
 | 70 MHz–6 GHz SDR | AD9361 | Complete RF support design, clocks, filters, matching, isolation and measured performance |
 | 100 kHz–70 MHz HF ADC | AD9230BCPZ-250 prototype candidate | AFE, clock, alias filtering, LVDS capture, FPGA timing and bench RF tests |
@@ -65,7 +65,7 @@ AD9361 is not the 15 W PA. Select the VHF/UHF transceiver and PA path, band cove
 
 ### 4.3 Prove compute
 
-Build the actual AD9361 HDL and HF ADC capture design on the selected XC7Z020 package. Report LUT/FF/BRAM/DSP/clock/I/O utilization, timing closure and DDR constraints. Run AMD XPE using the real clocks, IO and utilization. Do not copy the XC7Z035 FBG676 pin map or DDR layout into a CLG400 design.
+Build the actual AD9361 HDL and HF ADC capture design on the selected XC7Z020-CLG484 package. Report LUT/FF/BRAM/DSP/clock/I/O utilization, timing closure and DDR constraints. Run AMD XPE using the real clocks, IO and utilization. Do not copy XC7Z035 or CLG400 package pin maps or DDR layouts into the CLG484 design.
 
 ### 4.4 Prove battery runtime
 
@@ -118,3 +118,8 @@ Track all tasks and evidence in GitHub issue #1. Do not close the issue or chang
 ## 8. Release statement
 
 **OUTPOST Rev B is not ready to order.** The work required to reach that state is tracked in issue #1. Do not submit any current repository file as a fabrication package.
+
+
+## Package reference correction
+
+The active package candidate is XC7Z020-CLG484, not CLG400. AMD's ZC702 provides a 32-bit DDR3 / 1 GB reference on CLG484. CLG400 is a smaller 16-bit DDR3 / 512 MB reference on PYNQ-Z2 and is now a fallback only. See the updated compute-memory evaluation before any schematic pin assignment.
