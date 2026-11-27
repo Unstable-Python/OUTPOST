@@ -5,7 +5,7 @@ Item,Subsystem,Reference,Manufacturer,Manufacturer_Part_Number,Description,Packa
 4,LoRa,U_LORA,Semtech,SX1262,LoRa transceiver IC,QFN per datasheet,1,CANDIDATE,https://www.semtech.com/products/wireless-rf/lora-connect/sx1262,"US 902–928 MHz implementation; RF network and regulatory configuration required"
 5,VHF/UHF radio,U_VHFUHF,TBD,TBD,Amateur transceiver IC,TBD,1,OPEN,,"Exact bands and modulation not frozen"
 6,VHF/UHF PA,U_PA,TBD,TBD,RF power amplifier,TBD,1,OPEN,,"15 W maximum RF output target; 5/10 W modes desired; band-specific duty-cycle, thermal and supply validation required"
-7,Compute,U_SOC,TBD,TBD,Linux-capable compute SoC,TBD,1,OPEN,,"Soldered-down; no plug-in compute module without user approval"
+7,Compute,U_SOC,AMD,TBD,XC7Z020-CLG484 evaluation candidate,TBD,1,CANDIDATE,https://www.amd.com/en/products/adaptive-socs-and-fpgas/soc/zynq-7000.html,"Exact orderable suffix, pinout, HDL resource/timing, power and package fit not yet validated"
 8,GNSS,U_GNSS,TBD,TBD,GNSS receiver IC,TBD,1,OPEN,,"Antenna and constellation requirements TBD"
 9,USB-C PD,U_PD,TBD,TBD,USB-C PD sink/controller,TBD,1,OPEN,,"Up to 60 W input target; power-path design required"
 10,Battery charger,U_CHG,TBD,TBD,Battery charger and power-path IC,TBD,1,OPEN,,"Cell chemistry and configuration TBD"
