@@ -22,7 +22,7 @@ Place the VHF/UHF PA, output matching/filter network and antenna connector at on
 
 ### 2.1 Signal chain
 
-FM transceiver candidate (not yet procurement-approved)
+Beken BK4819 candidate (official Beken product page confirms half-duplex analog FM, 18–620 MHz, 3.0–3.6 V, QFN32 4×4 mm and 7 dBm on-chip RF PA; full datasheet/pinout/reference circuit and authorized supply still required)
 → low-level RF driver (TBD)
 → driver bias/current monitor
 → PA enable gate
@@ -33,7 +33,7 @@ FM transceiver candidate (not yet procurement-approved)
 → high-power T/R relay or RF switch with verified 15 W CW/peak rating
 → TX antenna port.
 
-QPD1000A is a candidate only. Qorvo describes it as a 30–1215 MHz, 15 W P3dB-class input-matched GaN device with 28 V drain, but the publicly visible headline load-pull data is at 1 GHz. This does not prove 15 W output, gain, efficiency, stability or safe load impedance at 144–148 or 420–450 MHz. Do not freeze its output network or place it on a fabrication BOM until Qorvo provides target-band load-pull and application data. If the data is unavailable, choose separate vendor-documented 2 m and 70 cm PA devices rather than guessing a broadband match.
+Qorvo QPD1000A remains a candidate only. Qorvo describes a 30–1215 MHz GaN device with 28 V drain and a 6×5 mm package; its public headline load-pull figures do not establish the required performance at 144–148 or 420–450 MHz. Do not freeze its output network, bias, PA boost rating or output-power claim until Qorvo supplies target-band load-pull, gain, PAE, bias, stability, thermal and mismatch data. If unavailable, select two documented band-specific PA stages rather than guess a broadband match.
 
 ### 2.2 Required PA supply and fault controls
 
@@ -119,6 +119,9 @@ Required circuit blocks:
 Do not place the BMS in the pack and again on the main board without an explicit architecture review. Current baseline is main-board BQ76952 plus protected removable cell assembly, with the pack fuse and cell-level passive safety physically adjacent to the cells.
 
 ## 4. USB-C PD, charging and system power path
+
+**BQ25756 first-pass 4S charger values are now calculated and recorded in `REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md`.** The current design point is 20 V USB-PD input, 250 kHz switching, 2 A pack charge limit, and 2.5 A input hardware limit. First-pass parts/values: R_ICHG 24.9 kΩ, R_ILIM_HIZ 20.0 kΩ with 2 mΩ R_AC_SNS, 5 mΩ R_BAT_SNS, 249 kΩ / 25.1 kΩ FB divider, 1.000 MΩ / 6.98 kΩ / 58.3 kΩ ACUV/ACOV divider, four AONS66614 FETs, and IHLP76767GZ-01 10 µH inductor. Use at least 80 µF effective input and output capacitance after derating. These are schematic-capture starting values and still require tolerance, thermal, transient and layout validation.
+
 
 Use TPS26750 as the USB-C PD controller and BQ25756 as the 4S buck-boost charger controller, subject to full schematic review against TI reference design. TI documents the TPS26750 as PD controller with managed power-path control and charger coordination; it is not the battery charger itself. BQ25756 supports 4S Li-ion and up to 70 V input.
 
