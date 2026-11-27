@@ -25,7 +25,7 @@ An architecture note, schematic screenshot, un-routed board, generic BOM, empty 
 ## 2. Frozen user requirements
 
 - Handheld rugged radio form factor, familiar standard-radio proportions.
-- External target envelope 140 × 65 × 35 mm; this is not the PCB outline.
+- Temporary external enclosure CAD planning envelope 180 × 100 × 65 mm; this is not frozen and is not the PCB outline. It was increased to accommodate the 4S2P 21700 battery geometry and must be verified in CAD.
 - 2.8-inch touchscreen with essential physical controls usable if the screen fails.
 - One integrated PCB; no daughterboards or plug-in radio modules.
 - Receive tuning target 100 kHz–6 GHz. This is a tuning range, not a promise of simultaneous full-span digitization or uniform performance.
@@ -102,7 +102,7 @@ Derive the actual PCB outline from the internal cavity and component dimensions.
 
 ## 6. Known release blockers
 
-The repository currently contains design/evaluation documents, not a completed and validated KiCad electrical design and manufacturing package. The transmitter PA, full RF front ends, battery pack, charger/power path, exact SoC and memory implementation, display and many support components remain unresolved. There are no released Gerbers, drill files, final BOM or CPL.
+The repository currently contains design/evaluation documents, not a completed and validated KiCad electrical design and manufacturing package. The RF/battery/safety circuit architecture is now documented in [REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md](REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md), and a preliminary BOM has been rebuilt. The analog FM transceiver, PA target-band proof, PA driver/28 V converter, external BMS FETs/fuse/secondary protector, charger power-stage parts, full RF front ends, exact compute/memory implementation, display and mechanical CAD remain unresolved. There are no released Gerbers, drill files, final BOM or CPL.
 
 Track all tasks and evidence in GitHub issue #1. Do not close the issue or change this document to READY until the complete artifacts and reviews exist.
 
@@ -123,3 +123,8 @@ Track all tasks and evidence in GitHub issue #1. Do not close the issue or chang
 ## Package reference correction
 
 The active package candidate is XC7Z020-CLG484, not CLG400. AMD's ZC702 provides a 32-bit DDR3 / 1 GB reference on CLG484. CLG400 is a smaller 16-bit DDR3 / 512 MB reference on PYNQ-Z2 and is now a fallback only. See the updated compute-memory evaluation before any schematic pin assignment.
+
+
+## Circuit architecture update — 2026-11-27
+
+See [selected prototype baseline](REV-B-SELECTED-PROTOTYPE-BASELINE.md), [RF/battery/safety circuit design](REV-B-RF-BATTERY-SAFETY-CIRCUIT-DESIGN.md), [updated block schematic](REV-B-BLOCK-SCHEMATIC.md) and [preliminary BOM](REV-B-PRELIMINARY-BOM.csv). The 4S2P P45B pack is a design candidate only; 4S BMS, charger, PD and PA protection topologies are specified, but exact external FETs, shunts, fuse, secondary protector, power-stage values and RF matching are not yet approved. No KiCad electrical schematic or PCB has been created. Manufacturing remains HOLD.
