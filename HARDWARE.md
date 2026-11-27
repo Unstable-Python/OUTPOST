@@ -1,0 +1,71 @@
+# OUTPOST Hardware Architecture
+
+**Status: preliminary research only. No parts list in this document is a validated final design.**
+
+## Architecture overview
+
+OUTPOST should be designed as independent subsystems connected through documented interfaces:
+
+- Compute and user interface
+- SDR receive chain
+- Separate VHF/UHF conventional FM transceiver
+- Dedicated LoRa mesh radio
+- GPS receiver and offline storage
+- Audio input/output and physical controls
+- Battery, charging, and power distribution
+
+The receiver, transmitter, and LoRa radio must not be treated as one shared RF device. Their antennas, filters, power rails, and physical placement require an RF integration plan.
+
+## Candidate components
+
+| Function | Candidate | Validation needed |
+|---|---|---|
+| Compute | Raspberry Pi Zero 2 W | Benchmark concurrent SDR, UI, map, and mesh workloads; compare stronger SBCs. |
+| SDR receive | RTL-SDR Blog V4 | Confirm supported software, antenna/filter plan, USB stability, heat, and local signal environment. |
+| FM radio | SA818 VHF or UHF variant | Confirm exact band variant, interface, RF output, filtering, legal configuration, and thermal behavior. |
+| LoRa | Meshtastic-supported SX1262-based module | Confirm regional frequency plan, power limits, antenna, firmware, and host interface. |
+| Display | Small touchscreen, initially ~2.4 in | Confirm driver support, touch usability, brightness, and power draw. |
+| GPS | Compatible GNSS receiver | Confirm antenna placement, acquisition time, and operation without network access. |
+| Audio | Speaker, microphone, amplifier | Confirm levels, noise, feedback, and audio routing. |
+| Power | Protected battery and USB-C PD charger/power path | Select cells and circuitry only after load, charge, protection, and thermal analysis. |
+
+## RF separation and coexistence
+
+- Keep SDR receive, VHF/UHF transmit, and LoRa RF paths separate.
+- Use appropriate filters, shielding, grounding, antenna separation, and controlled routing.
+- Evaluate receiver desense and intermodulation while other radios are active.
+- Do not connect transmitter output directly to an SDR input.
+- Conduct initial transmitter testing into an appropriately rated dummy load with suitable test equipment.
+- Do not assume simultaneous transmit and receive will work; validate each combination independently.
+
+## Compute and bandwidth
+
+The RTL-SDR Blog V4 is a receive-only SDR with roughly 2.4 MHz of stable instantaneous bandwidth in typical configurations. It does not digitize the entire radio spectrum simultaneously. The system must tune or scan within supported bandwidth and processing limits.
+
+The Raspberry Pi Zero 2 W has 512 MB RAM and a 1 GHz quad-core processor. It is a low-cost candidate for early experiments, but may not support the complete workload at once. Benchmark before committing; a stronger single-board computer may be necessary.
+
+## Power and charging
+
+The 60 W USB-C Power Delivery figure is an aspirational maximum input target, not a promised battery charge rate. USB-C PD negotiation, charger topology, battery chemistry, cell configuration, protection, temperature sensing, thermal limits, and system load all determine actual behavior. Do not connect a battery directly to a USB-C input.
+
+Required design work:
+- Establish peak and average current for each subsystem.
+- Define safe battery chemistry and series/parallel configuration.
+- Select a compatible protected battery-management and charging solution.
+- Include over-current, over-voltage, under-voltage, short-circuit, and temperature protection as appropriate.
+- Validate thermal performance during charging and simultaneous radio use.
+- Measure real runtime under defined test scenarios.
+
+## Mechanical design
+
+The initial enclosure target of approximately 120 × 62 × 42 mm is only a concept reference. Final dimensions depend on battery, antennas/connectors, display, controls, RF shielding, heat dissipation, and service access. Design the enclosure only after bench prototypes establish component placement and thermal/RF constraints.
+
+## Prototype validation checklist
+- [ ] Verify each module independently before integration.
+- [ ] Record current draw in idle, receive, transmit-test, GPS, display, and mesh modes.
+- [ ] Measure temperatures during sustained operation and charging.
+- [ ] Verify USB and serial interfaces under load.
+- [ ] Test receiver sensitivity/desense with other subsystems active.
+- [ ] Verify hardware transmit inhibit electrically, including startup and fault cases.
+- [ ] Document antenna and filter configurations.
+- [ ] Record exact part numbers, revisions, firmware, and test results.
