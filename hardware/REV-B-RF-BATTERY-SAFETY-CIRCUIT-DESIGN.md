@@ -132,7 +132,7 @@ Use TPS26750 as the USB-C PD controller and BQ25756 as the 4S buck-boost charger
 - Initial firmware charge-current limit target: **2 A pack current** pending pack vendor approval and thermal testing. This is a conservative engineering starting point, not final cell limit or a hardwired value. Hardware resistor/current-limit and BMS cutoff remain protective.
 - The charger must stop charging on battery overvoltage, overtemperature, missing/invalid thermistor, BMS fault, pack removal, input overvoltage or charger fault.
 - Separate system rail from battery charge path with a power-path controller/ideal-diode arrangement so radio load transients do not destabilize charging or backfeed USB-C.
-- The PA 28 V boost rail is independent of low-noise SDR/FPGA rails. PA converter switching must be disabled during RX where practical and physically located/filtered away from sensitive RF.
+- The 12.5 V PA buck-boost rail is independent of low-noise SDR/FPGA rails. PA converter switching must be disabled during RX where practical and physically located/filtered away from sensitive RF.
 - 60 W is maximum negotiated input power, not battery charging power. Charge rate is limited by pack temperature, cell manufacturer specification, connector, FETs, charger thermal design and concurrent system load.
 
 ## 5. Hardware TX safety interlock
@@ -178,7 +178,8 @@ Implement a hardware safety chain independent of the main CPU:
 - TI BQ25756 product and datasheet: https://www.ti.com/product/BQ25756 and https://www.ti.com/lit/ds/symlink/bq25756.pdf
 - TI TPS26750 product and datasheet: https://www.ti.com/product/TPS26750 and https://www.ti.com/lit/ds/symlink/tps26750.pdf
 - Molicel P45B cell specifications: https://www.molicel.com/product/inr-21700-p45b/
-- Qorvo QPD1000A product/datasheet portal: https://www.qorvo.com/products/p/QPD1000A
+- Mitsubishi RA30H1317M1 datasheet: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h1317m1.pdf
+- Mitsubishi RA30H3847M1 datasheet: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h3847m1.pdf
 - FCC Part 97 frequency allocations and sharing rules: https://www.ecfr.gov/current/title-47/section-97.301 and https://www.ecfr.gov/current/title-47/section-97.303
 
 **Release decision:** circuit architecture is defined; the electrical schematic, exact passives/FETs/fuses, RF matches, thermal design, mechanical fit and test evidence are not. Manufacturing remains HOLD.
