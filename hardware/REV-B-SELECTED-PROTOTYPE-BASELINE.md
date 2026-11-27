@@ -42,9 +42,9 @@ Cell source: https://www.molicel.com/product/inr-21700-p45b/
 
 ## 3. VHF/UHF analog FM and PA
 
-**Analog FM transceiver: NOT SELECTED.** No bare-IC candidate is approved until original manufacturer documentation confirms analog FM voice operation, 144–148 / 420–450 MHz coverage, exact package/pinout, reference design and traceable supply. Do not silently substitute a radio module or an FSK data modem.
+**Analog FM transceiver down-select: Beken BK4819 (bare-IC candidate, not yet purchase-approved).** Beken's official product page describes half-duplex analog FM, 18–620 MHz coverage (including 144–148 and 420–450 MHz), 3.0–3.6 V supply, QFN32 4×4 mm package and 7 dBm on-chip PA. The 7 dBm output is only a low-level driver source; it is not the 5/10/15 W PA. Full datasheet, pinout, reference circuit, clock/matching data and traceable authorized supply remain mandatory before pin-level schematic lock. Official page: https://www.bekencorp.com/en/goods/detail/cid/50.html.
 
-**PA candidate: Qorvo QPD1000A.**
+**PA candidate: Qorvo QPD1000A — conditional only.**
 - Qorvo describes a 30–1215 MHz, 15 W P3dB-class GaN transistor with 28 V drain and 6 × 5 mm package.
 - This does not prove 15 W performance at 144–148 or 420–450 MHz. Obtain target-band load-pull, gain, efficiency, stability, bias and thermal data before approval.
 - The 4S pack needs a dedicated 28 V PA boost converter. Driver, switched output matching, 2 m / 70 cm harmonic filters, coupler, T/R switching, mismatch protection and thermal spreader are not yet selected.
@@ -60,7 +60,7 @@ Qorvo source: https://www.qorvo.com/products/p/QPD1000A
 ## 5. USB-C PD, charger and BMS
 
 - PD controller candidate: TI TPS26750, configured for a 20 V / 3 A (60 W) USB-C sink contract, subject to TI reference design and connector protection.
-- Charger candidate: TI BQ25756, four-switch buck-boost charger supporting 4S Li-ion. External FETs, inductor, shunts, capacitors, current limits and thermistor must follow the current datasheet and design calculator.
+- Charger candidate: TI BQ25756, four-switch buck-boost charger supporting 4S Li-ion. First-pass values now documented in `REV-B-CIRCUIT-IMPLEMENTATION-DECISIONS.md`: R_ICHG 24.9 kΩ (~2 A), R_ILIM_HIZ 20.0 kΩ (~2.5 A with 2 mΩ input shunt), 5 mΩ battery shunt, 249 kΩ / 25.1 kΩ FB divider, 1.000 MΩ / 6.98 kΩ / 58.3 kΩ ACUV/ACOV divider, four AONS66614 MOSFETs and 10 µH IHLP76767GZ-01 inductor. At least 80 µF effective input and output capacitance after derating. Exact capacitors, thermal layout and power-path validation remain open.
 - BMS candidate: TI BQ76952 configured for 4S, with external charge/discharge FETs, shunt, cell sense filters, balancing, secondary protection and fuse. The exact variant is not released.
 - Initial firmware charge-current target is 2 A pack current pending pack vendor approval and thermal validation. This is not a final setting or a substitute for hardware current limits.
 - 60 W is input capability, not a 60 W cell charge-rate target.
