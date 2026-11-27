@@ -19,14 +19,14 @@ For 15 W RF output, the required PA DC power depends on actual efficiency at the
 
 | Assumed PA efficiency | PA DC input power | Current at 12.5 V |
 |---:|---:|---:|
-| 40% | 37.5 W | 3.00 A |
-| 35% | 42.9 W | 3.43 A |
-| 30% | 50.0 W | 4.00 A |
-| 25% | 60.0 W | 4.80 A |
+| Published-curve estimate, 2 m (~48%) | ~31.3 W | ~2.5 A |
+| Published-curve estimate, UHF (~40%) | ~37.5 W | ~3.0 A |
+| Conservative sizing case (30%) | 50.0 W | 4.00 A |
+| Conservative sizing case (25%) | 60.0 W | 4.80 A |
 
-These are scenarios, not measured Mitsubishi performance at 15 W. The datasheet's minimum efficiency figures are specified at the 30 W test point and must not be treated as guaranteed at 15 W.
+These are scenarios, not measured Mitsubishi performance at 15 W. The datasheets also provide typical gate-voltage/current curves near the 15 W operating point. The 435 MHz UHF curve indicates about 15 W at VGG≈3.0 V and IDD≈3.0 A. The 2 m 155 MHz curve, nearest the 144–148 MHz band, indicates approximately 15 W at VGG≈4.0 V and IDD≈2.2–2.5 A. These are chart-read typical values at Tcase=25°C and Pin=50 mW, not guaranteed or bench-measured OUTPOST results. See REV-B-PA-15W-DATASHEET-OPERATING-POINTS.md.
 
-**Provisional converter capacity: 12.5 V at 6 A (75 W).** This covers the 25% efficiency scenario with about 25% current headroom. At 90% conversion efficiency and 12.0 V battery input, 75 W output requires approximately 6.94 A from the pack. Design the input path, protection, connector and copper for at least an 8 A engineering envelope until actual efficiency and duty-cycle measurements permit refinement.
+**Provisional converter capacity: 12.5 V at 6 A (75 W).** This covers the 25% efficiency scenario with about 25% current headroom. At 90% conversion efficiency and 12.0 V battery input, 75 W output requires approximately 6.94 A from the pack. Design the input path, protection, connector and copper for at least an 8 A engineering envelope until actual efficiency and duty-cycle measurements permit refinement. The 6 A converter rating is capacity headroom, not the PA current-trip setting. The trip must be set from the measured safe operating envelope.
 
 Do not set the PA operating current limit to 6 A simply because the converter can supply it. The hardware PA current trip must be set from the measured safe operating area of the selected PA module, wiring and thermal assembly.
 
@@ -88,4 +88,4 @@ These depend on switching frequency, ripple target, actual load transients, PA m
 6. Set independent hardware current/thermal trips below the verified module, connector and PCB limits; inject faults and verify RF drive and drain power both shut down.
 7. Repeat at low battery voltage and worst-case enclosure ambient/duty cycle.
 
-**Release state:** provisional controller and capacity only. The converter schematic, external power components, layout and current-trip settings are not complete. Manufacturing remains **HOLD — NOT READY TO ORDER**.
+**Release state:** provisional controller and 75 W capacity, now supported by a datasheet-curve planning point plus conservative headroom. The actual 15 W current, thermal rise and emissions remain unmeasured. The converter schematic, external power components, layout and current-trip settings are not complete. Manufacturing remains **HOLD — NOT READY TO ORDER**.
