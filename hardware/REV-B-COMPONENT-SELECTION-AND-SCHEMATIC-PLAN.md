@@ -33,7 +33,7 @@ The full receive span is a tuning/coverage requirement, not a promise of uniform
 
 ## 4. Power and thermal feasibility gate
 
-A 20 W RF output target is not a 20 W battery load. At an illustrative 40–60% PA efficiency, the PA alone would draw approximately 33–50 W DC while transmitting, before compute, SDR, display and conversion losses. The actual efficiency must come from the selected PA and operating frequency. This is a serious thermal and battery-current challenge in a 35 mm thick handheld enclosure.
+A 15 W RF output target is not a 15 W battery load. At an illustrative 40–60% PA efficiency, the PA alone would draw approximately 33–50 W DC while transmitting, before compute, SDR, display and conversion losses. The actual efficiency must come from the selected PA and operating frequency. This is a serious thermal and battery-current challenge in a 35 mm thick handheld enclosure.
 
 The 60 W USB-C PD input target is a separate charging/input capability. It must not be interpreted as permission to charge a cell at 60 W; the battery chemistry, cell count, temperature, charger and protection limits determine the safe charge rate.
 
@@ -42,7 +42,7 @@ Before selecting a battery or PA, complete a power budget for receive, idle, sca
 ## 5. Recommended engineering sequence
 
 1. **[Complete]** Confirm the full 100 kHz–6 GHz receive requirement; retain a dedicated HF path below 70 MHz.
-2. Freeze the supported amateur bands and whether 20 W is a peak target with a defined duty cycle or a continuous rating.
+2. Freeze the supported amateur bands and whether 15 W is a peak target with a defined duty cycle or a continuous rating.
 3. Select the compute architecture and verify the one-PCB constraint.
 4. Select display, GNSS, audio, controls, USB-C PD controller, battery chemistry and cell format from datasheets.
 5. Select the HF receiver and higher-frequency SDR/RF components; obtain vendor reference designs and footprint/land-pattern data.
@@ -180,3 +180,14 @@ Analog Devices' ADRV9361-Z7035 reference design uses two Micron MT41K256M16HA-12
 The reference module is 100 × 62 mm, which is a material mechanical warning for OUTPOST. The reference architecture does not prove that the design fits the handheld internal envelope or meets the 72-hour power target.
 
 No exact memory/flash MPNs approved; no complete KiCad schematic or manufacturing files released. Manufacturing remains NOT READY TO ORDER.
+
+
+## 16. Superseding compute and transmit decisions — 2026-11-27
+
+This section supersedes the earlier Section 14 statement that XC7Z035 was the selected lead compute design. Following review of AMD UG585 low-power guidance, the current primary compute candidate is **XC7Z020 in CLG400**, with XC7Z035 retained only as a fallback if an actual AD9361 HDL build, resource report and timing analysis prove the 7Z020 insufficient. No production SoC MPN is approved.
+
+The current transmit output target is **15 W maximum**, with lower 5 W and 10 W modes where supported. Older references to 20 W in prior planning text are superseded.
+
+The down-select and power feasibility rationale, energy thresholds and mandatory power-state architecture are recorded in [REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md](REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md).
+
+Do not capture the final compute schematic until the exact package pinout, AD9361 HDL resource/timing report, AMD XPE estimate, DDR compatibility and physical board fit are checked.
