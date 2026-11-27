@@ -87,3 +87,8 @@ The goal is field repairability: a user should be able to replace a worn or dama
 - [ ] Record exact part numbers, revisions, firmware, and test results.
 - [ ] Verify exterior buttons, rubber boots, knobs, and seals can be replaced without desoldering or replacing the mainboard.
 - [ ] Test replacement parts for retention, tactile feel, wear, impact resistance, and dust/moisture sealing.
+
+
+## Rev B enclosure envelope
+
+The current external target is **140 mm high × 65 mm wide × 35 mm maximum deep**, superseding the earlier 120 × 62 × 42 mm concept. This is an external packaging target only; it does not establish internal cavity dimensions, battery fit, PCB outline, RF clearance, thermal adequacy, or ingress protection. See `3d-print/REV-B-ENCLOSURE-ENVELOPE.md` and `hardware/REV-B-PCB-DESIGN-GATES.md`.
