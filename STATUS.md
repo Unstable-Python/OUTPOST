@@ -221,3 +221,15 @@ Requirements baseline: [hardware/REV-B-REQUIREMENTS-FREEZE.md](hardware/REV-B-RE
 - [ ] Validate the 2 × x16 4-Gbit DDR3L candidate against the exact CLG484 PS DDR controller configuration and routing.
 
 See [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md). The prior CLG400 memory topology is superseded.
+
+
+## VHF/UHF PA candidate screening — 2026-11-27
+
+- [x] Screened current 15 W-class wideband PA candidates for 144–148 MHz and 420–450 MHz.
+- [x] Identified Qorvo QPD1000A as the preferred vendor inquiry candidate (30–1215 MHz, 28 V, 6 × 5 mm QFN, 15 W P3dB class).
+- [ ] Obtain complete QPD1000A datasheet/application data; current product page gates datasheet behind Preview notice.
+- [ ] Obtain 144–148 MHz and 420–450 MHz load-pull/gain/efficiency/stability data and verify orderability.
+- [ ] Design 28 V PA rail, driver, switched output matching, filters, coupler, T/R switching and protection.
+- [ ] Validate 15 W output, harmonics, mismatch response, duty cycle and thermal behavior on bench.
+
+Review: [REV-B-VHF-UHF-PA-CANDIDATE-REVIEW.md](hardware/REV-B-VHF-UHF-PA-CANDIDATE-REVIEW.md). QPD1000A is not approved for schematic or production BOM.
