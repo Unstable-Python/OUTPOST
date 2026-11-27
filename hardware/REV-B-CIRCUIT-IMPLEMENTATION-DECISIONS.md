@@ -30,25 +30,58 @@ Official manufacturer page: https://www.bekencorp.com/en/goods/detail/cid/50.htm
 
 The BK4819's integrated FSK modem is not a substitute for analog FM voice. Firmware must keep the FM transmitter physically inhibited unless the hardware TX permit chain is valid.
 
-## 2. PA selection decision — QPD1000A remains conditional
+## 2. VHF/UHF PA down-select — Mitsubishi band-specific modules
 
-**Keep Qorvo QPD1000A as the preferred single-device PA evaluation candidate, not an approved PA.**
+**Selected PA architecture: two separate Mitsubishi Electric RA-series modules, one for each transmit band.** This replaces the Qorvo QPD1000A single-device evaluation path. The manufacturer publishes formal datasheets for both modules, and both cover the complete OUTPOST target band.
 
-Qorvo's current product page identifies the device as a 30–1215 MHz GaN transistor with 28 V drain and a 6 × 5 mm package. The headline published load-pull performance is at 1 GHz; this does not establish output power, gain, efficiency, stability or safe impedance at either 144–148 MHz or 420–450 MHz.
+### 2.1 2-meter path — RA30H1317M1
+- Manufacturer: Mitsubishi Electric.
+- Exact candidate order code: RA30H1317M1-501 (manufacturer datasheet ordering table).
+- Frequency range: 135–175 MHz; covers 144–148 MHz.
+- Rated output: greater than 30 W at VDD=12.5 V, VGG=5 V, Pin=50 mW.
+- Minimum total efficiency: 40% at the specified 30 W test condition.
+- Package: H2M; 67 × 19.4 × 9.9 mm.
+- Official datasheet: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h1317m1.pdf
+- Mitsubishi US product page and active supply status: https://meus-semiconductors.com/products/high-frequency-devices/ra30h1317m1
 
-Manufacturer page: https://www.qorvo.com/products/p/QPD1000A
+### 2.2 70-centimeter path — RA30H3847M1
+- Manufacturer: Mitsubishi Electric.
+- Exact candidate order code: RA30H3847M1-501 (manufacturer datasheet ordering table).
+- Frequency range: 378–470 MHz; covers 420–450 MHz.
+- Rated output: greater than 30 W at VDD=12.5 V, VGG=5 V, Pin=50 mW.
+- Minimum total efficiency: 42% at the specified 30 W test condition.
+- Package: H2M; 67 × 19.4 × 9.9 mm.
+- Official datasheet: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h3847m1.pdf
+- Mitsubishi US product page and active supply status: https://meus-semiconductors.com/products/high-frequency-devices/ra30h3847m1
 
-**Required before approval:** request from Qorvo the current Rev B datasheet and load-pull/application data at representative points in both target bands (at minimum 146 MHz and 435 MHz), including:
-- Optimum source/load impedances versus frequency and output power.
-- Gain, P1dB/P3dB/saturated output power and PAE at 28 V.
-- Quiescent drain current, recommended gate bias and bias sequencing.
-- Stability data and required stabilization components.
-- Thermal resistance, mounting/ground recommendations and derating.
-- Safe operating area and mismatch/VSWR ruggedness.
+### 2.3 OUTPOST 15 W operating target
 
-Until this data is received, do not assign matching capacitors/inductors, PA bias resistor values, boost converter current rating, output filter values or a guaranteed 15 W output. A broadband transistor's frequency coverage is not a guarantee of 15 W output at every frequency.
+Use the modules as **30 W-rated devices operated at a controlled 15 W nominal output target**, not as 15 W-rated parts. The modules are specified for nonlinear FM service and the manufacturer documents output control through VGG and RF input drive. The final 15 W operating point must be established on a 50-ohm load at 144/146/148 MHz and 420/435/450 MHz, with the actual BK4819/driver chain, after checking output power, deviation, harmonics, spurs, stability, efficiency and temperature.
 
-If Qorvo cannot provide usable target-band data, the design decision is to use two separate, documented band-specific PA stages (one 2 m and one 70 cm) rather than invent a broadband match. The 5 W and 10 W power modes are output targets to be validated, not assumed from the 15 W class headline.
+At the published rated-output efficiency figures, a 15 W RF output would imply indicative DC input of about 37.5 W for the 2 m module at 40% and 35.7 W for the UHF module at 42%. These are arithmetic estimates using efficiency figures specified at the 30 W test point; **they are not guaranteed 15 W operating-point efficiencies**. The 15 W thermal design must be based on measured efficiency at the selected operating point.
+
+### 2.4 Power and RF architecture changes
+
+- Delete the proposed 28 V PA boost rail and QPD1000A matching network.
+- Provide a dedicated, current-limited **12.5 V regulated PA rail** from the 4S pack. Because the pack spans approximately 12.0–16.8 V, use a buck-boost topology if the full pack operating range is retained.
+- Budget the PA converter, switches, copper and connector from measured current at 15 W, plus startup and fault margin. Do not size from the 30 W rating alone.
+- Route BK4819 → low-level driver → band selection → selected PA module → band-specific harmonic filter → forward/reflected detector → fail-safe T/R switch → antenna.
+- Only one PA module may be enabled at a time. Hardware band decode and PA supply gating must prevent simultaneous activation.
+- Keep independent 2 m and 70 cm output filter paths.
+- Preserve the physical TX lockout, watchdog, overtemperature, overcurrent, VSWR and BMS fault interlocks.
+- The modules are each 67 × 19.4 × 9.9 mm; enclosure CAD must reserve two module footprints and a heat-spreader arrangement. This is a significant handheld packaging and thermal constraint.
+
+### 2.5 Remaining validation gates
+
+The manufacturer datasheets establish band coverage and rated 30 W capability; they do **not** certify OUTPOST's 15 W implementation. Before PCB release:
+1. Obtain current authorized-source quotations and confirm exact suffix, package revision, lifecycle and traceability.
+2. Confirm the module's VGG control transfer curve and output behavior at 15 W.
+3. Validate driver power at each band; the datasheet's 50 mW input condition is the reference point at rated 30 W.
+4. Measure output power, efficiency, harmonics, spurious emissions, FM deviation and stability at all band-edge and center test frequencies.
+5. Measure case temperature and heat-spreader temperature at worst-case ambient and intended transmit duty cycle.
+6. Verify antenna mismatch protection and full-power isolation from SDR/LoRa receive paths.
+
+Mitsubishi recommends adequate heat sinking, keeping case temperature below 60°C under standard conditions (90°C extreme), and warns that severe mismatch can damage RA-series modules. The final equipment must include calibrated reflected-power protection and thermal shutdown.
 
 ## 3. BQ25756 4S charger — first-pass values from TI's 4S reference design
 
