@@ -64,3 +64,14 @@ Still not completed:
 - [ ] Gerbers, drill, final BOM and CPL.
 
 **Manufacturing status remains NOT READY TO ORDER.** Do not upload placeholder or guessed files to PCBWay.
+
+## Firmware / one-click web update requirements — 2026-11-27
+
+- [x] Document desired browser-based firmware update experience.
+- [x] Specify signed firmware, integrity checks, board-revision matching, recovery and rollback requirements.
+- [x] Add PCB requirements for USB data, boot/recovery, reset and debug access.
+- [ ] Select compute SoC and bootloader architecture.
+- [ ] Prototype USB bootloader protocol and browser flasher.
+- [ ] Implement and test application firmware and recovery path.
+
+The web-flasher document is a requirements specification, not a working flasher. Desktop Chromium is the initial target; iPhone/iPad browser support is not assumed until tested.
