@@ -160,3 +160,14 @@ No complete schematic, routed PCB, Gerbers, final BOM or CPL have been released.
 Engineering note: [hardware/REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md](hardware/REV-B-COMPUTE-DOWNSELECT-AND-POWER-FEASIBILITY.md).
 
 No exact SoC MPN, battery, PA, charger or regulator is approved. No complete electrical schematic, routed PCB, Gerbers, drill files, final BOM or CPL have been released. Manufacturing remains **NOT READY TO ORDER**.
+
+
+## DDR3L supply-chain review — 2026-11-27
+
+- [x] Checked the previously referenced Micron MT41K256M16HA-125:E against a distributor listing.
+- [x] Found that exact part marked obsolete in the checked DigiKey listing.
+- [x] Recorded MT41K256M16TW-107:P as a direct-substitute candidate shown by DigiKey, subject to current Micron datasheet and timing/voltage/package validation.
+- [ ] Verify the substitute against the XC7Z020 CLG400 PS DDR controller timing and the exact package pinout.
+- [ ] Confirm current lifecycle, temperature grade, manufacturer traceability, reel/assembly supply and price at time of BOM release.
+
+The earlier ADRV9361-Z7035 DDR topology and pin mapping must not be copied into an XC7Z020 CLG400 design. See the updated [compute memory and boot evaluation](hardware/REV-B-COMPUTE-MEMORY-BOOT-EVALUATION.md).
