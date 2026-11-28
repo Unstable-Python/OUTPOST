@@ -47,5 +47,3 @@ The PCBWay quote form shown by the user requires a certification concerning ITAR
 
 ## Release rule
 Do not submit this project for production or claim that a Gerber/BOM/CPL package is complete until all gates above are closed. The current KiCad scaffold is retained intentionally rather than filled with guessed footprints, nets or fake routing.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

@@ -130,5 +130,3 @@ For the BQ771817DPJT variant, TI's comparison table lists 4.275 V nominal OVP, 5
 This corrects the previous note: do not copy the EVM's 10S secondary protector wiring, but use the explicit 4S Figure 9-9 if the BQ771817 is selected. Still unresolved: exact RIN/CIN/RVD/CVD values, output transistor/chemical-fuse path, BQ76942 FUSE-pin interaction, threshold/temperature coordination with the chosen pouch cell, and fault injection. BQ771817 remains preferred candidate, not production-approved.
 
 Source: TI BQ7718 datasheet Rev L §5, §6 and §9.2 Figure 9-9: https://www.ti.com/lit/ds/symlink/bq7718.pdf
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

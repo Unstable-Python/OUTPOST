@@ -188,5 +188,3 @@ The earlier ordered-record line suggesting a simple VC0–VC4 sequential 4-cell 
 
 
 - Secondary OVP research correction: TI BQ7718 datasheet Rev L §9.2 Figure 9-9 explicitly gives a direct 4S application. BQ771817DPJT variant is 4.275 V nominal, 50 mV hysteresis, 1 s delay, CMOS active-high. Use this 4S topology, not the EVM's 10S dual-protector wiring. Output-to-fuse circuit and threshold coordination remain unresolved. See BQ76942-4S-IMPLEMENTATION-WORKSHEET.md.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

@@ -81,5 +81,3 @@ The preferred 4S BMS monitor candidate is now TI BQ7694202PFBR (I2C with CRC, 3S
 - Reviewed TI BQ76942 TRM §5.3 and §6.8 Figure 6-1. Documented the shared BQ76942/secondary-protector fuse-trigger architecture: two separate 5.1kΩ gate feed resistors and 100kΩ pull-down to an external NFET gate, with the FUSE pin high impedance when not asserted. Chemical-fuse trigger, fuse location, NFET and configuration are still not selected.
 - Updated native architecture schematic text to reflect the verified TI 4S cell-input and secondary-OVP references. KiCad 10 CLI SVG export succeeded; architecture-page ERC reports 0 violations. This remains a graphical architecture page, not a connected electrical schematic; zero ERC violations are not circuit validation.
 - No actual electrical symbols/nets, CHG/DSG FET circuit, shunt, pack fuse, cell thresholds or thermistor circuit has yet been captured. Cell manufacturer controlled data and finished pack drawing are still missing. Production remains HOLD — NOT FOR FABRICATION / DO NOT ENERGIZE.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

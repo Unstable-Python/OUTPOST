@@ -143,5 +143,3 @@ TI BQ76942 TRM Rev B §6.8, Figure 6-1 gives a shared fuse-trigger interface:
 For OUTPOST, this is a supported shared-trigger architecture concept, but the actual chemical fuse, trigger element, NFET, gate protection, pull-down, series resistors, fuse location, and BQ771817 output interface must be checked against both devices' electrical limits and the chosen fuse's datasheet. The BQ771817 output is CMOS active-high, matching the general logic polarity shown, but do not assume it can directly supply a fuse-trigger current; it only drives the gate-control network.
 
 Source: TI BQ76942 TRM Rev B §5.3 and §6.8 Figure 6-1: https://www.ti.com/lit/ug/sluuby1b/sluuby1b.pdf
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

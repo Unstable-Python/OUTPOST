@@ -51,5 +51,3 @@ Existing candidate R_TOP=249 kΩ and R_BOTTOM=25.1 kΩ is close to a 16.8 V sett
 Exact four-switch MOSFET selection, inductor value/current/saturation, switching frequency, compensation, snubbers, AC/BAT capacitors and derating, layout, thermal path, PD PDO configuration, VBUS protection, reverse blocking, USB connector current/thermal, system power path, I2C configuration and firmware recovery. PMP41062 is a 100 W reference design and must not be copied as a drop-in 4S/60 W implementation.
 
 Decision: retain BQ25756 as a candidate. Correct the two resistor arithmetic errors. Do not release a charger schematic or PCB until the full 4S design is calculated, reviewed and bench-tested.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

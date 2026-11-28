@@ -60,5 +60,3 @@ These are quotation quantities only, not purchase commitments.
 Please confirm whether this product category is eligible for your services and identify the appropriate compliance contact. If it is eligible, please provide your preferred process for a preliminary non-sensitive review followed by a full quotation after engineering release.
 
 Thank you.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

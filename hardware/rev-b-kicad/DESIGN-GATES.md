@@ -53,5 +53,3 @@ The earlier 4S2P Molicel P45B evaluation topology and 180 x 100 x 65 mm provisio
 
 ## BMS candidate update — 2026-11-27
 BQ7694202PFBR is now the preferred 4S monitor candidate, replacing BQ76952PFBR. The 4S cell-input topology concept is documented in BATTERY-BMS-DOWNSELECT-2026-11-27.md. The native schematic's BMS architecture block has been updated. No electrical circuit or PCB has been captured; all component values and protection circuits remain on hold.
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]

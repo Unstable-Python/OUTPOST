@@ -10,5 +10,3 @@ Report includes: Errors, Warnings, Exclusions
     - Four connection points are joined together
     - SPICE model issue
     - Assigned footprint doesn't match footprint filters
-
-[executed on device: Brendan (9bb7004c-aaa4-4c75-9b77-66a9e5f30e5b)]
