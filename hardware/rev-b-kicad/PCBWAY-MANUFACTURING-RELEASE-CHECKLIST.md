@@ -47,3 +47,21 @@ The PCBWay quote form shown by the user requires a certification concerning ITAR
 
 ## Release rule
 Do not submit this project for production or claim that a Gerber/BOM/CPL package is complete until all gates above are closed. The current KiCad scaffold is retained intentionally rather than filled with guessed footprints, nets or fake routing.
+
+## Automated fail-closed preflight
+
+Run `python3 tools/check_pcbway_release.py` before any PCBWay upload. The checker
+currently fails intentionally on the architecture-only schematic and empty PCB. It also
+requires:
+
+- KiCad ERC and DRC reports with no unresolved violations;
+- exact BOM and CPL files;
+- fabrication and stack-up documents;
+- a real Edge.Cuts outline, placed footprints and routed copper;
+- Gerber and drill files.
+- no entries in ERC `ignored_checks`;
+- no entries in DRC `ignored_checks`;
+
+A passing result creates `hardware/rev-b-kicad/OUTPOST_RevB-SHA256.json`. Passing the
+checker does not replace independent electrical/RF/battery/mechanical review or bench
+validation. A GitHub Actions workflow runs the checker on pushes and pull requests.

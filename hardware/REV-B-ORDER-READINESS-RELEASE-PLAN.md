@@ -77,7 +77,7 @@ TPS26750 is a PD controller with power-path features, but the actual cell charge
 
 ### 4.6 Prove mechanical fit and RF isolation
 
-Derive the actual PCB outline from the internal cavity and component dimensions. The 140 × 65 × 35 mm external shell is not usable board area. Check the display stack, FPC bend radius, battery, connectors, mounting bosses, RF shields, PA heat path and antenna spacing. Print a fit prototype before board release.
+Derive the actual PCB outline from the internal cavity and component dimensions. The 180 × 100 × 65 mm CAD planning profile is not the PCB outline and is not a validated enclosure. The 140 × 65 × 35 mm profile is retained only as historical comparison geometry. Check the display stack, FPC bend radius, battery, connectors, mounting bosses, RF shields, PA heat path and antenna spacing. Print a fit prototype before board release.
 
 ## 5. Manufacturing release checklist
 

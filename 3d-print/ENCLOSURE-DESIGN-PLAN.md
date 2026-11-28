@@ -1,4 +1,4 @@
-# OUTPOST Rev A — Enclosure Design Work Package
+# OUTPOST Rev B — Enclosure Design Work Package
 
 **Status: concept CAD only; dimensions and fit are not validated.**  
 **Purpose:** Develop the printable enclosure in parallel with the single-board electronics design. The enclosure and PCB must be co-designed; neither is ready for fabrication.
@@ -7,7 +7,7 @@
 
 Use a parametric OpenSCAD model as the initial editable mechanical source. Keep major dimensions, wall thicknesses, corner radii, display position, controls, connector positions, antenna ports, bosses, and battery compartment as named parameters. Export separate STL files for printable parts and retain the source CAD in the repository.
 
-The current concept envelope is 70 × 145 × 34 mm. Treat it only as a starting envelope, not a frozen size or proof that all requested electronics fit. The enclosure may need to grow after battery, RF, thermal, connector, and PCB placement studies.
+The current CAD planning envelope is **180 × 100 × 65 mm** (width × height × maximum depth). This supersedes the legacy 140 × 65 × 35 mm target because repository documentation identifies an evaluated 4S2P Molicel P45B pack geometry that must be accommodated and reviewed. The 180 × 100 × 65 mm size is still a planning envelope, not a frozen size or proof that all electronics fit. The earlier target remains selectable in OpenSCAD only for comparison.
 
 ## 2. Intended construction
 
@@ -64,11 +64,11 @@ The current concept envelope is 70 × 145 × 34 mm. Treat it only as a starting 
 
 ## 7. Current limitations and blockers
 
-The existing `3d-print/OUTPOST_Enclosure.scad` is a preliminary mock-up. It does not establish internal dimensions, final PCB outline, selected battery fit, display fit, RF performance, thermal adequacy, sealing, or impact resistance. No enclosure should be described as print-ready until it is checked against the selected components and assembled PCB.
+The existing `3d-print/OUTPOST_Enclosure.scad` is now a parametric zoning and fit-check concept. It does not establish internal dimensions, final PCB outline, selected battery fit, display fit, RF performance, thermal adequacy, sealing, or impact resistance. No enclosure should be described as print-ready until it is checked against the selected components and assembled PCB.
 
 Unknown dimensions remain explicitly TBD. The next useful inputs are actual component drawings/datasheets and a provisional battery format; the board and housing can be iterated together before the first print.
 
 
 ## Rev B envelope supersession
 
-The current external target is **140 mm high × 65 mm wide × 35 mm maximum deep**. This supersedes the earlier 70 × 145 × 34 mm concept envelope. The Rev B OpenSCAD model scales the previous visual mock-up to this external bounding box; it does not yet establish internal cavity, battery, display, PCB, RF, thermal, or sealing fit. See `3d-print/REV-B-ENCLOSURE-ENVELOPE.md`.
+The current planning external envelope is **180 mm wide × 100 mm high × 65 mm maximum deep**. The Rev B OpenSCAD model exposes this default and retains the legacy 140 × 65 × 35 mm target as a selectable profile. Neither profile establishes internal cavity, battery, display, PCB, RF, thermal, or sealing fit. See `3d-print/REV-B-ENCLOSURE-ENVELOPE.md`.

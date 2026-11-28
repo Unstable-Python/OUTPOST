@@ -10,15 +10,15 @@ Updated: 2026-11-27
 | Ordered implementation record | Written | Captures verified architecture, current datasheet revisions, and explicit blockers |
 | BQ76942 4S protection | Preferred candidate; circuit blocked | 4S cells 1/2/3/10 concept identified; RC, secondary protector, FET/shunt/fuse and pack limits unresolved |
 | BQ25756 + USB-C PD | Controller pairing confirmed; circuit blocked | 20 V / 3 A target; latest BQ25756 Rev A reviewed; PD config and power stage not captured |
-| Independent TX lockout | Safety behavior specified; circuit blocked | No supervisor, gate logic, threshold or driver component circuit captured |
+| Independent TX lockout | Safety behavior specified; implementation blocked | Logical permit, fail-safe outputs, sequencing and bench test matrix documented in `../REV-B-HARDWARE-TX-INHIBIT-IMPLEMENTATION.md`; no supervisor MPN, threshold, gate circuit or PCB layout captured |
 | LM5176 PA supply | Controller candidate only | 12.5 V / 6 A capacity envelope; external power stage not calculated |
 | Mitsubishi PA interfaces | Candidate devices documented | 15 W is unverified; no approved drive/bias sequencing or thermal design |
 | Custom symbols | Not started | Requires approved pin mapping / package checks |
 | Custom footprints | Not started | Requires manufacturer land patterns and package verification |
 | Electrical schematic capture | Not complete | Architecture page is not a connected electrical schematic |
 | PCB placement and routing | Blocked | Board outline and RF/thermal/mechanical fit unresolved |
-| ERC | Not yet rerun on updated architecture page | CLI parse/export succeeded; electrical ERC still required |
-| DRC | Baseline: malformed outline | Empty board has no Edge.Cuts outline |
+| ERC | Architecture-only baseline: 0 violations | 2026-11-28 KiCad 10.0.8 result: no violations because no electrical symbols or nets exist; not an electrical ERC result |
+| DRC | Baseline: 1 malformed-outline violation | 2026-11-28 KiCad 10.0.8 result: board has no Edge.Cuts outline; not a routed PCB DRC result |
 | Gerber / drill | Not generated | No real board geometry or routed copper |
 | BOM / value validation | Not run | No approved placed-component BOM |
 | CPL / assembly drawings | Not generated | No placed assembly |
@@ -36,6 +36,18 @@ The native schematic currently contains only a clearly labeled architecture page
 
 
 ERC update: KiCad 10.0.8 CLI reports 0 violations on the architecture-only schematic page. This confirms only that the graphical schematic file parses; it is not a circuit ERC result because no electrical symbols or nets are present.
+
+The controlled release gate matrix is `../REV-B-RELEASE-GATE-MATRIX.md`. It separates frozen requirements, candidates, evidence-required items and independently validated gates. A candidate or passing empty parser check does not reduce the manufacturing HOLD.
+
+The controlled source-gap register is `../REV-B-CONTROLLED-COMPONENT-SOURCE-GAPS.md`. It identifies the vendor/document evidence still required for every major component family.
+
+## 2026-11-28 review corrections
+
+The superseding review disposition is `../REV-B-2026-11-28-REVIEW-CORRECTIONS.md`.
+It records that ERC/DRC ignore lists and the missing PCB outline invalidate any claim of
+electrical or manufacturing readiness. It also separates the historical P45B/P50B/BMS
+notes from the current pouch-cell and BQ76942 candidate record. No append-only historical
+entry supersedes the current tracker table or the review-correction hold.
 
 
 Battery cell down-select: Molicel INR-21700-P50B, 8 cells in 4S2P, is the preferred electrical candidate (5.0 Ah typical, 4.85 Ah minimum per cell; 14.4 V nominal / 16.8 V max; 10.0 Ah typical / 9.7 Ah minimum pack). **Mechanical fit is blocked:** eight P50B cells do not fit the current 140 × 65 × 35 mm enclosure envelope with safe insulation/pack construction. Do not freeze into CAD or purchase; revise battery bay or use a qualified custom pouch pack. Cell selection remains conditional on pack-builder review and traceable sourcing.

@@ -8,7 +8,7 @@ This document converts the current concept into a controlled path toward a PCBWa
 ## 1. Non-negotiable requirements carried forward
 
 - One integrated PCB for all electronic subsystems. No daughterboards or plug-in radio modules without explicit user approval.
-- Rugged vertical handheld-radio form factor; external target 140 × 65 × 35 mm.
+- Rugged vertical handheld-radio form factor; superseding CAD planning profile 180 × 100 × 65 mm. The 140 × 65 × 35 mm profile is historical comparison geometry only.
 - 2.8-inch touchscreen target, plus tactile essential controls.
 - Side PTT and independent physical transmit lockout. Lockout must electrically inhibit the transmitter, default disabled at power-up/reset/fault, and cannot be overridden by firmware.
 - Receive target 100 kHz–6 GHz using separate HF and higher-frequency receive sections on the same PCB. This is a coverage target, not a guarantee of uniform sensitivity or simultaneous full-span reception.

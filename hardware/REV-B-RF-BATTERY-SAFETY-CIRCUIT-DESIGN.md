@@ -183,4 +183,6 @@ Implement a hardware safety chain independent of the main CPU:
 - Mitsubishi RA30H3847M1 datasheet: https://www.mitsubishielectric.com/semiconductors/hf/products/datasheet/ra30h3847m1.pdf
 - FCC Part 97 frequency allocations and sharing rules: https://www.ecfr.gov/current/title-47/section-97.301 and https://www.ecfr.gov/current/title-47/section-97.303
 
+Implementation requirements, fail-safe truth-table behavior, sequencing and the test matrix are detailed in `REV-B-HARDWARE-TX-INHIBIT-IMPLEMENTATION.md`.
+
 **Release decision:** circuit architecture is defined; the electrical schematic, exact passives/FETs/fuses, RF matches, thermal design, mechanical fit and test evidence are not. Manufacturing remains HOLD.

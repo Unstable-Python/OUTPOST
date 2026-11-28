@@ -1,13 +1,14 @@
 # OUTPOST Rev B — Enclosure Envelope
 
 **Status: preliminary mechanical baseline; not print-ready.**
-**Supersedes the earlier 70 × 145 × 34 mm / 120 × 62 × 42 mm concept envelopes as the current external target.**
+**The 180 × 100 × 65 mm envelope supersedes the earlier 140 × 65 × 35 mm target for CAD zoning.**
 
 ## External envelope
 
-- Height: **140 mm**
-- Width: **65 mm**
-- Maximum depth: **35 mm**
+- Planning height: **100 mm**
+- Planning width: **180 mm**
+- Maximum planning depth: **65 mm**
+- The legacy 140 × 65 × 35 mm target is retained only as a selectable comparison profile.
 - Form: vertical handheld radio, familiar standard-radio proportions, rugged/tactical exterior inspired by the Baofeng UV-5RX without copying its styling.
 - Display target: 2.8-inch touchscreen, protected by a raised bezel.
 - Controls: minimal front controls plus physical controls usable if the touchscreen fails; side PTT and independent transmit-lockout control.
@@ -49,7 +50,7 @@ The existing OpenSCAD file is a visual/fit concept only. Its prior 70 × 145 × 
 
 ## Acceptance checks
 
-- Confirm the external envelope is 140 × 65 × 35 mm.
+- Confirm or revise the 180 × 100 × 65 mm planning envelope against a qualified pack and assembled component stack.
 - Check screen visibility, bezel protection and touch access.
 - Operate essential controls with the display disabled.
 - Verify battery removal, connector access, strain relief and service access.

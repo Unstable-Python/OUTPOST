@@ -57,6 +57,15 @@ No suppliers were contacted. No emails were sent. No purchase orders were placed
 This project is not 100% complete. It is not safe to order, manufacture, charge, transmit, or energize as a finished radio. This closeout is an honest handoff of completed analysis and remaining engineering work; it does not represent a certification or safety approval.
 
 
+## 2026-11-28 review correction
+
+The 2026-11-28 review found that the native KiCad baseline remains architecture-only,
+DRC/ignored-check evidence is vacuous for electrical release, and the final pouch pack,
+PCB stack, component stacks and thermal/bench evidence remain unresolved. Read
+`hardware/REV-B-2026-11-28-REVIEW-CORRECTIONS.md` for the current superseding
+disposition. No historical entry in this closeout is a production or manufacturing approval.
+
+
 ## Superseding battery/BMS down-select — 2026-11-27
 The preferred 4S BMS monitor candidate is now TI BQ7694202PFBR (I2C with CRC, 3S–10S), replacing BQ76952 as the lead. A datasheet-derived 4S cell-input topology concept uses physical cell positions 1/2/3/10 and adjacent-input termination of unused VC4–VC9. Exact RC network, Vcell Mode configuration, secondary OVP/fuse, FETs, shunt, thermistors and validation remain open. The native architecture-only schematic text was updated; no circuit has been captured. See BATTERY-BMS-DOWNSELECT-2026-11-27.md.
 

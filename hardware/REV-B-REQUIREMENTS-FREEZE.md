@@ -48,7 +48,7 @@ The single-board requirement is a packaging constraint, not evidence that RF iso
 
 - Display target: 2.8-inch touchscreen.
 - Essential physical controls must remain usable with the touchscreen failed or disabled.
-- Rugged handheld-radio form factor, external target envelope 140 × 65 × 35 mm. This is not a PCB outline.
+- Rugged handheld-radio form factor. The superseding mechanical CAD planning profile is 180 × 100 × 65 mm; the legacy 140 × 65 × 35 mm profile remains comparison geometry only. The final external depth and PCB outline are unfrozen until the qualified battery pack and component stack are known.
 - Removable rechargeable lithium-ion battery pack.
 - 72-hour normal field-use target with intermittent transmission, not continuous TX.
 - USB-C PD input target up to 60 W. The negotiated source input rating is separate from the battery's safe charge rate.

@@ -1,7 +1,7 @@
 # OUTPOST Rev B — Component Selection and Schematic Entry Plan
 
 **Status: engineering selection baseline; no schematic or fabrication files released.**
-**Mechanical envelope:** 140 mm high × 65 mm wide × 35 mm maximum deep (external).
+**Mechanical envelope:** 180 mm wide × 100 mm high × 65 mm maximum depth is the superseding CAD planning profile. The 140 × 65 × 35 mm profile is historical comparison geometry only.
 **Board requirement:** one integrated PCB. This remains a constraint, but it does not make every requested subsystem electrically or thermally feasible in this enclosure.
 
 ## 1. Confirmed receiver requirement
@@ -33,7 +33,7 @@ The full receive span is a tuning/coverage requirement, not a promise of uniform
 
 ## 4. Power and thermal feasibility gate
 
-A 15 W RF output target is not a 15 W battery load. At an illustrative 40–60% PA efficiency, the PA alone would draw approximately 33–50 W DC while transmitting, before compute, SDR, display and conversion losses. The actual efficiency must come from the selected PA and operating frequency. This is a serious thermal and battery-current challenge in a 35 mm thick handheld enclosure.
+A 15 W RF output target is not a 15 W battery load. At an illustrative 40–60% PA efficiency, the PA alone would draw approximately 33–50 W DC while transmitting, before compute, SDR, display and conversion losses. The actual efficiency must come from the selected PA and operating frequency. This is a serious thermal and battery-current challenge in the depth-limited planning envelope.
 
 The 60 W USB-C PD input target is a separate charging/input capability. It must not be interpreted as permission to charge a cell at 60 W; the battery chemistry, cell count, temperature, charger and protection limits determine the safe charge rate.
 
@@ -56,7 +56,7 @@ Before selecting a battery or PA, complete a power budget for receive, idle, sca
 
 ## 6. Do not fabricate yet
 
-No Gerbers, drill files, complete KiCad schematic, routed PCB, BOM or CPL are present for this design. Creating placeholder outputs would risk a nonfunctional board and a wasted order. The 140 × 65 × 35 mm figures describe the outside enclosure envelope, not a PCB outline.
+No Gerbers, drill files, complete KiCad schematic, routed PCB, BOM or CPL are present for this design. Creating placeholder outputs would risk a nonfunctional board and a wasted order. The 180 × 100 × 65 mm figures are a superseding CAD planning profile, not a PCB outline or validated enclosure.
 
 ## 7. References
 

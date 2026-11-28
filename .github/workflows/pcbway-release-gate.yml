@@ -1,0 +1,17 @@
+name: PCBWay release gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - unstable-python-rev-b-mechanical-cad
+  workflow_dispatch:
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fail-closed PCBWay preflight
+        run: python3 tools/check_pcbway_release.py

@@ -4,7 +4,7 @@
 
 ## Mechanical target
 
-The current enclosure target is **140 mm high × 65 mm wide × 35 mm maximum deep**. This is the outside enclosure envelope, not the PCB outline. The PCB outline must be derived from the measured internal cavity, wall thickness, mounting bosses, battery, display, connectors, antenna hardware and service clearances.
+The superseding CAD planning profile is **180 mm wide × 100 mm high × 65 mm maximum depth**. The legacy 140 × 65 × 35 mm profile is retained only as historical comparison geometry. Neither profile is the PCB outline or a validated battery-compatible enclosure. The PCB outline must be derived from the measured internal cavity, wall thickness, mounting bosses, qualified battery pack, display, connectors, antenna hardware and service clearances.
 
 ## Preserved project requirements
 
@@ -47,7 +47,7 @@ PCBWay's online quote page accepts Gerber uploads for board fabrication and supp
 
 ## Current disposition
 
-- [x] Record the new 140 × 65 × 35 mm external enclosure target.
+- [x] Record the superseding 180 × 100 × 65 mm CAD planning profile and retain the 140 × 65 × 35 mm profile only as historical comparison geometry.
 - [x] Preserve the one-PCB requirement and existing subsystem architecture.
 - [ ] Freeze exact components and datasheet footprints.
 - [ ] Complete schematic and power/RF reviews.
