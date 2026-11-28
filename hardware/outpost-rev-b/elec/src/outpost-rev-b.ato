@@ -1,0 +1,4 @@
+module OutpostRevB:
+    # Electrical capture starts here. No component, net, value or footprint is
+    # selected or claimed until manufacturer-controlled data is available.
+    signal gnd

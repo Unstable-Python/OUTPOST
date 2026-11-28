@@ -2,6 +2,10 @@
 
 **Status:** tool migration decision.
 
+Atopile 0.2.69 is also installed as a code-first native KiCad build tool. It has created
+`hardware/outpost-rev-b` as an empty project shell; the shell builds, but has no
+components, electrical nets or release board geometry.
+
 LibrePCB 2.1.1 replaces KiCad for the next native OUTPOST Rev B electrical capture.
 KiCad files and reports remain historical evidence only and must not be treated as a
 completed electrical or manufacturing package.
