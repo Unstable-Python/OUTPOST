@@ -53,7 +53,7 @@ These are research candidates, not a finalized bill of materials.
 6. Separate VHF/UHF radio subsystem with verified hardware transmit inhibit.
 7. Integration, RF coexistence, battery/thermal validation, enclosure, and field testing.
 
-See [ROADMAP.md](ROADMAP.md), [HARDWARE.md](HARDWARE.md), [SAFETY.md](SAFETY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [STATUS.md](STATUS.md).
+See [ROADMAP.md](ROADMAP.md), [HARDWARE.md](HARDWARE.md), [SAFETY.md](SAFETY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [STATUS.md](STATUS.md). The proposed navigation, breadcrumb/off-road, consent-based location sharing, mesh store-and-forward, and public incident-map firmware requirements are documented in [OUTPOST Field Intelligence System (OFIS)](firmware/OUTPOST-FIELD-INTELLIGENCE-SYSTEM.md).
 
 ## Initial targets — unvalidated
 
