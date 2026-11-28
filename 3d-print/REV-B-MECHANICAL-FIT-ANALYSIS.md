@@ -76,7 +76,7 @@ insertion, connector engagement, board-fastener access, or a safe service sequen
 
 ## Unresolved dimensions
 
-1. Qualified 4S2P battery pack envelope, holder, connector and removal direction
+1. Qualified finished 4S pouch-pack envelope, holder, connector and removal direction
 2. Exact 2.8-inch display module, active area, FPC and stack
 3. USB-C receptacle model, mounting height and overmold clearance
 4. Antenna port parts, panel spacing and mechanical support
