@@ -8,6 +8,23 @@ The idea is not simply to put several radios in one case. OUTPOST is being desig
 
 > **Current status: Rev B engineering definition.** Requirements and circuit architecture are being developed, but there is no fabricated prototype and no validated complete hardware or firmware. The dimensions, battery life, RF output, map workflow, and software features described here are design goals or requirements unless explicitly identified as tested. The repository is not ready for PCB fabrication or assembly.
 
+## See the OUTPOST simulator
+
+Want to see the intended handheld interface instead of only reading about it? Open the **[OUTPOST interactive visual simulator](https://unstable-python.github.io/Outpost_Simulator-/)**. It provides a browser-based concept preview of how the device could look and how its screens may be organized.
+
+The simulator is intended to help readers picture the proposed user experience before the physical device exists. It includes illustrative views for:
+
+- **Home and status:** a central overview of device state and key indicators.
+- **Offline map:** a preview of the mapping and location interface, including example GPS/location information.
+- **Radio:** a visual concept for radio controls and receiver information.
+- **Messages:** a preview of the messaging interface for the planned mesh system.
+- **Field tools:** example navigation and field-awareness screens.
+- **Settings:** a concept for device configuration and user preferences.
+
+The simulator uses sample data and simulated interactions. It does not connect to radio hardware, receive or transmit RF, obtain a real GPS fix, load real offline map data, or provide working navigation or emergency communications. Screen layouts, labels, dimensions, colors, controls, and behavior are illustrative and may change as engineering decisions are validated. **It is not an exact rendering of the final product.**
+
+For the actual engineering requirements and current development status, continue through this README and the linked project documents. The simulator has its own [README and setup instructions](https://github.com/Unstable-Python/Outpost_Simulator-/blob/main/README.md).
+
 ## 1. What OUTPOST is intended to be
 
 Think of OUTPOST as a portable field information and communications hub. A person using it should be able to check their position on a locally stored map, receive and inspect supported radio signals, communicate by conventional VHF/UHF FM radio when authorized, and exchange short messages over a compatible LoRa mesh network.
