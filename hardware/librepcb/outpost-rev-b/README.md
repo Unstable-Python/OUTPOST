@@ -28,3 +28,8 @@ python tools/check_librepcb_libraries.py
 
 This verifies library availability only. Library catalog presence does not approve an
 MPN, package, footprint, component value or electrical threshold.
+
+Run `python tools/check_librepcb_candidate_mpn.py` to confirm whether release-critical
+candidate MPNs are present in the local LibrePCB library inventory. A local match still
+requires controlled manufacturer data, exact package/footprint verification and an
+independent electrical review.
