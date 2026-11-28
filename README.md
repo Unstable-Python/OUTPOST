@@ -135,6 +135,18 @@ The planned interface can show current coordinates, heading and other available 
 
 Waypoints are saved locations such as a trailhead, campsite, vehicle, rendezvous point, hazard, or other point of interest. The user should be able to create and manage these points and optionally set local arrival or departure alerts.
 
+### Four-wheel-drive / off-road mode
+
+A planned **4WD / Off-road profile** is intended for trail and vehicle-based travel. It should emphasize the breadcrumb track, heading, speed, distance, GNSS accuracy and fix age, elevation when available, battery reserve, and offline-map coverage. The user may mark trail junctions, hazards, obstacles, and vehicle locations. This profile is an information layout, not a vehicle-control system and not a guarantee that a route is legal, open, or passable. The interface must minimize interaction while driving; route changes and detailed controls should be handled while stopped.
+
+### Breadcrumb recording and route recovery
+
+Breadcrumb recording should save timestamped GNSS points locally, with configurable recording intervals and clear indicators for recording, paused, and stopped states. Users should be able to pause/resume, save, rename, review, export, and delete tracks. Track segments with missing or poor-quality fixes must be shown as gaps or uncertain sections, not fabricated straight-line certainty. A saved breadcrumb may help a user retrace a route, but it is not a safety guarantee and should not replace current map, terrain, weather, or access checks.
+
+### Companion / convoy follow mode
+
+A future **Companion Follow** feature may show the last shared position of a selected, consenting companion device during a group drive or hike. It must rely on an explicit pairing or sharing relationship and timestamped location updates—not proximity alone, passive observation, or an inference that an unknown person is following the user. The display should show the companion's last update time, location accuracy when available, and whether the position is current, stale, queued, or unavailable. Each participant must be able to stop sharing, and the user must be able to remove a companion. No hidden tracking or identification of nearby people is intended.
+
 ### Off-road and backcountry use
 
 A proposed Off-road profile is intended to emphasize the breadcrumb trail, heading, GPS accuracy, speed, distance, elevation when available, and battery status. It may support user-marked trail features and hazards. It must not claim that an unmapped trail is safe or passable, or that every mapped road or trail is legally accessible. The interface should avoid requiring a driver to interact with the screen while moving.
