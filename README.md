@@ -8,7 +8,17 @@ The idea is not simply to put several radios in one case. OUTPOST is being desig
 
 > **Current status: Rev B engineering definition.** Requirements and circuit architecture are being developed, but there is no fabricated prototype and no validated complete hardware or firmware. The dimensions, battery life, RF output, map workflow, and software features described here are design goals or requirements unless explicitly identified as tested. The repository is not ready for PCB fabrication or assembly.
 
-## See the OUTPOST simulator
+## Two repositories, one OUTPOST project
+
+OUTPOST is maintained across **two separate but coordinated repositories**. They are intentionally not merged because they serve different purposes:
+
+- **[OUTPOST — main engineering repository](https://github.com/Unstable-Python/OUTPOST):** the authoritative home for product requirements, hardware architecture, firmware requirements, safety rules, engineering status, and release decisions. If a feature or specification changes, this repository's documentation is the source of truth.
+- **[OUTPOST Simulator — visual companion](https://github.com/Unstable-Python/Outpost_Simulator-):** the separate browser-based interface preview. It demonstrates how the planned radio menus, screens, controls, and workflows could look and behave. Its interactions are illustrative and do not implement or validate the underlying hardware or firmware.
+
+The simulator should stay aligned with the main project's terminology, feature list, and design direction. When the planned product behavior changes, update the corresponding simulator screens and this cross-reference as appropriate. A simulator feature is not considered implemented in the real device just because it appears or can be clicked in the demo.
+
+**Open the [live OUTPOST simulator](https://unstable-python.github.io/Outpost_Simulator-/)** to explore the visual concept. For simulator setup and its own development details, use the [simulator README](https://github.com/Unstable-Python/Outpost_Simulator-/blob/main/README.md).
+
 
 Want to see the intended handheld interface instead of only reading about it? Open the **[OUTPOST interactive visual simulator](https://unstable-python.github.io/Outpost_Simulator-/)**. It provides a browser-based concept preview of how the device could look and how its screens may be organized.
 
