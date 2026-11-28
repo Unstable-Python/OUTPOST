@@ -4,6 +4,7 @@
 **/*.kicad_pro.lck
 **/*_kicad_pro.lck
 **/*.lck
+**/*.lock
 **/*-backups/
 *.0000.bak
 *.bak
