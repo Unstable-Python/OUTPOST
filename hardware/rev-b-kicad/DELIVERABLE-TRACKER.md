@@ -41,6 +41,10 @@ The controlled release gate matrix is `../REV-B-RELEASE-GATE-MATRIX.md`. It sepa
 
 The controlled source-gap register is `../REV-B-CONTROLLED-COMPONENT-SOURCE-GAPS.md`. It identifies the vendor/document evidence still required for every major component family.
 
+The future native ECAD workflow is LibrePCB 2.1.1; see
+`../REV-B-LIBREPCB-CAD-SWITCH.md`. Existing KiCad files remain historical architecture
+only and are not a completed electrical or manufacturing package.
+
 ## 2026-11-28 review corrections
 
 The superseding review disposition is `../REV-B-2026-11-28-REVIEW-CORRECTIONS.md`.
