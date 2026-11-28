@@ -15,3 +15,16 @@ Open `outpost-rev-b.lpp` with LibrePCB 2.1.1 or run:
 No PCBWay upload or fabrication claim is authorized until controlled components,
 manufacturer footprints, complete schematic, Edge.Cuts, routing, stack-up, BOM/CPL,
 Gerber/Excellon exports and independent review exist.
+
+## Local LibrePCB libraries
+
+The LibrePCB workspace currently provides 11 remote libraries, including LibrePCB Base,
+integrated circuits/connectors, AVX, Adafruit, Raspberry Pi, Texas Instruments,
+Microchip, Ai-Thinker, Molex and Maxim. Run:
+
+```powershell
+python tools/check_librepcb_libraries.py
+```
+
+This verifies library availability only. Library catalog presence does not approve an
+MPN, package, footprint, component value or electrical threshold.
