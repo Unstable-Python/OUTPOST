@@ -1,0 +1,16 @@
+name: LibrePCB release gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  release-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fail-closed LibrePCB preflight
+        run: python3 tools/check_librepcb_release.py

@@ -8,6 +8,18 @@ The idea is not simply to put several radios in one case. OUTPOST is being desig
 
 > **Current status: Rev B engineering definition.** Requirements and circuit architecture are being developed, but there is no fabricated prototype and no validated complete hardware or firmware. The dimensions, battery life, RF output, map workflow, and software features described here are design goals or requirements unless explicitly identified as tested. The repository is not ready for PCB fabrication or assembly.
 
+## Native ECAD project
+
+The next native electrical design workflow is LibrePCB 2.1.1. The repository includes a
+native project shell at [`hardware/librepcb/outpost-rev-b`](hardware/librepcb/outpost-rev-b).
+It contains no selected components, net capture, board outline or manufacturing package
+and must not be submitted for fabrication.
+
+Run `python3 tools/check_librepcb_release.py` before any LibrePCB export or PCBWay upload.
+The checker is fail-closed and holds the current project until the board has components,
+controlled schematics/footprints, a real Edge.Cuts outline, clean ERC/DRC and complete
+manufacturing outputs. Legacy KiCad files remain historical planning evidence only.
+
 ## Two repositories, one OUTPOST project
 
 OUTPOST is maintained across **two separate but coordinated repositories**. They are intentionally not merged because they serve different purposes:
